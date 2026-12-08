@@ -30,10 +30,14 @@ const links = [
   if (header) {
     let lastY = window.scrollY;
     let ticking = false;
+    // After a nav click the page scrolls on its own: keep the header pinned
+    // until the visitor scrolls by hand again.
+    let pinned = false;
+    const unpin = () => { pinned = false; };
     const update = () => {
       const y = Math.max(0, window.scrollY);
       const goingDown = y > lastY;
-      if (y <= header.offsetHeight) header.classList.remove('is-hidden');
+      if (pinned || y <= header.offsetHeight) header.classList.remove('is-hidden');
       else if (goingDown && y - lastY > 2) header.classList.add('is-hidden');
       else if (!goingDown && lastY - y > 0) header.classList.remove('is-hidden');
       lastY = y;
@@ -42,6 +46,17 @@ const links = [
     window.addEventListener('scroll', () => {
       if (!ticking) { ticking = true; requestAnimationFrame(update); }
     }, { passive: true });
+    header.addEventListener('click', (e) => {
+      if ((e.target as HTMLElement).closest('a')) {
+        pinned = true;
+        header.classList.remove('is-hidden');
+      }
+    });
+    window.addEventListener('wheel', unpin, { passive: true });
+    window.addEventListener('touchmove', unpin, { passive: true });
+    window.addEventListener('keydown', (e) => {
+      if (['ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', ' ', 'Home', 'End'].includes(e.key)) unpin();
+    });
     // Keyboard users tabbing into the nav should always see it.
     header.addEventListener('focusin', () => header.classList.remove('is-hidden'));
   }
