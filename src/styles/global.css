@@ -401,6 +401,19 @@ p { margin: 0; }
   color: var(--accent);
   padding: 0 4px;
 }
+/* Scroll reveal (Marquee.astro): words appear one by one, left to right, as the
+   band scrolls into view. Only applies once the script has armed the band. */
+.marquee-band.is-armed .marquee-tok,
+.marquee-band.is-armed .marquee-x {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(0.35em);
+  transition: opacity 380ms var(--ease), transform 380ms var(--ease);
+}
+.marquee-band.is-armed .is-in {
+  opacity: 1;
+  transform: none;
+}
 
 /* ============================================================
    CASE STUDIES
@@ -1042,4 +1055,6 @@ img { max-width: 100%; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .marquee-track { animation: none; }
+  .marquee-band.is-armed .marquee-tok,
+  .marquee-band.is-armed .marquee-x { opacity: 1; transform: none; transition: none; }
 }
