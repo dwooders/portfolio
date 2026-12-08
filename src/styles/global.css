@@ -147,7 +147,7 @@ p { margin: 0; }
   border-bottom: 1px solid #262626;
 }
 /* Home hero: the rule is drawn by ::after so it can collapse toward the centre
-   over the first 100px of scroll (--rule set in Hero.astro). */
+   over the first 200px of scroll (--rule set in Hero.astro). */
 .hero .hero-meta-row { position: relative; border-bottom: 0; }
 .hero .hero-meta-row::after {
   content: "";

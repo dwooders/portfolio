@@ -181,13 +181,13 @@ const intervalMs = Math.max(1, Number(h.rotateSeconds) || 4) * 1000;
       reduce.addEventListener?.('change', apply);
     }
 
-    // Top strip rule: collapses to the centre over the first 100px of scroll.
+    // Top strip rule: collapses to the centre over the first 200px of scroll.
     const meta = document.querySelector<HTMLElement>('.hero .hero-meta-row');
     if (meta) {
       let ruleQueued = false;
       const rule = () => {
         ruleQueued = false;
-        const p = reduce.matches ? 0 : Math.min(1, Math.max(0, window.scrollY / 100));
+        const p = reduce.matches ? 0 : Math.min(1, Math.max(0, window.scrollY / 200));
         meta.style.setProperty('--rule', (1 - p).toFixed(3));
       };
       window.addEventListener('scroll', () => {
