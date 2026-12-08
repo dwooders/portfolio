@@ -122,6 +122,13 @@ p { margin: 0; }
   margin: 0 auto;
   padding: 60px 40px 100px;
 }
+/* Soft fade-in on landing for the crosshair and the meta row. */
+@keyframes hero-fade-in { from { opacity: 0; } to { opacity: 1; } }
+.hero > .hero-crosshair,
+.hero .hero-meta-row { animation: hero-fade-in 900ms ease-out 150ms both; }
+@media (prefers-reduced-motion: reduce) {
+  .hero > .hero-crosshair, .hero .hero-meta-row { animation: none; }
+}
 .hero-meta-row {
   display: flex;
   justify-content: space-between;
