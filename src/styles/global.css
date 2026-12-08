@@ -191,7 +191,7 @@ p { margin: 0; }
   stroke-linejoin: round;
   stroke-dasharray: 6em 6em;
   stroke-dashoffset: 0;
-  animation: cr-draw var(--draw-dur, 6s) var(--draw-delay, 0s) infinite;
+  animation: var(--draw-name, cr-draw) var(--draw-dur, 6s) var(--draw-delay, 0s) infinite;
 }
 /* Continuous draw (sub-pixel steps) with an ease-in: starts slow, speeds up. */
 @keyframes cr-draw {

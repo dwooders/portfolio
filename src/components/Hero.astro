@@ -6,14 +6,23 @@ const h = settings.hero;
 const words = (h.rotatingWords?.filter(Boolean).length ? h.rotatingWords.filter(Boolean) : [h.headline]) as string[];
 // Each outline letter "writes itself in" on its own clock: a fixed pseudo-random
 // duration and start offset per letter, so no two letters move in step.
-const DRAW_SECONDS = [14, 23, 12, 19, 25, 16, 21, 13, 18, 24];
+// Per letter: draw-in time (0.5-2s, ease-in), how long it then holds fully
+// drawn, and a fixed quick fade. Every letter gets its own keyframes.
+const DRAW = [1.2, 0.6, 1.8, 0.9, 2.0, 0.5, 1.5, 1.0, 1.7, 0.8];
+const HOLD = [3.2, 4.6, 2.6, 5.0, 3.8, 2.2, 4.2, 3.0, 2.8, 4.4];
+const FADE = 0.5;
+const pct = (n: number) => `${(n * 100).toFixed(2)}%`;
+const drawCss = [...h.outline].map((_, i) => {
+  const d = DRAW[i % DRAW.length], hold = HOLD[i % HOLD.length], total = d + hold + FADE;
+  return `@keyframes cr-draw-${i}{0%{stroke-dashoffset:6em;opacity:1;animation-timing-function:cubic-bezier(.42,0,1,1)}${pct(d / total)}{stroke-dashoffset:0;opacity:1}${pct((d + hold) / total)}{stroke-dashoffset:0;opacity:1;animation-timing-function:ease}100%{stroke-dashoffset:0;opacity:0}}`;
+}).join('');
 const letterTiming = (i: number) => {
   const r = ((Math.sin((i + 1) * 12.9898) * 43758.5453) % 1 + 1) % 1;
-  const dur = DRAW_SECONDS[i % DRAW_SECONDS.length];
-  // Start every letter inside the "fully drawn" hold (keyframes 60%-97%) so
-  // the word shows solid on load. Each letter begins fading 0.5s-0.75s in.
+  const d = DRAW[i % DRAW.length], hold = HOLD[i % HOLD.length], total = d + hold + FADE;
+  // Start each letter inside its "fully drawn" hold so the word shows solid on
+  // load; each begins its first fade 0.5s-0.75s in.
   const firstFade = 0.5 + r * 0.25;
-  return `--draw-dur:${dur}s;--draw-delay:${(firstFade - 0.97 * dur).toFixed(2)}s`;
+  return `--draw-name:cr-draw-${i};--draw-dur:${total.toFixed(2)}s;--draw-delay:${(firstFade - (d + hold)).toFixed(2)}s`;
 };
 const intervalMs = Math.max(1, Number(h.rotateSeconds) || 4) * 1000;
 ---
@@ -31,6 +40,7 @@ const intervalMs = Math.max(1, Number(h.rotateSeconds) || 4) * 1000;
       <span class="hide-sm">{h.metaCenter}</span>
       <span>{h.metaRight}</span>
     </div>
+    <style is:inline set:html={drawCss}></style>
     <h1 class="hero-title">
       <span class="hero-headline-row">
         <span class="hero-kicker-col" aria-hidden="true">
