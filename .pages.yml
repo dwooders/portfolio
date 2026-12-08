@@ -103,14 +103,14 @@ content:
               - { name: headshotAlt, label: Headshot alt text, type: string }
               - { name: intro, label: Intro paragraph, type: text }
               - name: stats
-                label: Facts
+                label: Facts (leave empty to hide)
                 type: object
                 list: { max: 3 }
                 fields:
                   - { name: label, type: string }
                   - { name: value, type: string }
               - { name: secondary, label: Secondary headline (leave empty to hide), type: text }
-              - { name: reelUrl, label: Reel link, type: string }
+              - { name: reelUrl, label: Reel link (leave empty to hide), type: string }
           - { name: marquee, label: Scrolling band words, type: string, list: true }
           - name: footer
             label: Footer

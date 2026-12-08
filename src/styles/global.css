@@ -125,7 +125,7 @@ p { margin: 0; }
   z-index: 1;
   max-width: 1440px;
   margin: 0 auto;
-  padding: 60px 40px 100px;
+  padding: 60px 40px 64px;
 }
 /* Soft fade-in on landing for the crosshair and the meta row. */
 @keyframes hero-fade-in { from { opacity: 0; } to { opacity: 1; } }
@@ -277,10 +277,10 @@ p { margin: 0; }
 }
 .hero-intro-row {
   display: grid;
-  grid-template-columns: 260px 1fr;
-  column-gap: 60px;
+  grid-template-columns: 200px 1fr;
+  column-gap: 48px;
   row-gap: 60px;
-  margin-top: clamp(32px, 5vw, 72px);
+  margin-top: clamp(24px, 3.5vw, 48px);
   align-items: start;
 }
 .headshot-frame {
@@ -1024,10 +1024,10 @@ img { max-width: 100%; }
   .hero { padding-top: 64px; }
   .hero-crosshair { display: none; }
   .hero-inner, .cs-inner, .stages-inner, .sv-inner, .ab-inner, .ct-inner, .case-inner, .case-cover { padding-left: 20px; padding-right: 20px; }
-  .hero-inner { padding-top: 32px; padding-bottom: 64px; }
+  .hero-inner { padding-top: 32px; padding-bottom: 48px; }
   .hide-sm { display: none; }
-  .hero-intro-row { grid-template-columns: 1fr; row-gap: 40px; }
-  .headshot-frame { max-width: 320px; }
+  .hero-intro-row { grid-template-columns: 1fr; row-gap: 28px; }
+  .headshot-frame { max-width: 220px; }
   .hero-stats { grid-template-columns: 1fr 1fr; }
   .marquee-tok, .marquee-x { font-size: 16px; }
   .case-studies, .stages, .services { padding: 80px 0; }

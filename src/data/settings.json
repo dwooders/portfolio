@@ -22,22 +22,9 @@
     "headshot": "/images/davy-woodward-headshot.jpg",
     "headshotAlt": "Davy Woodward",
     "intro": "Hi, I'm Davy, a creative director and designer. I work with brands to provide strategic UX/UI, motion graphics and identity design, with 15+ years creating websites and videos for top-tier brands and startups.",
-    "stats": [
-      {
-        "label": "Based in",
-        "value": "New York"
-      },
-      {
-        "label": "Available",
-        "value": "Worldwide"
-      },
-      {
-        "label": "Experience",
-        "value": "15+ years"
-      }
-    ],
+    "stats": [],
     "secondary": "",
-    "reelUrl": "https://www.davywoodward.com/work/show-reel"
+    "reelUrl": ""
   },
   "marquee": [
     "Director",

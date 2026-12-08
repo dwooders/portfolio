@@ -80,14 +80,16 @@ const intervalMs = Math.max(1, Number(h.rotateSeconds) || 4) * 1000;
       </div>
       <div class="hero-copy">
         <p class="hero-intro-p"><span class="drop-mark">●</span>{h.intro}</p>
-        <div class="hero-stats">
-          {h.stats.map((s) => (
-            <div>
-              <div class="stat-label">{s.label}</div>
-              <div>{s.value}</div>
-            </div>
-          ))}
-        </div>
+        {h.stats?.length > 0 && (
+          <div class="hero-stats">
+            {h.stats.map((s) => (
+              <div>
+                <div class="stat-label">{s.label}</div>
+                <div>{s.value}</div>
+              </div>
+            ))}
+          </div>
+        )}
         {h.reelUrl && <a class="cs-index-link hero-reel" href={h.reelUrl} target="_blank" rel="noopener">Watch reel ↗</a>}
       </div>
       {h.secondary && (
