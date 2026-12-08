@@ -198,7 +198,7 @@ p { margin: 0; }
   0%   { stroke-dashoffset: 6em;  animation-timing-function: cubic-bezier(0.42, 0, 1, 1); }
   55%  { stroke-dashoffset: 0; }
   85%  { stroke-dashoffset: 0;  opacity: 1; animation-timing-function: ease; }
-  96%  { stroke-dashoffset: 0;  opacity: 0; }
+  88%  { stroke-dashoffset: 0;  opacity: 0; }
   100% { stroke-dashoffset: 6em; opacity: 0; }
 }
 .sr-only {
