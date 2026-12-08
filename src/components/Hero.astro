@@ -132,5 +132,48 @@ const intervalMs = Math.max(1, Number(h.rotateSeconds) || 4) * 1000;
     start();
     reduce.addEventListener?.('change', start);
     document.addEventListener('visibilitychange', () => (document.hidden ? window.clearInterval(timer) : start()));
+
+    // Scroll drift: as the title rises, CREATIVE slides off to the left and the
+    // rotating word slides off to the right. Each one is just about out of frame
+    // by the time it reaches the top of the window.
+    const outline = title.querySelector<HTMLElement>('.hero-title-outline');
+    if (outline) {
+      const lines = [
+        { el: outline, dir: -1, top: 0, dist: 0 },
+        { el: rot, dir: 1, top: 0, dist: 0 },
+      ];
+      const measure = () => {
+        const vw = document.documentElement.clientWidth;
+        for (const l of lines) {
+          l.el.style.translate = '';
+          const r = l.el.getBoundingClientRect();
+          l.top = Math.max(1, r.top + window.scrollY);
+          // Left word: travel until its right edge reaches 0. Right word: until the
+          // widest word's left edge reaches the window's right edge.
+          if (l.dir < 0) l.dist = r.right;
+          else {
+            const ww = Math.max(...words.map((w) => w.getBoundingClientRect().width));
+            l.dist = vw - (r.left + (r.width - ww) / 2);
+          }
+        }
+        apply();
+      };
+      let queued = false;
+      const apply = () => {
+        queued = false;
+        const off = reduce.matches;
+        for (const l of lines) {
+          const p = off ? 0 : Math.min(1, Math.max(0, window.scrollY / l.top));
+          l.el.style.translate = p ? `${(l.dir * p * l.dist).toFixed(1)}px 0` : '';
+        }
+      };
+      window.addEventListener('scroll', () => {
+        if (!queued) { queued = true; requestAnimationFrame(apply); }
+      }, { passive: true });
+      measure();
+      document.fonts?.ready.then(measure);
+      window.addEventListener('resize', measure);
+      reduce.addEventListener?.('change', apply);
+    }
   }
 </script>

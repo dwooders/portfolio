@@ -164,6 +164,8 @@ p { margin: 0; }
 }
 .hero-kicker-text { font-weight: 900; }
 .hero-kicker-slash { font-weight: 300; color: #757575; }
+.hero-title-outline,
+.hero-rotator { will-change: translate; } /* scroll drift (Hero.astro) */
 .hero-title-outline {
   color: transparent;
   -webkit-text-stroke: clamp(1px, 0.12vw, 2px) var(--accent);
