@@ -218,6 +218,8 @@ const intervalMs = Math.max(1, Number(h.rotateSeconds) || 4) * 1000;
         inkQueued = false;
         const p = Math.min(1, Math.max(0, (window.scrollY - from) / (to - from)));
         intro.style.setProperty('--ink', p.toFixed(3));
+        // Photo card: same progress, eased in and out so it glides and settles.
+        intro.style.setProperty('--fly', (p * p * (3 - 2 * p)).toFixed(3));
       };
       window.addEventListener('scroll', () => {
         if (!inkQueued) { inkQueued = true; requestAnimationFrame(ink); }
