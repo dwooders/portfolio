@@ -146,6 +146,18 @@ p { margin: 0; }
   margin-bottom: clamp(32px, 5.5vw, 80px);
   border-bottom: 1px solid #262626;
 }
+/* Home hero: the rule is drawn by ::after so it can collapse toward the centre
+   over the first 100px of scroll (--rule set in Hero.astro). */
+.hero .hero-meta-row { position: relative; border-bottom: 0; }
+.hero .hero-meta-row::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 1px;
+  background: #262626;
+  transform: scaleX(var(--rule, 1));
+  transform-origin: center;
+}
 /* Title: "CREATIVE" (outline, beside the kicker) over "STRATEGIST" (solid, full width).
    One fluid size drives both lines; STRATEGIST is ~5.8em wide, so the size is
    tied to the viewport to always fill, never overflow, the content width. */
