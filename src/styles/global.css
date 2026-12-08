@@ -216,7 +216,7 @@ p { margin: 0; }
    view while the previous one slides out the top. */
 .hero-rotator {
   display: grid;
-  justify-items: start;
+  justify-items: center;
   overflow: hidden;
   padding-block: 0.06em;
   margin-block: -0.06em;
