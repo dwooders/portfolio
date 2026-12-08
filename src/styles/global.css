@@ -4,14 +4,16 @@
 :root {
   /* Page background: white, shifted to blue then pink as you scroll the home
      page (index.astro). Tiles are the page colour, a touch darker. */
-  --page-bg: #ffffff;
+  --page-bg: #f9f7f3; /* warm off-white */
   --tile: color-mix(in srgb, var(--page-bg), #000 4.5%);
   --tile-hover: color-mix(in srgb, var(--page-bg), #000 9%);
   --font-display: "Unbounded", "Inter Tight", Helvetica, Arial, sans-serif;
   --accent: #1c69d4;
-  --bg-surface: #ffffff;
+  --bg-surface: #f9f7f3;
   --fg-primary: #262626;
   --fg-secondary: #757575;
+  /* Small grey labels in the intro; darkened while the page is taupe (index.astro). */
+  --muted: #757575;
   --fg-tertiary: #bbbbbb;
   --font: "Inter Tight", Helvetica, Arial, sans-serif;
   --ease: cubic-bezier(0.2, 0, 0.2, 1);
@@ -293,7 +295,7 @@ p { margin: 0; }
   font-size: 10px;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: #757575;
+  color: var(--muted);
   margin-bottom: 12px;
 }
 .headshot-box {
@@ -360,7 +362,7 @@ p { margin: 0; }
   font-size: 10px;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: #757575;
+  color: var(--muted);
   margin-bottom: 6px;
 }
 .hero-secondary {
@@ -957,7 +959,7 @@ img { max-width: 100%; }
 .ct-btn-link { display: inline-block; text-align: center; }
 .page-top { padding-top: 160px; }
 
-.case { background: #fff; border-bottom: 1px solid #262626; padding-bottom: 80px; }
+.case { background: var(--page-bg); border-bottom: 1px solid #262626; padding-bottom: 80px; }
 .case-inner { max-width: 1080px; margin: 0 auto; padding: 0 40px; }
 .case .hero-meta-row { margin-bottom: 56px; }
 .case-h1 {
