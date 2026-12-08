@@ -12,7 +12,7 @@ const items = [...run, ...run];
 </div>
 
 <script>
-  // As the band scrolls into view, its words appear one by one from left to
+  // As the band scrolls into view it fades in, and its words appear one by one from left to
   // right; scrolling back up hides them again. The band keeps drifting, so
   // each word's place on screen decides when it shows.
   const band = document.querySelector<HTMLElement>('.marquee-band');
@@ -29,6 +29,8 @@ const items = [...run, ...run];
       // 0 when the band's top meets the bottom of the window, 1 by the time
       // it's 40% of the way up.
       const p = Math.min(1, Math.max(0, (vh - top) / (vh * 0.4)));
+      // The band itself fades in over the first half of that range.
+      band.style.opacity = Math.min(1, p * 2).toFixed(3);
       const edge = p * 1.08 * vw;
       for (const b of bits) {
         const x = b.getBoundingClientRect().left;
