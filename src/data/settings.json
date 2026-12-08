@@ -10,19 +10,43 @@
     "metaRight": "New York · Worldwide",
     "kicker": "DW/01",
     "headline": "Strategist",
+    "rotatingWords": [
+      "Strategist",
+      "Director",
+      "Designer",
+      "Father",
+      "Dog Owner"
+    ],
+    "rotateSeconds": 2.5,
     "outline": "Creative",
     "headshot": "/images/davy-woodward-headshot.jpg",
     "headshotAlt": "Davy Woodward",
     "intro": "Hi, I'm Davy, a creative director and designer. I work with brands to provide strategic UX/UI, motion graphics and identity design, with 15+ years creating websites and videos for top-tier brands and startups.",
     "stats": [
-      { "label": "Based in", "value": "New York" },
-      { "label": "Available", "value": "Worldwide" },
-      { "label": "Experience", "value": "15+ years" }
+      {
+        "label": "Based in",
+        "value": "New York"
+      },
+      {
+        "label": "Available",
+        "value": "Worldwide"
+      },
+      {
+        "label": "Experience",
+        "value": "15+ years"
+      }
     ],
     "secondary": "Video, Motion, User Experience",
     "reelUrl": "https://www.davywoodward.com/work/show-reel"
   },
-  "marquee": ["Featured Work", "Service Design", "UX/UI", "Motion", "Identity", "Video"],
+  "marquee": [
+    "Featured Work",
+    "Service Design",
+    "UX/UI",
+    "Motion",
+    "Identity",
+    "Video"
+  ],
   "footer": {
     "left": "© Davy Woodward",
     "center": "Designed in New York City",

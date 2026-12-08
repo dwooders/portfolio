@@ -1,6 +1,10 @@
 ---
 import settings from '../data/settings.json';
 const h = settings.hero;
+// Second title line cycles through these words. The first is the one search
+// engines and screen readers get; the rest are decorative.
+const words = (h.rotatingWords?.filter(Boolean).length ? h.rotatingWords.filter(Boolean) : [h.headline]) as string[];
+const intervalMs = Math.max(1, Number(h.rotateSeconds) || 2.5) * 1000;
 ---
 <section id="home" class="hero">
   <div class="hero-crosshair" aria-hidden="true">
@@ -24,7 +28,11 @@ const h = settings.hero;
         </span>
         <span class="hero-title-line hero-title-outline">{h.outline}</span>
       </span>
-      <span class="hero-title-line hero-title-solid">{h.headline}</span>
+      <span class="hero-title-line hero-title-solid hero-rotator" data-interval={intervalMs}>
+        {words.map((w, i) => (
+          <span class:list={['rot-word', { 'is-active': i === 0 }]} aria-hidden={i === 0 ? undefined : 'true'}>{w}</span>
+        ))}
+      </span>
     </h1>
     <div class="hero-intro-row">
       <div class="headshot-frame">
@@ -52,3 +60,45 @@ const h = settings.hero;
     </div>
   </div>
 </section>
+
+<script>
+  // Cycle the hero's second word. Every word sits in the same grid cell, so the
+  // line is always as wide as the longest word and nothing below it moves.
+  const title = document.querySelector<HTMLElement>('.hero-title');
+  const rot = document.querySelector<HTMLElement>('.hero-rotator');
+  if (title && rot) {
+    const words = [...rot.querySelectorAll<HTMLElement>('.rot-word')];
+
+    // Shrink the whole title if the longest word wouldn't fit the line.
+    const fit = () => {
+      title.style.setProperty('--hero-fit', '1');
+      const avail = title.clientWidth;
+      const widest = Math.max(...words.map((w) => w.scrollWidth));
+      title.style.setProperty('--hero-fit', String(Math.min(1, avail / widest)));
+    };
+    fit();
+    document.fonts?.ready.then(fit);
+    new ResizeObserver(fit).observe(title.parentElement!);
+
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let i = 0;
+    let timer: number | undefined;
+    const step = () => {
+      const cur = words[i];
+      i = (i + 1) % words.length;
+      const next = words[i];
+      cur.classList.remove('is-active');
+      cur.classList.add('is-leaving');
+      next.classList.remove('is-leaving');
+      next.classList.add('is-active');
+      window.setTimeout(() => cur.classList.remove('is-leaving'), 700);
+    };
+    const start = () => {
+      window.clearInterval(timer);
+      if (words.length > 1 && !reduce.matches) timer = window.setInterval(step, Number(rot.dataset.interval) || 2500);
+    };
+    start();
+    reduce.addEventListener?.('change', start);
+    document.addEventListener('visibilitychange', () => (document.hidden ? window.clearInterval(timer) : start()));
+  }
+</script>

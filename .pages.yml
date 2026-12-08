@@ -93,6 +93,12 @@ content:
               - { name: kicker, label: Kicker, type: string }
               - { name: outline, label: 'Title line 1 (outline, e.g. Creative)', type: string }
               - { name: headline, label: 'Title line 2 (solid, e.g. Strategist)', type: string }
+              - name: rotatingWords
+                label: Title line 2 — rotating words
+                description: 'Shown one at a time in the solid line. The first word is what search engines read.'
+                type: string
+                list: true
+              - { name: rotateSeconds, label: Seconds per word, type: number, default: 2.5 }
               - { name: headshot, label: Headshot, type: image }
               - { name: headshotAlt, label: Headshot alt text, type: string }
               - { name: intro, label: Intro paragraph, type: text }

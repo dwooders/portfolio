@@ -132,7 +132,7 @@ p { margin: 0; }
 .hero-title {
   --hero-fs: clamp(34px, calc(16.6vw - 16px), 216px);
   font-family: var(--font);
-  font-size: var(--hero-fs);
+  font-size: calc(var(--hero-fs) * var(--hero-fit, 1));
   font-weight: 900;
   line-height: 0.9;
   letter-spacing: -0.04em;
@@ -164,6 +164,27 @@ p { margin: 0; }
 }
 .hero-title-solid {
   margin-top: calc(var(--hero-fs) * -0.04);
+}
+/* Rotating word: all words share one grid cell; the active one slides up into
+   view while the previous one slides out the top. */
+.hero-rotator {
+  display: grid;
+  justify-items: start;
+  overflow: hidden;
+  padding-block: 0.06em;
+  margin-block: -0.06em;
+}
+.rot-word {
+  grid-area: 1 / 1;
+  white-space: nowrap;
+  transform: translateY(105%);
+  opacity: 0;
+  transition: transform 650ms cubic-bezier(0.7, 0, 0.2, 1), opacity 450ms var(--ease);
+}
+.rot-word.is-active { transform: none; opacity: 1; }
+.rot-word.is-leaving { transform: translateY(-105%); opacity: 0; }
+@media (prefers-reduced-motion: reduce) {
+  .rot-word { transition: none; }
 }
 .hero-intro-row {
   display: grid;
