@@ -4,7 +4,7 @@ const h = settings.hero;
 // Second title line cycles through these words. The first is the one search
 // engines and screen readers get; the rest are decorative.
 const words = (h.rotatingWords?.filter(Boolean).length ? h.rotatingWords.filter(Boolean) : [h.headline]) as string[];
-const intervalMs = Math.max(1, Number(h.rotateSeconds) || 3) * 1000;
+const intervalMs = Math.max(1, Number(h.rotateSeconds) || 4) * 1000;
 ---
 <section id="home" class="hero">
   <div class="hero-crosshair" aria-hidden="true">
