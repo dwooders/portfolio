@@ -1,0 +1,27 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import WorkCard from '../../components/WorkCard.astro';
+import Contact from '../../components/Contact.astro';
+const all = (await getCollection('work', ({ data }) => !data.draft)).sort((a, b) => a.data.order - b.data.order);
+---
+<Base title="Work" active="work">
+  <section class="case-studies page-top">
+    <div class="cs-inner">
+      <div class="cs-top">
+        <div>
+          <div class="section-kicker">(02) — Index</div>
+          <h1 class="cs-heading">All Work</h1>
+        </div>
+        <div class="cs-right">
+          <p class="cs-desc">Websites, video, motion, and brand work for clients large and small.</p>
+          <span class="cs-index-link">{String(all.length).padStart(2, '0')} projects</span>
+        </div>
+      </div>
+      <div class="cs-grid">
+        {all.map((entry, i) => <WorkCard entry={entry} index={i} />)}
+      </div>
+    </div>
+  </section>
+  <Contact />
+</Base>

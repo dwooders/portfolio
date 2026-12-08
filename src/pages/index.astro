@@ -1,0 +1,54 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import Marquee from '../components/Marquee.astro';
+import CaseStudies from '../components/CaseStudies.astro';
+import Process from '../components/Process.astro';
+import Services from '../components/Services.astro';
+import About from '../components/About.astro';
+import Contact from '../components/Contact.astro';
+import settings from '../data/settings.json';
+---
+<Base image={settings.hero.headshot}>
+  <Hero />
+  <Marquee />
+  <CaseStudies />
+  <Process />
+  <Services />
+  <About />
+  <Contact />
+</Base>
+
+<script>
+  // Accordion: one stage open at a time.
+  document.getElementById('stages-list')?.addEventListener('click', (e) => {
+    const btn = (e.target as HTMLElement).closest('.stage-trigger');
+    if (!btn) return;
+    const row = btn.closest('.stage-row')!;
+    const wasOpen = row.classList.contains('open');
+    document.querySelectorAll('.stage-row.open').forEach((r) => {
+      r.classList.remove('open');
+      r.querySelector('.stage-trigger')?.setAttribute('aria-expanded', 'false');
+    });
+    if (!wasOpen) {
+      row.classList.add('open');
+      btn.setAttribute('aria-expanded', 'true');
+    }
+  });
+
+  // Highlight the nav link for the section in view.
+  const navLinks = document.querySelectorAll<HTMLAnchorElement>('.nav-link[data-nav]');
+  const io = new IntersectionObserver(
+    (entries) => {
+      for (const e of entries) {
+        if (!e.isIntersecting) continue;
+        const active = document.querySelector(`.nav-link[data-nav="${e.target.id}"]`);
+        if (!active) continue;
+        navLinks.forEach((l) => l.classList.remove('is-active'));
+        active.classList.add('is-active');
+      }
+    },
+    { rootMargin: '-40% 0px -55% 0px', threshold: 0 },
+  );
+  document.querySelectorAll('section[id]').forEach((s) => io.observe(s));
+</script>

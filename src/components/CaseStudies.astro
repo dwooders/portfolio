@@ -1,0 +1,24 @@
+---
+import { getCollection } from 'astro:content';
+import WorkCard from './WorkCard.astro';
+const all = (await getCollection('work', ({ data }) => !data.draft)).sort((a, b) => a.data.order - b.data.order);
+const featured = all.filter((e) => e.data.featured);
+const pad = (n: number) => String(n).padStart(2, '0');
+---
+<section id="work" class="case-studies">
+  <div class="cs-inner">
+    <div class="cs-top">
+      <div>
+        <div class="section-kicker">(02) — Case Studies</div>
+        <h2 class="cs-heading">Featured Work</h2>
+      </div>
+      <div class="cs-right">
+        <p class="cs-desc">Selected collaborations across video, motion, and digital, for brands from Deloitte and Vogue to Jones New York. Each project starts with strategy and ends with craft.</p>
+        <a href="/work/" class="cs-index-link">All work {pad(featured.length)} / {pad(all.length)} ↗</a>
+      </div>
+    </div>
+    <div class="cs-grid">
+      {featured.map((entry, i) => <WorkCard entry={entry} index={i} />)}
+    </div>
+  </div>
+</section>

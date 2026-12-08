@@ -1,0 +1,52 @@
+---
+import settings from '../data/settings.json';
+const h = settings.hero;
+---
+<section id="home" class="hero">
+  <div class="hero-crosshair" aria-hidden="true">
+    <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+      <line x1="10" y1="0" x2="10" y2="20" stroke="currentColor" stroke-width="1" />
+      <line x1="0" y1="10" x2="20" y2="10" stroke="currentColor" stroke-width="1" />
+      <circle cx="10" cy="10" r="6" stroke="currentColor" stroke-width="1" fill="none" />
+    </svg>
+  </div>
+  <div class="hero-inner">
+    <div class="hero-meta-row">
+      <span>{h.metaLeft}</span>
+      <span class="hide-sm">{h.metaCenter}</span>
+      <span>{h.metaRight}</span>
+    </div>
+    <div class="hero-headline-row">
+      <div class="hero-kicker-col">
+        <span class="hero-kicker-text">{h.kicker}</span>
+        <span class="hero-kicker-slash">/</span>
+      </div>
+      <h1 class="hero-h1">{h.headline}</h1>
+    </div>
+    <div class="hero-outline" aria-hidden="true">{h.outline}</div>
+    <div class="hero-intro-row">
+      <div class="headshot-frame">
+        <div class="headshot-meta"><span>FIG. 01</span><span>{settings.logoBold}</span></div>
+        <div class="headshot-box">
+          {h.headshot && <img src={h.headshot} alt={h.headshotAlt} width="520" height="572" />}
+          <div class="headshot-mark"></div>
+        </div>
+      </div>
+      <div class="hero-copy">
+        <p class="hero-intro-p"><span class="drop-mark">●</span>{h.intro}</p>
+        <div class="hero-stats">
+          {h.stats.map((s) => (
+            <div>
+              <div class="stat-label">{s.label}</div>
+              <div>{s.value}</div>
+            </div>
+          ))}
+        </div>
+        {h.reelUrl && <a class="cs-index-link hero-reel" href={h.reelUrl} target="_blank" rel="noopener">Watch reel ↗</a>}
+      </div>
+      <div class="hero-secondary">
+        <h2 class="hero-h2">{h.secondary}</h2>
+      </div>
+    </div>
+  </div>
+</section>

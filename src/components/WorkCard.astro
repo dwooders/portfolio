@@ -1,0 +1,22 @@
+---
+import type { CollectionEntry } from 'astro:content';
+interface Props { entry: CollectionEntry<'work'>; index: number }
+const { entry, index } = Astro.props;
+const d = entry.data;
+const fig = String(index + 1).padStart(2, '0');
+---
+<a href={`/work/${entry.id}/`} class="cs-card">
+  <div class="cs-card-head">
+    <div>
+      <div class="cs-fig">FIG. {fig}</div>
+      <h3 class="cs-title">{d.title}</h3>
+      <div class="cs-meta">{d.discipline}</div>
+    </div>
+    <span class="cs-view">View case study</span>
+  </div>
+  <div class="cs-image">
+    <img src={d.thumbnail} alt={`${d.title}: ${d.discipline}`} loading="lazy" decoding="async" width="800" height="650" />
+    <div class="cs-image-overlay"><span>Open project</span><span>→</span></div>
+  </div>
+  <div class="cs-footer"><span>{d.tags.join(' · ') || d.category}</span><span>{d.year ?? d.category}</span></div>
+</a>

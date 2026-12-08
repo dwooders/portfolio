@@ -1,0 +1,12 @@
+---
+import settings from '../data/settings.json';
+// Repeat the tokens so the track is always wider than the screen, then
+// duplicate the whole run for a seamless -50% loop.
+const run = Array.from({ length: Math.max(2, Math.ceil(12 / settings.marquee.length)) }, () => settings.marquee).flat();
+const items = [...run, ...run];
+---
+<div class="marquee-band" aria-hidden="true">
+  <div class="marquee-track">
+    {items.map((t) => (<><span class="marquee-tok">{t}</span><span class="marquee-x">×</span></>))}
+  </div>
+</div>

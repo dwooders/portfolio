@@ -1,0 +1,75 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Contact from '../../components/Contact.astro';
+
+export async function getStaticPaths() {
+  const all = (await getCollection('work', ({ data }) => !data.draft)).sort((a, b) => a.data.order - b.data.order);
+  return all.map((entry, i) => ({
+    params: { slug: entry.id },
+    props: { entry, prev: all[i - 1] ?? all[all.length - 1], next: all[i + 1] ?? all[0] },
+  }));
+}
+
+const { entry, prev, next } = Astro.props;
+const d = entry.data;
+const { Content } = await render(entry);
+
+// Accept normal Vimeo/YouTube page links as well as embed links.
+function embedUrl(url: string) {
+  const vimeo = url.match(/vimeo\.com\/(?:video\/)?(\d+)/);
+  if (vimeo) return `https://player.vimeo.com/video/${vimeo[1]}?dnt=1`;
+  const yt = url.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/))([\w-]{11})/);
+  if (yt) return `https://www.youtube-nocookie.com/embed/${yt[1]}`;
+  return url;
+}
+---
+<Base title={`${d.title}: ${d.discipline}`} description={d.summary} image={d.cover ?? d.thumbnail} active="work">
+  <article class="case page-top">
+    <div class="case-inner">
+      <div class="hero-meta-row">
+        <a href="/#work">← Back to work</a>
+        <span class="hide-sm">{d.tags.join(' · ')}</span>
+        <span>{d.year ?? d.category}</span>
+      </div>
+      <div class="section-kicker">{d.tagline}</div>
+      <h1 class="case-h1">{d.title}</h1>
+      <p class="case-discipline">{d.discipline}</p>
+    </div>
+    {d.cover && (
+      <div class="case-cover"><img src={d.cover} alt={`${d.title} cover`} /></div>
+    )}
+    <div class="case-inner case-body">
+      <div class="case-text"><Content /></div>
+      {d.liveUrl && <p><a class="cs-index-link" href={d.liveUrl} target="_blank" rel="noopener">View the live site ↗</a></p>}
+    </div>
+    {d.videos.length > 0 && (
+      <div class="case-inner case-media">
+        {d.videos.map((v) => (
+          <figure>
+            <div class="case-video">
+              <iframe src={embedUrl(v.url)} title={v.title ?? d.title} loading="lazy" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
+            </div>
+            {v.title && <figcaption>{v.title}</figcaption>}
+          </figure>
+        ))}
+      </div>
+    )}
+    {d.gallery.length > 0 && (
+      <div class="case-inner case-media">
+        {d.gallery.map((g) => (
+          <figure>
+            <img src={g.image} alt={g.caption ?? `${d.title} screen`} loading="lazy" decoding="async" />
+            {g.caption && <figcaption>{g.caption}</figcaption>}
+          </figure>
+        ))}
+      </div>
+    )}
+    <nav class="case-inner case-pager" aria-label="More projects">
+      <a href={`/work/${prev.id}/`}>◄ {prev.data.title}</a>
+      <a href="/work/">All work</a>
+      <a href={`/work/${next.id}/`}>{next.data.title} ►</a>
+    </nav>
+  </article>
+  <Contact />
+</Base>

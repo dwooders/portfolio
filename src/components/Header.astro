@@ -1,0 +1,26 @@
+---
+import settings from '../data/settings.json';
+const { active = 'home' } = Astro.props;
+const links = [
+  { id: 'home', href: '/#home', label: 'Home' },
+  { id: 'work', href: '/#work', label: 'Case Studies' },
+  { id: 'services', href: '/#services', label: 'Services' },
+  { id: 'about', href: '/#about', label: 'About' },
+  { id: 'contact', href: '/#contact', label: 'Contact' },
+];
+---
+<header class="site-header">
+  <div class="header-inner">
+    <a href="/" class="header-logo" aria-label="Davy Woodward, home">
+      <span class="logo-bold">{settings.logoBold}</span>
+      <span class="logo-slash">/</span>
+      <span class="logo-light">{settings.logoLight}</span>
+    </a>
+    <nav class="header-nav" aria-label="Main">
+      {links.map((l) => (
+        <a href={l.href} class:list={['nav-link', { 'is-active': l.id === active }]} data-nav={l.id}>{l.label}</a>
+      ))}
+    </nav>
+    <a href="/#contact" class="header-cta">{settings.headerCta}</a>
+  </div>
+</header>

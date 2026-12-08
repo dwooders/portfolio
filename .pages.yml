@@ -1,0 +1,193 @@
+# Pages CMS configuration — https://pagescms.org/docs/
+# Open https://app.pagescms.org, sign in with GitHub, and pick dwooders/portfolio.
+# Every save is a commit; Cloudflare rebuilds the site from that commit.
+
+settings:
+  content:
+    merge: true # keep any keys these forms don't describe
+
+media:
+  - name: images
+    label: Images
+    input: public/images
+    output: /images
+    categories: [image]
+    rename: safe
+    maxsize: 5MB
+
+content:
+  # ── Case studies ────────────────────────────────────────────
+  - name: work
+    label: Case studies
+    icon: Briefcase01
+    type: collection
+    path: src/content/work
+    filename: '{primary}.md'
+    create:
+      label: Add a case study
+    view:
+      primary: title
+      fields: [title, discipline, category, featured, order]
+      sort: [order, title]
+      search: [title, discipline, tags]
+      default: { sort: order, order: asc }
+    fields:
+      - { name: title, label: Client / project, type: string, required: true }
+      - { name: discipline, label: Discipline, type: string, required: true, description: 'Shown under the title, e.g. "Marketing website".' }
+      - { name: tagline, label: Tagline, type: string, description: 'Short line above the title on the project page.' }
+      - { name: summary, label: Summary, type: text, description: 'One or two sentences for search engines and link previews.' }
+      - name: category
+        label: Category
+        type: select
+        default: Website
+        options: { values: [Website, Video, Branding] }
+      - { name: tags, label: Tags, type: string, list: true, description: 'e.g. UX/UI, Video, Motion, Scriptwriting' }
+      - { name: year, label: Year, type: string }
+      - { name: thumbnail, label: Card image, type: image, required: true, description: 'Shown on the home page and the work index. Landscape, about 800 × 650.' }
+      - { name: cover, label: Cover image, type: image, description: 'Wide image at the top of the project page.' }
+      - { name: featured, label: Show on home page, type: boolean, default: false }
+      - { name: order, label: Sort order, type: number, default: 100, description: 'Lower numbers come first.' }
+      - { name: liveUrl, label: Live site URL, type: string }
+      - name: videos
+        label: Videos
+        type: object
+        list:
+          collapsible: { collapsed: true, summary: '{index}. {title}' }
+        fields:
+          - { name: title, label: Title, type: string }
+          - { name: url, label: Vimeo or YouTube link, type: string, required: true }
+      - name: gallery
+        label: Gallery
+        type: object
+        list:
+          collapsible: { collapsed: true, summary: '{index}. {caption}' }
+        fields:
+          - { name: image, label: Image, type: image, required: true }
+          - { name: caption, label: Caption, type: string }
+      - { name: draft, label: Hide (draft), type: boolean, default: false }
+      - { name: body, label: Write-up, type: rich-text }
+
+  # ── Home page sections ─────────────────────────────────────
+  - name: home
+    label: Home page
+    type: group
+    items:
+      - name: settings
+        label: Header, hero & footer
+        icon: Home01
+        type: file
+        path: src/data/settings.json
+        fields:
+          - { name: siteTitle, label: Browser title, type: string }
+          - { name: description, label: SEO description, type: text }
+          - { name: logoBold, label: Logo (bold part), type: string }
+          - { name: logoLight, label: Logo (light part), type: string }
+          - { name: headerCta, label: Header button text, type: string }
+          - name: hero
+            label: Hero
+            type: object
+            fields:
+              - { name: metaLeft, label: Top row left, type: string }
+              - { name: metaCenter, label: Top row centre, type: string }
+              - { name: metaRight, label: Top row right, type: string }
+              - { name: kicker, label: Kicker, type: string }
+              - { name: headline, label: Big headline, type: string }
+              - { name: outline, label: Outline word, type: string }
+              - { name: headshot, label: Headshot, type: image }
+              - { name: headshotAlt, label: Headshot alt text, type: string }
+              - { name: intro, label: Intro paragraph, type: text }
+              - name: stats
+                label: Facts
+                type: object
+                list: { max: 3 }
+                fields:
+                  - { name: label, type: string }
+                  - { name: value, type: string }
+              - { name: secondary, label: Secondary headline, type: text }
+              - { name: reelUrl, label: Reel link, type: string }
+          - { name: marquee, label: Scrolling band words, type: string, list: true }
+          - name: footer
+            label: Footer
+            type: object
+            fields:
+              - { name: left, type: string }
+              - { name: center, type: string }
+              - { name: right, type: string }
+
+      - name: process
+        label: Process
+        icon: Task01
+        type: file
+        path: src/data/process.json
+        fields:
+          - { name: kicker, type: string }
+          - { name: headline, type: string }
+          - { name: headlineOutline, label: Headline (outline part), type: string }
+          - name: stages
+            label: Stages
+            type: object
+            list:
+              collapsible: { collapsed: true, summary: '{index}. {title}' }
+            fields:
+              - { name: title, type: string, required: true }
+              - { name: body, type: text }
+
+      - name: services
+        label: Services
+        icon: Settings01
+        type: file
+        path: src/data/services.json
+        fields:
+          - { name: kicker, type: string }
+          - { name: headlineStart, label: Headline start, type: string }
+          - { name: headlineAccent, label: Headline accent word, type: string }
+          - { name: headlineEnd, label: Headline end, type: string }
+          - { name: ledeLeft, label: Left paragraph, type: text }
+          - { name: ledeRight, label: Right paragraph, type: text }
+          - name: groups
+            label: Lists (first two go left, next two right)
+            type: object
+            list: { max: 4 }
+            fields:
+              - { name: title, type: string }
+              - { name: items, type: string, list: true }
+
+      - name: about
+        label: About
+        icon: User
+        type: file
+        path: src/data/about.json
+        fields:
+          - { name: kicker, type: string }
+          - { name: headlineLine1, label: Headline line 1, type: string }
+          - { name: headlineBold, label: Headline line 2 (bold), type: string }
+          - { name: headlineOutline, label: Headline line 3 (outline), type: string }
+          - { name: paragraphs, type: text, list: true }
+          - name: stats
+            type: object
+            list: { max: 4 }
+            fields:
+              - { name: number, type: string }
+              - { name: label, type: string }
+
+      - name: contact
+        label: Contact
+        icon: Mail01
+        type: file
+        path: src/data/contact.json
+        fields:
+          - { name: kicker, type: string }
+          - { name: headline, type: string }
+          - { name: headlineOutline, label: Headline (outline part), type: string }
+          - { name: email, type: string }
+          - { name: phone, type: string }
+          - { name: location, type: string }
+          - name: socials
+            type: object
+            list: true
+            fields:
+              - { name: label, type: string }
+              - { name: url, type: string }
+          - { name: status, label: '"Now" column', type: string, list: true }
+          - { name: note, type: text }
+          - { name: cta, label: Big link text, type: string }

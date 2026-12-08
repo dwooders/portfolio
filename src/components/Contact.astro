@@ -1,0 +1,46 @@
+---
+import c from '../data/contact.json';
+import settings from '../data/settings.json';
+const tel = c.phone ? 'tel:+1' + c.phone.replace(/\D/g, '') : '';
+---
+<section id="contact" class="contact">
+  <div class="ct-inner">
+    <div class="ct-kicker">{c.kicker}</div>
+    <h2 class="ct-h2">{c.headline}<br /><span class="ct-outline">{c.headlineOutline}</span></h2>
+    <div class="ct-grid">
+      <div>
+        <div class="ct-col-title">Direct</div>
+        <ul class="ct-list">
+          {c.email && <li><a href={`mailto:${c.email}`} class="ct-link">{c.email}</a></li>}
+          {c.phone && <li><a href={tel} class="ct-link">{c.phone}</a></li>}
+          {c.location && <li>{c.location}</li>}
+        </ul>
+      </div>
+      <div>
+        <div class="ct-col-title">Elsewhere</div>
+        <ul class="ct-list">
+          {c.socials.map((s) => <li><a href={s.url} class="ct-link" target="_blank" rel="noopener">{s.label} ↗</a></li>)}
+        </ul>
+      </div>
+      <div>
+        <div class="ct-col-title">Now</div>
+        <ul class="ct-list">
+          {c.status.map((s, i) => <li>{i === 0 && <span class="ct-dot"></span>}{s}</li>)}
+        </ul>
+      </div>
+      <div>
+        <div class="ct-col-title">Say hello</div>
+        <p class="ct-note">{c.note}</p>
+        <a href={`mailto:${c.email}?subject=Reaching%20out...`} class="ct-btn ct-btn-link">Email me →</a>
+      </div>
+    </div>
+    <div class="ct-big-cta">
+      <a href={`mailto:${c.email}?subject=Reaching%20out...`} class="ct-big-link">{c.cta}</a>
+    </div>
+    <div class="ct-footer">
+      <span>{settings.footer.left} · {new Date().getFullYear()}</span>
+      <span class="hide-sm">{settings.footer.center}</span>
+      <span>{settings.footer.right}</span>
+    </div>
+  </div>
+</section>
