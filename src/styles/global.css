@@ -220,6 +220,9 @@ p { margin: 0; }
   overflow: hidden;
   padding-block: 0.06em;
   margin-block: -0.06em;
+  /* pulls the word up so ~25px separates it from CREATIVE at full size
+     (50 device px on a Retina screen); scales with the title */
+  margin-top: -0.098em;
 }
 .rot-word {
   grid-area: 1 / 1;
