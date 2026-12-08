@@ -26,9 +26,9 @@ const items = [...run, ...run];
       const vh = window.innerHeight;
       const vw = document.documentElement.clientWidth;
       const top = band.getBoundingClientRect().top;
-      // 0 when the band's top meets the bottom of the window, 1 by the time
-      // it's 40% of the way up.
-      const p = Math.min(1, Math.max(0, (vh - top) / (vh * 0.4)));
+      // 0 until the band is 20% of the way up the window, 1 by the time
+      // it's 65% of the way up.
+      const p = Math.min(1, Math.max(0, (vh * 0.8 - top) / (vh * 0.45)));
       // The band itself fades in over the first half of that range.
       band.style.opacity = Math.min(1, p * 2).toFixed(3);
       const edge = p * 1.08 * vw;
