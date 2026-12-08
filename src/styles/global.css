@@ -286,9 +286,9 @@ p { margin: 0; }
 }
 .headshot-frame {
   order: 2;
-  /* Flies in from the right, turning from 60deg to flat, as you scroll
+  /* Slides in from the right as you scroll
      (--fly 0..1 set in Hero.astro). */
-  transform: translateX(calc((1 - var(--fly, 1)) * 40vw)) rotate(calc((1 - var(--fly, 1)) * 60deg));
+  transform: translateX(calc((1 - var(--fly, 1)) * 40vw));
   transform-origin: 50% 50%;
   will-change: transform;
   background: var(--tile);
