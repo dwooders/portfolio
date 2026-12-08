@@ -36,6 +36,39 @@ import settings from '../data/settings.json';
     }
   });
 
+  // Page colour journey: white, easing to blue as the intro scrolls in, then
+  // to pink once the ticker has scrolled past. Fully reversible.
+  {
+    const WHITE = [255, 255, 255];
+    const BLUE = [201, 220, 247]; // #c9dcf7
+    const PINK = [255, 211, 232]; // #ffd3e8
+    const intro = document.querySelector<HTMLElement>('.hero-intro-row');
+    const band = document.querySelector<HTMLElement>('.marquee-band');
+    const root = document.documentElement;
+    const clamp = (n: number) => Math.min(1, Math.max(0, n));
+    const mix = (a: number[], b: number[], t: number) => a.map((v, i) => Math.round(v + (b[i] - v) * t));
+    let queued = false;
+    const paint = () => {
+      queued = false;
+      if (!intro || !band) return;
+      const vh = window.innerHeight;
+      // Blue: starts with the first scroll (or once the intro peeks in, if it's
+      // below the fold) and is complete when the intro's top is 35% down the window.
+      const top = intro.getBoundingClientRect().top + window.scrollY;
+      const from = Math.max(0, top - vh);
+      const to = Math.max(from + 200, top - vh * 0.35);
+      const toBlue = clamp((window.scrollY - from) / (to - from));
+      // Pink: as the ticker's bottom edge travels from 60% of the window to the top.
+      const toPink = clamp((vh * 0.6 - band.getBoundingClientRect().bottom) / (vh * 0.6));
+      const c = mix(mix(WHITE, BLUE, toBlue), PINK, toPink);
+      root.style.setProperty('--page-bg', `rgb(${c.join(',')})`);
+    };
+    const kick = () => { if (!queued) { queued = true; requestAnimationFrame(paint); } };
+    window.addEventListener('scroll', kick, { passive: true });
+    window.addEventListener('resize', kick);
+    paint();
+  }
+
   // Highlight the nav link for the section in view.
   const navLinks = document.querySelectorAll<HTMLAnchorElement>('.nav-link[data-nav]');
   const io = new IntersectionObserver(

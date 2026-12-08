@@ -2,8 +2,11 @@
    TOKENS
    ============================================================ */
 :root {
-  --tile: #f4f4f3;
-  --tile-hover: #e9e9e7;
+  /* Page background: white, shifted to blue then pink as you scroll the home
+     page (index.astro). Tiles are the page colour, a touch darker. */
+  --page-bg: #ffffff;
+  --tile: color-mix(in srgb, var(--page-bg), #000 4.5%);
+  --tile-hover: color-mix(in srgb, var(--page-bg), #000 9%);
   --font-display: "Unbounded", "Inter Tight", Helvetica, Arial, sans-serif;
   --accent: #1c69d4;
   --bg-surface: #ffffff;
@@ -19,7 +22,7 @@ html { scroll-behavior: smooth; }
 body {
   overflow-x: clip;
   margin: 0;
-  background: #fff;
+  background: var(--page-bg);
   color: #262626;
   font-family: var(--font);
   font-size: 16px;
@@ -105,7 +108,7 @@ p { margin: 0; }
 .hero {
   position: relative;
   padding-top: 80px;
-  background: #fff;
+  background: var(--page-bg);
   border-bottom: 1px solid #262626;
   overflow: hidden;
 }
@@ -431,7 +434,7 @@ p { margin: 0; }
    CASE STUDIES
    ============================================================ */
 .case-studies {
-  background: #fff;
+  background: var(--page-bg);
   padding: 120px 0 100px;
   border-bottom: 1px solid #262626;
 }
@@ -583,7 +586,7 @@ p { margin: 0; }
    STAGES / PROCESS
    ============================================================ */
 .stages {
-  background: #fff;
+  background: var(--page-bg);
   padding: 120px 0;
   border-bottom: 1px solid #262626;
 }
@@ -681,7 +684,7 @@ p { margin: 0; }
    SERVICES
    ============================================================ */
 .services {
-  background: #fff;
+  background: var(--page-bg);
   padding: 120px 0;
   border-bottom: 1px solid #262626;
 }
