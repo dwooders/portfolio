@@ -177,5 +177,33 @@ const intervalMs = Math.max(1, Number(h.rotateSeconds) || 4) * 1000;
       window.addEventListener('resize', measure);
       reduce.addEventListener?.('change', apply);
     }
+
+    // Intro text: pale at first, reaching full colour by the time it's
+    // a little above the middle of the window.
+    const intro = document.querySelector<HTMLElement>('.hero-intro-row');
+    const copy = intro?.querySelector<HTMLElement>('.hero-copy');
+    if (intro && copy) {
+      let from = 0;
+      let to = 1;
+      const measureInk = () => {
+        const top = copy.getBoundingClientRect().top + window.scrollY;
+        const vh = window.innerHeight;
+        from = Math.max(0, top - vh);
+        to = Math.max(from + 150, top - vh * 0.45);
+        ink();
+      };
+      let inkQueued = false;
+      const ink = () => {
+        inkQueued = false;
+        const p = Math.min(1, Math.max(0, (window.scrollY - from) / (to - from)));
+        intro.style.setProperty('--ink', p.toFixed(3));
+      };
+      window.addEventListener('scroll', () => {
+        if (!inkQueued) { inkQueued = true; requestAnimationFrame(ink); }
+      }, { passive: true });
+      measureInk();
+      document.fonts?.ready.then(measureInk);
+      window.addEventListener('resize', measureInk);
+    }
   }
 </script>

@@ -238,6 +238,12 @@ p { margin: 0; }
 @media (prefers-reduced-motion: reduce) {
   .rot-word { transition: none; }
 }
+/* Intro text starts pale and darkens to full colour as you scroll (Hero.astro sets --ink). */
+.hero-copy,
+.headshot-meta { opacity: calc(0.28 + 0.72 * var(--ink, 1)); }
+@media (prefers-reduced-motion: reduce) {
+  .hero-copy, .headshot-meta { opacity: 1; }
+}
 .hero-intro-row {
   display: grid;
   grid-template-columns: 260px 1fr;
