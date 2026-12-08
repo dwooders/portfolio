@@ -98,7 +98,7 @@ content:
                 description: 'Shown one at a time in the solid line. The first word is what search engines read.'
                 type: string
                 list: true
-              - { name: rotateSeconds, label: Seconds per word, type: number, default: 2.5 }
+              - { name: rotateSeconds, label: Seconds per word, type: number, default: 3 }
               - { name: headshot, label: Headshot, type: image }
               - { name: headshotAlt, label: Headshot alt text, type: string }
               - { name: intro, label: Intro paragraph, type: text }
