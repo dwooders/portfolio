@@ -313,8 +313,21 @@ p { margin: 0; }
   grid-template-columns: 1fr 1fr 1fr;
   gap: 24px;
   padding-top: 24px;
-  border-top: 1px solid #262626;
+  position: relative;
   font-size: 13px;
+}
+/* The rule above the stats grows left to right with the same scroll progress (--ink). */
+.hero-stats::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 1px;
+  background: #262626;
+  transform-origin: left center;
+  transform: scaleX(calc(0.01 + 0.99 * var(--ink, 1)));
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-stats::before { transform: none; }
 }
 .stat-label {
   font-size: 10px;
