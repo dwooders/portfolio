@@ -109,7 +109,7 @@ content:
                 fields:
                   - { name: label, type: string }
                   - { name: value, type: string }
-              - { name: secondary, label: Secondary headline, type: text }
+              - { name: secondary, label: Secondary headline (leave empty to hide), type: text }
               - { name: reelUrl, label: Reel link, type: string }
           - { name: marquee, label: Scrolling band words, type: string, list: true }
           - name: footer

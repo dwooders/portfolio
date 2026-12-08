@@ -86,9 +86,11 @@ const intervalMs = Math.max(1, Number(h.rotateSeconds) || 4) * 1000;
         </div>
         {h.reelUrl && <a class="cs-index-link hero-reel" href={h.reelUrl} target="_blank" rel="noopener">Watch reel ↗</a>}
       </div>
-      <div class="hero-secondary">
-        <h2 class="hero-h2">{h.secondary}</h2>
-      </div>
+      {h.secondary && (
+        <div class="hero-secondary">
+          <h2 class="hero-h2">{h.secondary}</h2>
+        </div>
+      )}
     </div>
   </div>
 </section>
