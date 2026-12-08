@@ -2,6 +2,8 @@
    TOKENS
    ============================================================ */
 :root {
+  --tile: #f4f4f3;
+  --tile-hover: #e9e9e7;
   --font-display: "Unbounded", "Inter Tight", Helvetica, Arial, sans-serif;
   --accent: #1c69d4;
   --bg-surface: #ffffff;
@@ -172,9 +174,11 @@ p { margin: 0; }
   align-items: start;
 }
 .headshot-frame {
-  border: 1px solid #262626;
+  background: var(--tile);
   padding: 12px;
+  transition: background-color 240ms var(--ease);
 }
+.headshot-frame:hover { background: var(--tile-hover); }
 .headshot-meta {
   display: flex;
   justify-content: space-between;
@@ -361,11 +365,12 @@ p { margin: 0; }
 .cs-card {
   display: block;
   min-width: 0;
-  border: 1px solid #262626;
-  background: #fff;
+  background: var(--tile);
   padding: 16px;
   cursor: pointer;
+  transition: background-color 240ms var(--ease);
 }
+.cs-card:hover, .cs-card:focus-visible { background: var(--tile-hover); }
 .cs-card-head {
   display: flex;
   justify-content: space-between;
