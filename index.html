@@ -1,0 +1,1344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Davy Woodward — Creative Strategist, Designer, Storyteller</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,300;0,400;0,700;0,900;1,300;1,400;1,700;1,900&display=swap" rel="stylesheet" />
+  <style>
+    /* ============================================================
+       TOKENS
+       ============================================================ */
+    :root {
+      --accent: #1c69d4;
+      --bg-surface: #ffffff;
+      --fg-primary: #262626;
+      --fg-secondary: #757575;
+      --fg-tertiary: #bbbbbb;
+      --font: "Inter Tight", Helvetica, Arial, sans-serif;
+      --ease: cubic-bezier(0.2, 0, 0.2, 1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: #fff;
+      color: #262626;
+      font-family: var(--font);
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+    }
+    ::selection { background: var(--accent); color: #fff; }
+    a { text-decoration: none; color: inherit; }
+    ul { list-style: none; padding: 0; margin: 0; }
+    p { margin: 0; }
+
+    /* ============================================================
+       HEADER
+       ============================================================ */
+    .site-header {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 50;
+      height: 80px;
+      background: rgba(10,10,10,0.72);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      color: #fff;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .header-inner {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 0 40px;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .header-logo {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 4px;
+      font-family: var(--font);
+      font-size: 18px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #fff;
+      line-height: 1.3;
+    }
+    .logo-bold { font-weight: 900; }
+    .logo-slash { font-weight: 300; color: #757575; }
+    .logo-light { font-weight: 300; }
+    .header-nav { display: flex; gap: 40px; }
+    .nav-link {
+      font-size: 14px;
+      font-weight: 900;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      color: #fff;
+      transition: color 120ms var(--ease);
+    }
+    .nav-link.is-active { color: var(--accent); }
+    .header-cta {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #fff;
+      padding: 10px 18px;
+      border: 1px solid #fff;
+      transition: background 120ms var(--ease), color 120ms var(--ease);
+    }
+    .header-cta:hover { background: #fff; color: #0a0a0a; }
+
+    /* ============================================================
+       HERO
+       ============================================================ */
+    .hero {
+      position: relative;
+      padding-top: 80px;
+      background: #fff;
+      border-bottom: 1px solid #262626;
+      overflow: hidden;
+    }
+    .hero-crosshair {
+      position: absolute;
+      top: 100px; left: 40px;
+      z-index: 2;
+      color: #757575;
+    }
+    .hero-inner {
+      position: relative;
+      z-index: 1;
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 60px 40px 100px;
+    }
+    .hero-meta-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #757575;
+      padding-bottom: 24px;
+      margin-bottom: 80px;
+      border-bottom: 1px solid #262626;
+    }
+    .hero-headline-row {
+      display: grid;
+      grid-template-columns: minmax(140px, 200px) 1fr;
+      align-items: start;
+      gap: 32px;
+    }
+    .hero-kicker-col {
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+      padding-top: 36px;
+      text-transform: uppercase;
+    }
+    .hero-kicker-text {
+      font-size: 22px;
+      font-weight: 900;
+      letter-spacing: -0.01em;
+      line-height: 1;
+    }
+    .hero-kicker-slash {
+      font-size: 22px;
+      font-weight: 300;
+      line-height: 1;
+      color: #757575;
+    }
+    .hero-h1 {
+      font-family: var(--font);
+      font-size: 168px;
+      font-weight: 900;
+      line-height: 0.92;
+      letter-spacing: -0.04em;
+      text-transform: uppercase;
+      margin: 0;
+      color: #262626;
+    }
+    .hero-outline {
+      font-family: var(--font);
+      font-size: 224px;
+      font-weight: 900;
+      line-height: 0.85;
+      letter-spacing: -0.045em;
+      text-transform: uppercase;
+      color: transparent;
+      -webkit-text-stroke: 1px rgba(38,38,38,0.14);
+      padding-top: 6px;
+      pointer-events: none;
+      user-select: none;
+      white-space: nowrap;
+    }
+    .hero-intro-row {
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      column-gap: 60px;
+      row-gap: 60px;
+      margin-top: 72px;
+      align-items: start;
+    }
+    .headshot-frame {
+      border: 1px solid #262626;
+      padding: 12px;
+    }
+    .headshot-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 10px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #757575;
+      margin-bottom: 12px;
+    }
+    .headshot-box {
+      position: relative;
+      aspect-ratio: 1 / 1.1;
+      background: #1a1a1a;
+      overflow: hidden;
+    }
+    .headshot-box img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      display: block;
+      filter: grayscale(0.15) contrast(1.05);
+    }
+    .headshot-mark {
+      position: absolute;
+      left: -8px; bottom: -8px;
+      width: 28px; height: 28px;
+      border-left: 2px solid var(--accent);
+      border-bottom: 2px solid var(--accent);
+    }
+    .hero-copy {
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+      padding-top: 8px;
+      max-width: 560px;
+    }
+    .hero-intro-p {
+      font-size: 18px;
+      font-weight: 400;
+      line-height: 1.45;
+      color: #262626;
+    }
+    .drop-mark {
+      color: var(--accent);
+      font-size: 16px;
+      vertical-align: middle;
+      margin-right: 4px;
+    }
+    .hero-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 24px;
+      padding-top: 24px;
+      border-top: 1px solid #262626;
+      font-size: 13px;
+    }
+    .stat-label {
+      font-size: 10px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #757575;
+      margin-bottom: 6px;
+    }
+    .hero-secondary {
+      grid-column: 1 / -1;
+      margin-top: 24px;
+    }
+    .hero-h2 {
+      font-family: var(--font);
+      font-size: 72px;
+      font-weight: 300;
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      text-transform: uppercase;
+      margin: 0;
+      color: #262626;
+      max-width: 1100px;
+    }
+
+    /* ============================================================
+       MARQUEE
+       ============================================================ */
+    .marquee-band {
+      background: #0a0a0a;
+      color: #fff;
+      border-top: 1px solid #262626;
+      border-bottom: 1px solid #262626;
+      overflow: hidden;
+      padding: 22px 0;
+    }
+    .marquee-track {
+      display: inline-flex;
+      align-items: center;
+      white-space: nowrap;
+      animation: marquee 60s linear infinite;
+      will-change: transform;
+    }
+    @keyframes marquee {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+    .marquee-tok {
+      font-size: 22px;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 0 28px;
+    }
+    .marquee-x {
+      font-size: 22px;
+      font-weight: 300;
+      color: var(--accent);
+      padding: 0 4px;
+    }
+
+    /* ============================================================
+       CASE STUDIES
+       ============================================================ */
+    .case-studies {
+      background: #fff;
+      padding: 120px 0 100px;
+      border-bottom: 1px solid #262626;
+    }
+    .cs-inner {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 0 40px;
+    }
+    .cs-top {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      padding-bottom: 56px;
+      border-bottom: 1px solid #262626;
+      margin-bottom: 60px;
+      align-items: end;
+    }
+    .section-kicker {
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #757575;
+      margin-bottom: 24px;
+    }
+    .cs-heading {
+      font-family: var(--font);
+      font-size: 72px;
+      font-weight: 300;
+      line-height: 1.0;
+      letter-spacing: -0.02em;
+      text-transform: uppercase;
+      margin: 0;
+      color: #262626;
+    }
+    .cs-right {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      align-items: flex-start;
+    }
+    .cs-desc {
+      font-size: 16px;
+      line-height: 1.45;
+      color: #262626;
+      max-width: 480px;
+    }
+    .cs-index-link {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #262626;
+      padding-bottom: 6px;
+      border-bottom: 1px solid #262626;
+    }
+    .cs-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      column-gap: 32px;
+      row-gap: 64px;
+    }
+    .cs-card {
+      display: block;
+      border: 1px solid #262626;
+      background: #fff;
+      padding: 16px;
+      cursor: pointer;
+    }
+    .cs-card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      padding-bottom: 16px;
+      margin-bottom: 16px;
+      gap: 24px;
+    }
+    .cs-fig {
+      font-size: 10px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #757575;
+      margin-bottom: 8px;
+    }
+    .cs-title {
+      font-family: var(--font);
+      font-size: 36px;
+      font-weight: 900;
+      line-height: 1.0;
+      letter-spacing: -0.02em;
+      text-transform: uppercase;
+      margin: 0 0 8px;
+      color: #262626;
+    }
+    .cs-meta {
+      font-size: 13px;
+      color: #757575;
+      letter-spacing: 0.02em;
+    }
+    .cs-view {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #262626;
+      padding-bottom: 4px;
+      border-bottom: 1px solid #262626;
+      flex-shrink: 0;
+      margin-top: 4px;
+      white-space: nowrap;
+      transition: color 120ms var(--ease), border-color 120ms var(--ease);
+    }
+    .cs-card:hover .cs-view { color: var(--accent); border-color: var(--accent); }
+    .cs-image {
+      position: relative;
+      aspect-ratio: 16 / 11;
+      overflow: hidden;
+    }
+    .cs-image-overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      padding: 24px 28px;
+      background: linear-gradient(180deg, transparent 50%, rgba(0,0,0,0.55) 100%);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #fff;
+      opacity: 0;
+      transition: opacity 200ms var(--ease);
+    }
+    .cs-card:hover .cs-image-overlay { opacity: 1; }
+    .cs-footer {
+      display: flex;
+      justify-content: space-between;
+      padding-top: 16px;
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #757575;
+    }
+
+    /* Card artwork */
+    .art { position: absolute; inset: 0; overflow: hidden; }
+
+    /* ============================================================
+       STAGES / PROCESS
+       ============================================================ */
+    .stages {
+      background: #fff;
+      padding: 120px 0;
+      border-bottom: 1px solid #262626;
+    }
+    .stages-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 40px;
+    }
+    .stages-header {
+      text-align: center;
+      margin-bottom: 80px;
+    }
+    .stages-h2 {
+      font-family: var(--font);
+      font-size: 80px;
+      font-weight: 900;
+      line-height: 0.95;
+      letter-spacing: -0.03em;
+      text-transform: uppercase;
+      margin: 0;
+      color: #262626;
+    }
+    .stages-outline {
+      color: transparent;
+      -webkit-text-stroke: 1px var(--accent);
+    }
+    .stages-list {
+      border-top: 1px solid #262626;
+    }
+    .stage-row { border-bottom: 1px solid #262626; }
+    .stage-trigger {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 120px 1fr 32px;
+      align-items: center;
+      gap: 32px;
+      padding: 26px 8px;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      text-align: left;
+      font-family: var(--font);
+      font-size: 16px;
+      color: #262626;
+    }
+    .stage-num {
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #757575;
+    }
+    .stage-lbl {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+    }
+    .stage-icon {
+      font-size: 24px;
+      font-weight: 300;
+      justify-self: end;
+      display: block;
+      line-height: 1;
+      transition: transform 200ms var(--ease), color 120ms;
+      color: #262626;
+    }
+    .stage-row.open .stage-icon {
+      transform: rotate(45deg);
+      color: var(--accent);
+    }
+    .stage-body {
+      overflow: hidden;
+      max-height: 0;
+      opacity: 0;
+      transition: max-height 360ms var(--ease), opacity 200ms, padding 200ms;
+    }
+    .stage-row.open .stage-body {
+      max-height: 200px;
+      opacity: 1;
+      padding-top: 8px;
+      padding-bottom: 28px;
+    }
+    .stage-body-inner {
+      padding-left: 152px;
+      padding-right: 64px;
+    }
+    .stage-body-p {
+      font-size: 15px;
+      line-height: 1.55;
+      color: #262626;
+      margin: 0;
+    }
+
+    /* ============================================================
+       SERVICES
+       ============================================================ */
+    .services {
+      background: #fff;
+      padding: 120px 0;
+      border-bottom: 1px solid #262626;
+    }
+    .sv-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 40px;
+    }
+    .sv-heading {
+      text-align: center;
+      margin-bottom: 72px;
+    }
+    .sv-h2 {
+      font-family: var(--font);
+      font-size: 96px;
+      font-weight: 900;
+      line-height: 0.95;
+      letter-spacing: -0.03em;
+      text-transform: uppercase;
+      margin: 0;
+      color: #262626;
+    }
+    .sv-accent {
+      font-weight: 300;
+      font-style: italic;
+      color: var(--accent);
+    }
+    .sv-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      padding-top: 56px;
+      border-top: 1px solid #262626;
+    }
+    .sv-col { display: flex; flex-direction: column; gap: 48px; }
+    .sv-lede { font-size: 16px; line-height: 1.55; color: #262626; }
+    .sv-subgrid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+    }
+    .sv-sub-title {
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #757575;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid #262626;
+    }
+    .sv-list li {
+      font-size: 15px;
+      line-height: 1.45;
+      color: #262626;
+      padding: 8px 0;
+    }
+
+    /* ============================================================
+       ABOUT
+       ============================================================ */
+    .about {
+      background: #0a0a0a;
+      color: #fff;
+      padding: 140px 0;
+      border-bottom: 1px solid #262626;
+    }
+    .ab-inner {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 0 40px;
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      gap: 80px;
+      align-items: start;
+    }
+    .ab-kicker {
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #bbbbbb;
+      margin-bottom: 32px;
+    }
+    .ab-h2 {
+      font-family: var(--font);
+      font-size: 112px;
+      font-weight: 300;
+      line-height: 0.95;
+      letter-spacing: -0.03em;
+      text-transform: uppercase;
+      margin: 0;
+      color: #fff;
+    }
+    .ab-bold { font-weight: 900; }
+    .ab-outline {
+      color: transparent;
+      -webkit-text-stroke: 1px var(--accent);
+      font-style: italic;
+      font-weight: 300;
+    }
+    .ab-body { padding-top: 32px; }
+    .ab-p { font-size: 17px; line-height: 1.55; color: #fff; margin: 0 0 24px; }
+    .ab-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      margin-top: 40px;
+      border-top: 1px solid rgba(255,255,255,0.18);
+      border-left: 1px solid rgba(255,255,255,0.18);
+    }
+    .ab-stat {
+      padding: 32px 24px;
+      border-right: 1px solid rgba(255,255,255,0.18);
+      border-bottom: 1px solid rgba(255,255,255,0.18);
+    }
+    .ab-stat-n {
+      font-family: var(--font);
+      font-size: 64px;
+      font-weight: 300;
+      line-height: 1;
+      letter-spacing: -0.03em;
+      margin-bottom: 12px;
+    }
+    .ab-stat-l {
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #bbbbbb;
+    }
+
+    /* ============================================================
+       CONTACT
+       ============================================================ */
+    .contact {
+      background: #0a0a0a;
+      color: #fff;
+      padding: 140px 0 40px;
+    }
+    .ct-inner {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 0 40px;
+    }
+    .ct-kicker {
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #bbbbbb;
+      margin-bottom: 32px;
+    }
+    .ct-h2 {
+      font-family: var(--font);
+      font-size: 240px;
+      font-weight: 900;
+      line-height: 0.85;
+      letter-spacing: -0.05em;
+      text-transform: uppercase;
+      margin: 0;
+      color: #fff;
+    }
+    .ct-outline {
+      color: transparent;
+      -webkit-text-stroke: 1px var(--accent);
+      font-weight: 300;
+      font-style: italic;
+    }
+    .ct-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 40px;
+      padding: 56px 0;
+      border-top: 1px solid rgba(255,255,255,0.18);
+      border-bottom: 1px solid rgba(255,255,255,0.18);
+      margin-top: 60px;
+    }
+    .ct-col-title {
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #757575;
+      margin-bottom: 24px;
+    }
+    .ct-list li {
+      font-size: 15px;
+      line-height: 1.45;
+      color: #fff;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .ct-link {
+      color: #fff;
+      border-bottom: 1px solid rgba(255,255,255,0.4);
+      padding-bottom: 1px;
+    }
+    .ct-dot {
+      display: inline-block;
+      width: 8px; height: 8px;
+      background: var(--accent);
+      flex-shrink: 0;
+    }
+    .ct-note { font-size: 14px; line-height: 1.45; color: #bbbbbb; margin: 0 0 16px; }
+    .ct-form { display: flex; flex-direction: column; gap: 8px; }
+    .ct-input {
+      background: transparent;
+      border: 1px solid rgba(255,255,255,0.4);
+      color: #fff;
+      font-family: var(--font);
+      font-size: 14px;
+      padding: 12px 14px;
+      border-radius: 0;
+      outline: none;
+    }
+    .ct-input::placeholder { color: rgba(255,255,255,0.4); }
+    .ct-input:focus { border-color: rgba(255,255,255,0.7); }
+    .ct-btn {
+      background: transparent;
+      border: 1px solid #fff;
+      color: #fff;
+      font-family: var(--font);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 12px 14px;
+      cursor: pointer;
+      border-radius: 0;
+    }
+    .ct-btn:hover { background: rgba(255,255,255,0.08); }
+    .ct-big-cta {
+      padding: 60px 0;
+      display: flex;
+      justify-content: center;
+    }
+    .ct-big-link {
+      font-family: var(--font);
+      font-size: 32px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      color: #fff;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--accent);
+      transition: opacity 120ms var(--ease);
+    }
+    .ct-big-link:hover { opacity: 0.75; }
+    .ct-footer {
+      display: flex;
+      justify-content: space-between;
+      padding-top: 32px;
+      border-top: 1px solid rgba(255,255,255,0.18);
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #757575;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ════════════════════════════════════════════════════════════
+       HEADER
+       ════════════════════════════════════════════════════════════ -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="#home" class="header-logo">
+        <span class="logo-bold">DW</span>
+        <span class="logo-slash">/</span>
+        <span class="logo-light">STUDIO</span>
+      </a>
+      <nav class="header-nav">
+        <a href="#home"     class="nav-link is-active" data-nav="home">Home</a>
+        <a href="#work"     class="nav-link"            data-nav="work">Case Studies</a>
+        <a href="#services" class="nav-link"            data-nav="services">Services</a>
+        <a href="#about"    class="nav-link"            data-nav="about">About</a>
+        <a href="#contact"  class="nav-link"            data-nav="contact">Contact</a>
+      </nav>
+      <a href="#contact" class="header-cta">Start a project →</a>
+    </div>
+  </header>
+
+  <!-- ════════════════════════════════════════════════════════════
+       HERO
+       ════════════════════════════════════════════════════════════ -->
+  <section id="home" class="hero">
+    <div class="hero-crosshair" aria-hidden="true">
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+        <line x1="10" y1="0"  x2="10" y2="20" stroke="currentColor" stroke-width="1"/>
+        <line x1="0"  y1="10" x2="20" y2="10" stroke="currentColor" stroke-width="1"/>
+        <circle cx="10" cy="10" r="6" stroke="currentColor" stroke-width="1" fill="none"/>
+      </svg>
+    </div>
+    <div class="hero-inner">
+      <div class="hero-meta-row">
+        <span>(01) — Index</span>
+        <span>Portfolio · 2024 / 2025</span>
+        <span>New York · USA</span>
+      </div>
+      <div class="hero-headline-row">
+        <div class="hero-kicker-col">
+          <span class="hero-kicker-text">DW/01</span>
+          <span class="hero-kicker-slash">/</span>
+        </div>
+        <h1 class="hero-h1">STRATEGIST</h1>
+      </div>
+      <div class="hero-outline" aria-hidden="true">CREATIVE</div>
+      <div class="hero-intro-row">
+        <div class="headshot-frame">
+          <div class="headshot-meta">
+            <span>FIG. 01</span>
+            <span>DW</span>
+          </div>
+          <div class="headshot-box">
+            <img src="project/uploads/headshot-1777158291941.jpg" alt="Davy Woodward" />
+            <div class="headshot-mark"></div>
+          </div>
+        </div>
+        <div class="hero-copy">
+          <p class="hero-intro-p">
+            <span class="drop-mark">●</span>Hi, my name is Davy and I am a creative strategist, designer, and storyteller. I help studios and brands build identity systems, editorial layouts, and interfaces that hold together at any scale. Currently working independently from New York City.
+          </p>
+          <div class="hero-stats">
+            <div>
+              <div class="stat-label">Available</div>
+              <div>Q3 2025 — selective</div>
+            </div>
+            <div>
+              <div class="stat-label">Based in</div>
+              <div>New York City</div>
+            </div>
+            <div>
+              <div class="stat-label">Index</div>
+              <div>5 sections</div>
+            </div>
+          </div>
+        </div>
+        <div class="hero-secondary">
+          <h2 class="hero-h2">Identity, editorial, and interface — built with intent.</h2>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════════════════════════════
+       MARQUEE
+       ════════════════════════════════════════════════════════════ -->
+  <div class="marquee-band" aria-hidden="true">
+    <div class="marquee-track">
+      <span class="marquee-tok">My Work</span><span class="marquee-x">×</span>
+      <span class="marquee-tok">Selected</span><span class="marquee-x">×</span>
+      <span class="marquee-tok">2024 / 25</span><span class="marquee-x">×</span>
+      <span class="marquee-tok">Case Studies</span><span class="marquee-x">×</span>
+      <span class="marquee-tok">My Work</span><span class="marquee-x">×</span>
+      <span class="marquee-tok">Index</span><span class="marquee-x">×</span>
+      <span class="marquee-tok">My Work</span><span class="marquee-x">×</span>
+      <span class="marquee-tok">Selected</span><span class="marquee-x">×</span>
+      <span class="marquee-tok">2024 / 25</span><span class="marquee-x">×</span>
+      <span class="marquee-tok">Case Studies</span><span class="marquee-x">×</span>
+      <span class="marquee-tok">My Work</span><span class="marquee-x">×</span>
+      <span class="marquee-tok">Index</span><span class="marquee-x">×</span>
+      <!-- duplicate for seamless loop -->
+      <span class="marquee-tok">My Work</span><span class="marquee-x">×</span>
+      <span class="marquee-tok">Selected</span><span class="marquee-x">×</span>
+      <span class="marquee-tok">2024 / 25</span><span class="marquee-x">×</span>
+      <span class="marquee-tok">Case Studies</span><span class="marquee-x">×</span>
+      <span class="marquee-tok">My Work</span><span class="marquee-x">×</span>
+      <span class="marquee-tok">Index</span><span class="marquee-x">×</span>
+      <span class="marquee-tok">My Work</span><span class="marquee-x">×</span>
+      <span class="marquee-tok">Selected</span><span class="marquee-x">×</span>
+      <span class="marquee-tok">2024 / 25</span><span class="marquee-x">×</span>
+      <span class="marquee-tok">Case Studies</span><span class="marquee-x">×</span>
+      <span class="marquee-tok">My Work</span><span class="marquee-x">×</span>
+      <span class="marquee-tok">Index</span><span class="marquee-x">×</span>
+    </div>
+  </div>
+
+  <!-- ════════════════════════════════════════════════════════════
+       CASE STUDIES
+       ════════════════════════════════════════════════════════════ -->
+  <section id="work" class="case-studies">
+    <div class="cs-inner">
+      <div class="cs-top">
+        <div>
+          <div class="section-kicker">(02) — Case Studies</div>
+          <h2 class="cs-heading">Selected Work</h2>
+        </div>
+        <div class="cs-right">
+          <p class="cs-desc">A small set of recent collaborations across editorial, broadcast, fashion, and culture. Each project is a study in constraint — the shortest line between intent and image.</p>
+          <a href="#" class="cs-index-link">Index 04 / 04 ↗</a>
+        </div>
+      </div>
+      <div class="cs-grid">
+
+        <!-- Ingenue -->
+        <a href="#" class="cs-card">
+          <div class="cs-card-head">
+            <div>
+              <div class="cs-fig">FIG. 01</div>
+              <h3 class="cs-title">Ingenue</h3>
+              <div class="cs-meta">Editorial Identity · Quarterly</div>
+            </div>
+            <span class="cs-view">View case study</span>
+          </div>
+          <div class="cs-image" style="background:#2a1810">
+            <div class="art">
+              <div style="position:absolute;inset:0;background:radial-gradient(ellipse at 60% 60%, #5b3a25 0%, #2a1810 70%, #120a06 100%)"></div>
+              <div style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);color:#e7d4b8;font-family:'Inter Tight',serif;font-size:72px;font-style:italic;font-weight:300;letter-spacing:0.04em">Ingenue</div>
+              <div style="position:absolute;left:24px;bottom:20px;color:rgba(231,212,184,0.75);font-size:11px;letter-spacing:0.16em;text-transform:uppercase">Issue 04 — Spring</div>
+            </div>
+            <div class="cs-image-overlay"><span>Open project</span><span>→</span></div>
+          </div>
+          <div class="cs-footer"><span>Brand · Editorial</span><span>2024</span></div>
+        </a>
+
+        <!-- Sony -->
+        <a href="#" class="cs-card">
+          <div class="cs-card-head">
+            <div>
+              <div class="cs-fig">FIG. 02</div>
+              <h3 class="cs-title">Sony</h3>
+              <div class="cs-meta">Audio Brand Campaign</div>
+            </div>
+            <span class="cs-view">View case study</span>
+          </div>
+          <div class="cs-image" style="background:#000">
+            <div class="art">
+              <div style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);color:#fff;font-family:'Inter Tight',sans-serif;font-size:88px;font-weight:900;letter-spacing:0.04em">SONY</div>
+              <div style="position:absolute;right:24px;top:20px;color:#bbbbbb;font-size:10px;letter-spacing:0.16em;text-transform:uppercase">Brand Campaign</div>
+              <div style="position:absolute;left:24px;bottom:20px;color:#bbbbbb;font-size:10px;letter-spacing:0.16em;text-transform:uppercase">Audio · 2024</div>
+            </div>
+            <div class="cs-image-overlay"><span>Open project</span><span>→</span></div>
+          </div>
+          <div class="cs-footer"><span>Brand · Direction</span><span>2024</span></div>
+        </a>
+
+        <!-- Irish Times -->
+        <a href="#" class="cs-card">
+          <div class="cs-card-head">
+            <div>
+              <div class="cs-fig">FIG. 03</div>
+              <h3 class="cs-title">The Irish Times</h3>
+              <div class="cs-meta">Digital Masthead Refresh</div>
+            </div>
+            <span class="cs-view">View case study</span>
+          </div>
+          <div class="cs-image" style="background:#d4d4d0">
+            <div class="art">
+              <div style="position:absolute;inset:0;background-image:linear-gradient(135deg,rgba(0,0,0,0.08) 25%,transparent 25%,transparent 50%,rgba(0,0,0,0.08) 50%,rgba(0,0,0,0.08) 75%,transparent 75%);background-size:8px 8px;mix-blend-mode:multiply"></div>
+              <div style="position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);text-align:center;color:#0a0a0a;font-family:'Times New Roman',serif;font-size:56px;font-weight:900;line-height:0.95;letter-spacing:-0.02em">THE<br>IRISH<br>TIMES</div>
+            </div>
+            <div class="cs-image-overlay"><span>Open project</span><span>→</span></div>
+          </div>
+          <div class="cs-footer"><span>Web · System</span><span>2023</span></div>
+        </a>
+
+        <!-- Empire -->
+        <a href="#" class="cs-card">
+          <div class="cs-card-head">
+            <div>
+              <div class="cs-fig">FIG. 04</div>
+              <h3 class="cs-title">Empire</h3>
+              <div class="cs-meta">Magazine Cover Series</div>
+            </div>
+            <span class="cs-view">View case study</span>
+          </div>
+          <div class="cs-image" style="background:#c79567">
+            <div class="art">
+              <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,200,140,0.4) 0%,rgba(120,70,30,0.5) 100%)"></div>
+              <div style="position:absolute;inset:10% 8%;display:grid;grid-template-columns:repeat(8,1fr);grid-template-rows:repeat(6,1fr);gap:4px">
+                <div style="background:rgba(0,0,0,0.18);border:1px solid rgba(0,0,0,0.25)"></div><div style="background:rgba(0,0,0,0.18);border:1px solid rgba(0,0,0,0.25)"></div><div style="background:rgba(0,0,0,0.18);border:1px solid rgba(0,0,0,0.25)"></div><div style="background:rgba(0,0,0,0.18);border:1px solid rgba(0,0,0,0.25)"></div><div style="background:rgba(0,0,0,0.18);border:1px solid rgba(0,0,0,0.25)"></div><div style="background:rgba(0,0,0,0.18);border:1px solid rgba(0,0,0,0.25)"></div><div style="background:rgba(0,0,0,0.18);border:1px solid rgba(0,0,0,0.25)"></div><div style="background:rgba(0,0,0,0.18);border:1px solid rgba(0,0,0,0.25)"></div>
+                <div style="background:rgba(0,0,0,0.18);border:1px solid rgba(0,0,0,0.25)"></div><div style="background:rgba(0,0,0,0.18);border:1px solid rgba(0,0,0,0.25)"></div><div style="background:rgba(0,0,0,0.18);border:1px solid rgba(0,0,0,0.25)"></div><div style="background:rgba(0,0,0,0.18);border:1px solid rgba(0,0,0,0.25)"></div><div style="background:rgba(0,0,0,0.18);border:1px solid rgba(0,0,0,0.25)"></div><div style="background:rgba(0,0,0,0.18);border:1px solid rgba(0,0,0,0.25)"></div><div style="background:rgba(0,0,0,0.18);border:1px solid rgba(0,0,0,0.25)"></div><div style="background:rgba(0,0,0,0.18);border:1px solid rgba(0,0,0,0.25)"></div>
+                <div style="background:rgba(0,0,0,0.18);border:1px solid rgba(0,0,0,0.25)"></div><div style="background:rgba(0,0,0,0.18);border:1px solid rgba(0,0,0,0.25)"></div><div style="background:rgba(0,0,0,0.18);border:1px solid rgba(0,0,0,0.25)"></div><div style="background:rgba(0,0,0,0.18);border:1px solid rgba(0,0,0,0.25)"></div><div style="background:rgba(0,0,0,0.18);border:1px solid rgba(0,0,0,0.25)"></div><div style="background:rgba(0,0,0,0.18);border:1px solid rgba(0,0,0,0.25)"></div><div style="background:rgba(0,0,0,0.18);border:1px solid rgba(0,0,0,0.25)"></div><div style="background:rgba(0,0,0,0.18);border:1px solid rgba(0,0,0,0.25)"></div>
+                <div style="background:rgba(0,0,0,0.18);border:1px solid rgba(0,0,0,0.25)"></div><div style="background:rgba(0,0,0,0.18);border:1px solid rgba(0,0,0,0.25)"></div><div style="background:rgba(0,0,0,0.18);border:1px solid rgba(0,0,0,0.25)"></div><div style="background:rgba(0,0,0,0.18);border:1px solid rgba(0,0,0,0.25)"></div><div style="background:rgba(0,0,0,0.18);border:1px solid rgba(0,0,0,0.25)"></div><div style="background:rgba(0,0,0,0.18);border:1px solid rgba(0,0,0,0.25)"></div><div style="background:rgba(0,0,0,0.18);border:1px solid rgba(0,0,0,0.25)"></div><div style="background:rgba(0,0,0,0.18);border:1px solid rgba(0,0,0,0.25)"></div>
+                <div style="background:rgba(0,0,0,0.18);border:1px solid rgba(0,0,0,0.25)"></div><div style="background:rgba(0,0,0,0.18);border:1px solid rgba(0,0,0,0.25)"></div><div style="background:rgba(0,0,0,0.18);border:1px solid rgba(0,0,0,0.25)"></div><div style="background:rgba(0,0,0,0.18);border:1px solid rgba(0,0,0,0.25)"></div><div style="background:rgba(0,0,0,0.18);border:1px solid rgba(0,0,0,0.25)"></div><div style="background:rgba(0,0,0,0.18);border:1px solid rgba(0,0,0,0.25)"></div><div style="background:rgba(0,0,0,0.18);border:1px solid rgba(0,0,0,0.25)"></div><div style="background:rgba(0,0,0,0.18);border:1px solid rgba(0,0,0,0.25)"></div>
+                <div style="background:rgba(0,0,0,0.18);border:1px solid rgba(0,0,0,0.25)"></div><div style="background:rgba(0,0,0,0.18);border:1px solid rgba(0,0,0,0.25)"></div><div style="background:rgba(0,0,0,0.18);border:1px solid rgba(0,0,0,0.25)"></div><div style="background:rgba(0,0,0,0.18);border:1px solid rgba(0,0,0,0.25)"></div><div style="background:rgba(0,0,0,0.18);border:1px solid rgba(0,0,0,0.25)"></div><div style="background:rgba(0,0,0,0.18);border:1px solid rgba(0,0,0,0.25)"></div><div style="background:rgba(0,0,0,0.18);border:1px solid rgba(0,0,0,0.25)"></div><div style="background:rgba(0,0,0,0.18);border:1px solid rgba(0,0,0,0.25)"></div>
+              </div>
+              <div style="position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);text-align:center;color:#fff;font-family:'Inter Tight',sans-serif;font-size:68px;font-weight:900;letter-spacing:0.02em;text-shadow:0 2px 8px rgba(0,0,0,0.3)">EMPIRE</div>
+            </div>
+            <div class="cs-image-overlay"><span>Open project</span><span>→</span></div>
+          </div>
+          <div class="cs-footer"><span>Editorial · Cover</span><span>2024</span></div>
+        </a>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════════════════════════════
+       STAGES / PROCESS
+       ════════════════════════════════════════════════════════════ -->
+  <section id="process" class="stages">
+    <div class="stages-inner">
+      <div class="stages-header">
+        <div class="section-kicker">(03) — Process</div>
+        <h2 class="stages-h2">
+          Stages of website<br>
+          <span class="stages-outline">development</span>
+        </h2>
+      </div>
+      <ul class="stages-list" id="stages-list">
+        <li class="stage-row open">
+          <button class="stage-trigger" aria-expanded="true">
+            <span class="stage-num">STAGE 01</span>
+            <span class="stage-lbl">Briefing</span>
+            <span class="stage-icon">+</span>
+          </button>
+          <div class="stage-body">
+            <div class="stage-body-inner">
+              <p class="stage-body-p">At the start of any engagement we align on objectives, audience, and constraint. The brief is short, written, and signed before any visual work begins. Output: signed scope of work and a project schedule.</p>
+            </div>
+          </div>
+        </li>
+        <li class="stage-row">
+          <button class="stage-trigger" aria-expanded="false">
+            <span class="stage-num">STAGE 02</span>
+            <span class="stage-lbl">Analytics</span>
+            <span class="stage-icon">+</span>
+          </button>
+          <div class="stage-body">
+            <div class="stage-body-inner">
+              <p class="stage-body-p">Existing surfaces are audited for performance, accessibility, and conversion. Heuristic review pairs with quantitative data to identify what is working and what is not.</p>
+            </div>
+          </div>
+        </li>
+        <li class="stage-row">
+          <button class="stage-trigger" aria-expanded="false">
+            <span class="stage-num">STAGE 03</span>
+            <span class="stage-lbl">Prototyping</span>
+            <span class="stage-icon">+</span>
+          </button>
+          <div class="stage-body">
+            <div class="stage-body-inner">
+              <p class="stage-body-p">Wireframes evolve into interactive prototypes within a week. We test flows on real devices before any pixel is committed to the visual layer.</p>
+            </div>
+          </div>
+        </li>
+        <li class="stage-row">
+          <button class="stage-trigger" aria-expanded="false">
+            <span class="stage-num">STAGE 04</span>
+            <span class="stage-lbl">Design</span>
+            <span class="stage-icon">+</span>
+          </button>
+          <div class="stage-body">
+            <div class="stage-body-inner">
+              <p class="stage-body-p">Visual direction is committed across the system, not slide by slide. Components are built once and reused everywhere, ensuring consistency at any scale.</p>
+            </div>
+          </div>
+        </li>
+        <li class="stage-row">
+          <button class="stage-trigger" aria-expanded="false">
+            <span class="stage-num">STAGE 05</span>
+            <span class="stage-lbl">Empathy</span>
+            <span class="stage-icon">+</span>
+          </button>
+          <div class="stage-body">
+            <div class="stage-body-inner">
+              <p class="stage-body-p">Designs are tested with five users at minimum. Usability, comprehension, and tone are evaluated; copy and IA are revised accordingly.</p>
+            </div>
+          </div>
+        </li>
+        <li class="stage-row">
+          <button class="stage-trigger" aria-expanded="false">
+            <span class="stage-num">STAGE 06</span>
+            <span class="stage-lbl">The Final</span>
+            <span class="stage-icon">+</span>
+          </button>
+          <div class="stage-body">
+            <div class="stage-body-inner">
+              <p class="stage-body-p">Final files, design tokens, and a written handoff document are delivered. Engineering review continues for two weeks after launch at no additional cost.</p>
+            </div>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════════════════════════════
+       SERVICES
+       ════════════════════════════════════════════════════════════ -->
+  <section id="services" class="services">
+    <div class="sv-inner">
+      <div class="sv-heading">
+        <span class="section-kicker sv-kicker">(04) — Capabilities</span>
+        <h2 class="sv-h2">How <span class="sv-accent">can</span> I help?</h2>
+      </div>
+      <div class="sv-grid">
+        <div class="sv-col">
+          <p class="sv-lede">I work as an independent creative strategist with select studios and brands. Engagements range from week-long sprints to multi-quarter system rollouts. Every project starts with a written brief and a fixed budget.</p>
+          <div class="sv-subgrid">
+            <div>
+              <div class="sv-sub-title">Design</div>
+              <ul class="sv-list">
+                <li>UX Design</li>
+                <li>UI Design</li>
+                <li>Brand Identity</li>
+                <li>Design Systems</li>
+                <li>Motion / Prototyping</li>
+                <li>Editorial Layout</li>
+              </ul>
+            </div>
+            <div>
+              <div class="sv-sub-title">Build &amp; Direction</div>
+              <ul class="sv-list">
+                <li>Webflow Development</li>
+                <li>Frontend Engineering</li>
+                <li>Component Libraries</li>
+                <li>Strategy / Consulting</li>
+                <li>Art Direction</li>
+                <li>Creative Strategy</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="sv-col">
+          <p class="sv-lede">I do not pitch, and I do not work on retainer without scope. The work is documented, billed against the brief, and delivered with source files and a written handoff. References available on request.</p>
+          <div class="sv-subgrid">
+            <div>
+              <div class="sv-sub-title">Engagement</div>
+              <ul class="sv-list">
+                <li>Sprint — 1 to 2 weeks</li>
+                <li>Project — 4 to 12 weeks</li>
+                <li>Lead — 12 weeks +</li>
+                <li>Advisory — monthly</li>
+              </ul>
+            </div>
+            <div>
+              <div class="sv-sub-title">Past clients</div>
+              <ul class="sv-list">
+                <li>Sony Audio</li>
+                <li>The Irish Times</li>
+                <li>Empire Magazine</li>
+                <li>Ingenue Quarterly</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════════════════════════════
+       ABOUT
+       ════════════════════════════════════════════════════════════ -->
+  <section id="about" class="about">
+    <div class="ab-inner">
+      <div>
+        <div class="ab-kicker">(05) — About</div>
+        <h2 class="ab-h2">
+          A practice<br>
+          <span class="ab-bold">built on</span><br>
+          <span class="ab-outline">constraint.</span>
+        </h2>
+      </div>
+      <div class="ab-body">
+        <p class="ab-p">Davy Woodward is an independent creative strategist, designer, and storyteller based in New York. The studio works at the intersection of identity, editorial, and digital — building systems that hold together at any scale, from a single pixel to a magazine spread.</p>
+        <p class="ab-p">Recent collaborators include Sony Audio, The Irish Times, Empire Magazine, and Ingenue Quarterly. The studio operates as a small unit and partners with photographers, strategists, and engineers as projects require. Inquiries are answered within two working days.</p>
+        <div class="ab-stats">
+          <div class="ab-stat">
+            <div class="ab-stat-n">14</div>
+            <div class="ab-stat-l">Years practicing</div>
+          </div>
+          <div class="ab-stat">
+            <div class="ab-stat-n">62</div>
+            <div class="ab-stat-l">Shipped projects</div>
+          </div>
+          <div class="ab-stat">
+            <div class="ab-stat-n">09</div>
+            <div class="ab-stat-l">Awards / mentions</div>
+          </div>
+          <div class="ab-stat">
+            <div class="ab-stat-n">04</div>
+            <div class="ab-stat-l">Continents served</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════════════════════════════
+       CONTACT
+       ════════════════════════════════════════════════════════════ -->
+  <section id="contact" class="contact">
+    <div class="ct-inner">
+      <div class="ct-kicker">(06) — Contact</div>
+      <h2 class="ct-h2">
+        Contact<br>
+        <span class="ct-outline">me.</span>
+      </h2>
+      <div class="ct-grid">
+        <div>
+          <div class="ct-col-title">Direct</div>
+          <ul class="ct-list">
+            <li><a href="mailto:hello@davywoodward.studio" class="ct-link">hello@davywoodward.studio</a></li>
+            <li>+1 (212) 555 — 0184</li>
+            <li>14 Rivington Street, NY</li>
+          </ul>
+        </div>
+        <div>
+          <div class="ct-col-title">Elsewhere</div>
+          <ul class="ct-list">
+            <li><a href="#" class="ct-link">Instagram ↗</a></li>
+            <li><a href="#" class="ct-link">LinkedIn ↗</a></li>
+            <li><a href="#" class="ct-link">Are.na ↗</a></li>
+            <li><a href="#" class="ct-link">Read.cv ↗</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="ct-col-title">Now</div>
+          <ul class="ct-list">
+            <li><span class="ct-dot"></span>Available — Q3 2025</li>
+            <li>Replies within 2 days</li>
+            <li>Currently in NYC</li>
+            <li>Visiting London — May</li>
+          </ul>
+        </div>
+        <div>
+          <div class="ct-col-title">Newsletter</div>
+          <p class="ct-note">A quarterly note on new work, references, and reading. No marketing.</p>
+          <form class="ct-form" onsubmit="return false">
+            <input type="email" class="ct-input" placeholder="your@email.com" />
+            <button type="submit" class="ct-btn">Subscribe →</button>
+          </form>
+        </div>
+      </div>
+      <div class="ct-big-cta">
+        <a href="mailto:hello@davywoodward.studio" class="ct-big-link">Start a project →</a>
+      </div>
+      <div class="ct-footer">
+        <span>© DW Studio · 2025 — MMXXV</span>
+        <span>Designed in New York City</span>
+        <span>Built with care, in HTML</span>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    // ── Accordion ──────────────────────────────────────────────
+    document.getElementById('stages-list').addEventListener('click', function(e) {
+      const btn = e.target.closest('.stage-trigger');
+      if (!btn) return;
+      const row = btn.closest('.stage-row');
+      const isOpen = row.classList.contains('open');
+      // close all
+      document.querySelectorAll('.stage-row.open').forEach(r => {
+        r.classList.remove('open');
+        r.querySelector('.stage-trigger').setAttribute('aria-expanded', 'false');
+      });
+      // open clicked if it was closed
+      if (!isOpen) {
+        row.classList.add('open');
+        btn.setAttribute('aria-expanded', 'true');
+      }
+    });
+
+    // ── Nav active state via IntersectionObserver ──────────────
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('.nav-link[data-nav]');
+
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          navLinks.forEach(l => l.classList.remove('is-active'));
+          const active = document.querySelector(`.nav-link[data-nav="${e.target.id}"]`);
+          if (active) active.classList.add('is-active');
+        }
+      });
+    }, { rootMargin: '-40% 0px -55% 0px', threshold: 0 });
+
+    sections.forEach(s => io.observe(s));
+
+    // ── Smooth scroll for all anchor links ────────────────────
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', e => {
+        const target = document.querySelector(a.getAttribute('href'));
+        if (target) {
+          e.preventDefault();
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+  </script>
+</body>
+</html>
