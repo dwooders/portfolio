@@ -2,6 +2,7 @@
    TOKENS
    ============================================================ */
 :root {
+  --font-display: "Unbounded", "Inter Tight", Helvetica, Arial, sans-serif;
   --accent: #1c69d4;
   --bg-surface: #ffffff;
   --fg-primary: #262626;
@@ -242,15 +243,17 @@ p { margin: 0; }
   margin-top: 24px;
 }
 .hero-h2 {
-  font-family: var(--font);
-  font-size: clamp(26px, 5vw, 72px);
-  font-weight: 300;
-  line-height: 1.05;
-  letter-spacing: -0.02em;
+  /* Display face for the services line: Unbounded ExtraLight (Google Fonts, OFL). */
+  font-family: var(--font-display);
+  font-size: clamp(22px, 4.4vw, 64px);
+  font-weight: 200;
+  line-height: 1.12;
+  letter-spacing: -0.015em;
   text-transform: uppercase;
   margin: 0;
   color: #262626;
-  max-width: 1100px;
+  max-width: 1200px;
+  text-wrap: balance;
 }
 
 /* ============================================================
