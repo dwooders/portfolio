@@ -21,7 +21,10 @@ const letterTiming = (i: number) => {
   const d = DRAW[i % DRAW.length], hold = HOLD[i % HOLD.length], total = d + hold + FADE;
   // Start each letter inside its "fully drawn" hold so the word shows solid on
   // load; each begins its first fade 0.5s-0.75s in.
-  const firstFade = 0.5 + r * 0.25;
+  // TITLE_IN: the title fades in after the top strip (see .hero-title in
+  // global.css: 0.6s delay + 0.9s fade), so the 0.5s solid hold starts then.
+  const TITLE_IN = 1.5;
+  const firstFade = TITLE_IN + 0.5 + r * 0.25;
   return `--draw-name:cr-draw-${i};--draw-dur:${total.toFixed(2)}s;--draw-delay:${(firstFade - (d + hold)).toFixed(2)}s`;
 };
 const intervalMs = Math.max(1, Number(h.rotateSeconds) || 4) * 1000;
