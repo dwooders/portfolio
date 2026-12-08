@@ -10,10 +10,10 @@ const DRAW_SECONDS = [14, 23, 12, 19, 25, 16, 21, 13, 18, 24];
 const letterTiming = (i: number) => {
   const r = ((Math.sin((i + 1) * 12.9898) * 43758.5453) % 1 + 1) % 1;
   const dur = DRAW_SECONDS[i % DRAW_SECONDS.length];
-  // Start every letter inside the "fully drawn" hold (keyframes 55%-85%) so
+  // Start every letter inside the "fully drawn" hold (keyframes 60%-97%) so
   // the word shows solid on load. Each letter begins fading 0.5s-0.75s in.
   const firstFade = 0.5 + r * 0.25;
-  return `--draw-dur:${dur}s;--draw-delay:${(firstFade - 0.85 * dur).toFixed(2)}s`;
+  return `--draw-dur:${dur}s;--draw-delay:${(firstFade - 0.97 * dur).toFixed(2)}s`;
 };
 const intervalMs = Math.max(1, Number(h.rotateSeconds) || 4) * 1000;
 ---

@@ -195,11 +195,11 @@ p { margin: 0; }
 }
 /* Continuous draw (sub-pixel steps) with an ease-in: starts slow, speeds up. */
 @keyframes cr-draw {
-  0%   { stroke-dashoffset: 6em;  animation-timing-function: cubic-bezier(0.42, 0, 1, 1); }
-  55%  { stroke-dashoffset: 0; }
-  85%  { stroke-dashoffset: 0;  opacity: 1; animation-timing-function: ease; }
-  88%  { stroke-dashoffset: 0;  opacity: 0; }
-  100% { stroke-dashoffset: 6em; opacity: 0; }
+  /* draw in (ease-in) → hold → quick fade → next draw starts straight away */
+  0%   { stroke-dashoffset: 6em; opacity: 1; animation-timing-function: cubic-bezier(0.42, 0, 1, 1); }
+  60%  { stroke-dashoffset: 0;   opacity: 1; }
+  97%  { stroke-dashoffset: 0;   opacity: 1; animation-timing-function: ease; }
+  100% { stroke-dashoffset: 0;   opacity: 0; }
 }
 .sr-only {
   position: absolute; width: 1px; height: 1px; overflow: hidden;
