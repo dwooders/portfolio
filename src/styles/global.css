@@ -165,7 +165,7 @@ p { margin: 0; }
 .hero-title-outline .cr-letter:has(.cr-draw) { -webkit-text-stroke-color: rgba(28,105,212,0.14); } /* faint ghost keeps the word legible while letters redraw */
 /* Outline word: each letter draws its own outline in, like handwriting.
    The HTML letter keeps the layout (transparent); an SVG copy on top carries
-   the stroke and animates its dash in small steps (~30px at desktop size). */
+   the stroke and animates its dash in, continuously, with an ease-in. */
 .cr-letter {
   position: relative;
   display: inline-block;
@@ -188,9 +188,9 @@ p { margin: 0; }
   stroke-dashoffset: 0;
   animation: cr-draw var(--draw-dur, 6s) var(--draw-delay, 0s) infinite;
 }
-/* 6em of outline at ~216px ≈ 1300px, so 42 steps ≈ 30px each. */
+/* Continuous draw (sub-pixel steps) with an ease-in: starts slow, speeds up. */
 @keyframes cr-draw {
-  0%   { stroke-dashoffset: 6em;  animation-timing-function: steps(42, end); }
+  0%   { stroke-dashoffset: 6em;  animation-timing-function: cubic-bezier(0.42, 0, 1, 1); }
   55%  { stroke-dashoffset: 0; }
   85%  { stroke-dashoffset: 0;  opacity: 1; animation-timing-function: ease; }
   96%  { stroke-dashoffset: 0;  opacity: 0; }
