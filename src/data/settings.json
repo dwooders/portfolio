@@ -40,12 +40,12 @@
     "reelUrl": "https://www.davywoodward.com/work/show-reel"
   },
   "marquee": [
-    "Featured Work",
-    "Service Design",
+    "Director",
     "UX/UI",
     "Motion",
     "Identity",
-    "Video"
+    "Video",
+    "Writing"
   ],
   "footer": {
     "left": "© Davy Woodward",

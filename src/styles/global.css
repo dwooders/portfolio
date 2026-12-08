@@ -162,32 +162,46 @@ p { margin: 0; }
   color: transparent;
   -webkit-text-stroke: clamp(1px, 0.12vw, 2px) var(--accent);
 }
-/* Outline word: a soft dimmed band steps down through each letter's outline
-   in ~50px increments (0.23em of the 216px title), letter by letter. */
+.hero-title-outline .cr-letter:has(.cr-draw) { -webkit-text-stroke-color: rgba(28,105,212,0.14); } /* faint ghost keeps the word legible while letters redraw */
+/* Outline word: each letter draws its own outline in, like handwriting.
+   The HTML letter keeps the layout (transparent); an SVG copy on top carries
+   the stroke and animates its dash in small steps (~30px at desktop size). */
 .cr-letter {
+  position: relative;
   display: inline-block;
-  -webkit-mask-image: linear-gradient(180deg, #000 calc(50% - 0.12em), rgba(0,0,0,0.18) calc(50% - 0.12em), rgba(0,0,0,0.18) calc(50% + 0.12em), #000 calc(50% + 0.12em));
-          mask-image: linear-gradient(180deg, #000 calc(50% - 0.12em), rgba(0,0,0,0.18) calc(50% - 0.12em), rgba(0,0,0,0.18) calc(50% + 0.12em), #000 calc(50% + 0.12em));
-  -webkit-mask-size: 100% 3em;
-          mask-size: 100% 3em;
-  -webkit-mask-repeat: no-repeat;
-          mask-repeat: no-repeat;
-  -webkit-mask-position: 0 -1.7em;
-          mask-position: 0 -1.7em;
-  animation: cr-mask 5.6s infinite;
-  animation-delay: calc(var(--i) * 0.14s);
 }
-@keyframes cr-mask {
-  0%   { -webkit-mask-position: 0 -1.7em;  mask-position: 0 -1.7em;  animation-timing-function: steps(6, end); }
-  55%  { -webkit-mask-position: 0 -0.32em; mask-position: 0 -0.32em; }
-  100% { -webkit-mask-position: 0 -0.32em; mask-position: 0 -0.32em; }
+.cr-draw {
+  position: absolute;
+  left: 0; top: 0;
+  width: 100%; height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+.cr-draw text {
+  font: inherit;
+  letter-spacing: inherit;
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: clamp(1px, 0.12vw, 2px);
+  stroke-linejoin: round;
+  stroke-dasharray: 6em 6em;
+  stroke-dashoffset: 0;
+  animation: cr-draw var(--draw-dur, 6s) var(--draw-delay, 0s) infinite;
+}
+/* 6em of outline at ~216px ≈ 1300px, so 42 steps ≈ 30px each. */
+@keyframes cr-draw {
+  0%   { stroke-dashoffset: 6em;  animation-timing-function: steps(42, end); }
+  55%  { stroke-dashoffset: 0; }
+  85%  { stroke-dashoffset: 0;  opacity: 1; animation-timing-function: ease; }
+  96%  { stroke-dashoffset: 0;  opacity: 0; }
+  100% { stroke-dashoffset: 6em; opacity: 0; }
 }
 .sr-only {
   position: absolute; width: 1px; height: 1px; overflow: hidden;
   clip: rect(0 0 0 0); white-space: nowrap;
 }
 @media (prefers-reduced-motion: reduce) {
-  .cr-letter { animation: none; -webkit-mask-image: none; mask-image: none; }
+  .cr-draw text { animation: none; stroke-dasharray: none; }
 }
 .hero-title-solid {
   margin-top: calc(var(--hero-fs) * -0.04);
