@@ -26,7 +26,11 @@ const intervalMs = Math.max(1, Number(h.rotateSeconds) || 4) * 1000;
           <span class="hero-kicker-text">{h.kicker}</span>
           <span class="hero-kicker-slash">/</span>
         </span>
-        <span class="hero-title-line hero-title-outline">{h.outline}</span>
+        <span class="hero-title-line hero-title-outline">
+          <span class="cr-letters">
+            {[...h.outline].map((ch, i) => <span class="cr-letter" style={`--i:${i}`}>{ch === ' ' ? '\u00a0' : ch}</span>)}
+          </span>
+        </span>
       </span>
       <span class="hero-title-line hero-title-solid hero-rotator" data-interval={intervalMs}>
         {words.map((w, i) => (
