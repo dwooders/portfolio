@@ -81,9 +81,11 @@ p { margin: 0; }
   letter-spacing: 0.02em;
   text-transform: uppercase;
   color: #fff;
-  transition: color 120ms var(--ease);
+  transition: color 200ms var(--ease);
 }
 .nav-link.is-active { color: var(--accent); }
+.nav-link:hover,
+.nav-link:focus-visible { color: #ff4fa3; } /* hot pink, high contrast on the black nav */
 .header-cta {
   white-space: nowrap;
   font-size: 13px;
