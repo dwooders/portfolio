@@ -91,8 +91,8 @@ content:
               - { name: metaCenter, label: Top row centre, type: string }
               - { name: metaRight, label: Top row right, type: string }
               - { name: kicker, label: Kicker, type: string }
-              - { name: headline, label: Big headline, type: string }
-              - { name: outline, label: Outline word, type: string }
+              - { name: outline, label: 'Title line 1 (outline, e.g. Creative)', type: string }
+              - { name: headline, label: 'Title line 2 (solid, e.g. Strategist)', type: string }
               - { name: headshot, label: Headshot, type: image }
               - { name: headshotAlt, label: Headshot alt text, type: string }
               - { name: intro, label: Intro paragraph, type: text }

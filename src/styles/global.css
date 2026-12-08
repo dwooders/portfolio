@@ -66,6 +66,7 @@ p { margin: 0; }
 .logo-light { font-weight: 300; }
 .header-nav { display: flex; gap: 40px; }
 .nav-link {
+  white-space: nowrap;
   font-size: 14px;
   font-weight: 900;
   letter-spacing: 0.02em;
@@ -75,6 +76,7 @@ p { margin: 0; }
 }
 .nav-link.is-active { color: var(--accent); }
 .header-cta {
+  white-space: nowrap;
   font-size: 13px;
   font-weight: 700;
   letter-spacing: 0.04em;
@@ -121,6 +123,21 @@ p { margin: 0; }
   margin-bottom: clamp(32px, 5.5vw, 80px);
   border-bottom: 1px solid #262626;
 }
+/* Title: "CREATIVE" (outline, beside the kicker) over "STRATEGIST" (solid, full width).
+   One fluid size drives both lines; STRATEGIST is ~5.8em wide, so the size is
+   tied to the viewport to always fill, never overflow, the content width. */
+.hero-title {
+  --hero-fs: clamp(34px, calc(16.6vw - 16px), 216px);
+  font-family: var(--font);
+  font-size: var(--hero-fs);
+  font-weight: 900;
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+  margin: 0;
+  color: #262626;
+}
+.hero-title-line { display: block; white-space: nowrap; }
 .hero-headline-row {
   display: grid;
   grid-template-columns: clamp(60px, 14vw, 200px) 1fr;
@@ -131,44 +148,19 @@ p { margin: 0; }
   display: flex;
   align-items: baseline;
   gap: 6px;
-  padding-top: clamp(4px, 2.5vw, 36px);
-  text-transform: uppercase;
-}
-.hero-kicker-text {
+  padding-top: calc(var(--hero-fs) * 0.16);
   font-size: clamp(12px, 1.55vw, 22px);
-  font-weight: 900;
   letter-spacing: -0.01em;
   line-height: 1;
 }
-.hero-kicker-slash {
-  font-size: clamp(12px, 1.55vw, 22px);
-  font-weight: 300;
-  line-height: 1;
-  color: #757575;
-}
-.hero-h1 {
-  font-family: var(--font);
-  font-size: clamp(28px, calc(13.8vw - 14px), 168px);
-  font-weight: 900;
-  line-height: 0.92;
-  letter-spacing: -0.04em;
-  text-transform: uppercase;
-  margin: 0;
-  color: #262626;
-}
-.hero-outline {
-  font-family: var(--font);
-  font-size: clamp(32px, 15.5vw, 224px);
-  font-weight: 900;
-  line-height: 0.85;
-  letter-spacing: -0.045em;
-  text-transform: uppercase;
+.hero-kicker-text { font-weight: 900; }
+.hero-kicker-slash { font-weight: 300; color: #757575; }
+.hero-title-outline {
   color: transparent;
-  -webkit-text-stroke: 1px rgba(38,38,38,0.14);
-  padding-top: 6px;
-  pointer-events: none;
-  user-select: none;
-  white-space: nowrap;
+  -webkit-text-stroke: clamp(1px, 0.12vw, 2px) var(--accent);
+}
+.hero-title-solid {
+  margin-top: calc(var(--hero-fs) * -0.04);
 }
 .hero-intro-row {
   display: grid;
@@ -872,6 +864,11 @@ img { max-width: 100%; }
   .ct-h2 { font-size: 18vw; }
   .ct-grid { grid-template-columns: 1fr 1fr; }
   .case-h1 { font-size: 96px; }
+}
+
+/* ---- Narrow tablet: nav links don't fit beside logo + CTA ---- */
+@media (max-width: 960px) {
+  .header-nav { display: none; }
 }
 
 /* ---- Mobile ---- */

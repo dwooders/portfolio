@@ -16,14 +16,16 @@ const h = settings.hero;
       <span class="hide-sm">{h.metaCenter}</span>
       <span>{h.metaRight}</span>
     </div>
-    <div class="hero-headline-row">
-      <div class="hero-kicker-col">
-        <span class="hero-kicker-text">{h.kicker}</span>
-        <span class="hero-kicker-slash">/</span>
-      </div>
-      <h1 class="hero-h1">{h.headline}</h1>
-    </div>
-    <div class="hero-outline" aria-hidden="true">{h.outline}</div>
+    <h1 class="hero-title">
+      <span class="hero-headline-row">
+        <span class="hero-kicker-col" aria-hidden="true">
+          <span class="hero-kicker-text">{h.kicker}</span>
+          <span class="hero-kicker-slash">/</span>
+        </span>
+        <span class="hero-title-line hero-title-outline">{h.outline}</span>
+      </span>
+      <span class="hero-title-line hero-title-solid">{h.headline}</span>
+    </h1>
     <div class="hero-intro-row">
       <div class="headshot-frame">
         <div class="headshot-meta"><span>FIG. 01</span><span>{settings.logoBold}</span></div>
