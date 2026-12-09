@@ -82,6 +82,17 @@ const intervalMs = Math.max(1, Number(h.rotateSeconds) || 4) * 1000;
           <div class="headshot-mark"></div>
         </div>
       </div>
+      <a class="scroll-badge" href="#work" aria-label="Scroll down to learn more">
+        <svg viewBox="0 0 120 120" width="120" height="120" aria-hidden="true">
+          <defs><path id="scroll-badge-ring" d="M60 11a49 49 0 1 1-.01 0" /></defs>
+          <g class="scroll-badge-text">
+            <text><textPath href="#scroll-badge-ring" textLength="306" lengthAdjust="spacing">Scroll down to learn more ·</textPath></text>
+          </g>
+          <path class="scroll-badge-loop" pathLength="1" d="M61 26.5C79.5 25.4 94.2 40.6 93.4 60.2 92.6 79.6 77.8 94.3 58.6 93.6 39.5 92.9 26 78.4 26.6 59.4 27.2 41.2 40.3 27.6 64.5 28.4" />
+          <path class="scroll-badge-arrow" pathLength="1" d="M60.4 41.5C59.6 52 60.9 65.5 60.1 78.6" />
+          <path class="scroll-badge-arrow scroll-badge-head" pathLength="1" d="M50.5 68.8C54.4 71.9 57.5 75.4 60.2 79.4 62.8 74.9 66.1 71.4 70.4 67.6" />
+        </svg>
+      </a>
       <div class="hero-copy">
         <p class="hero-intro-p">{h.intro}</p>
         {h.stats?.length > 0 && (
