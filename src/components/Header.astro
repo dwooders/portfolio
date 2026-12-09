@@ -58,6 +58,20 @@ const links = [
     window.addEventListener('keydown', (e) => {
       if (['ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', ' ', 'Home', 'End'].includes(e.key)) unpin();
     });
+    // Moving the mouse upward (8px or more in one go) brings it back too.
+    let mouseY: number | null = null;
+    let upTravel = 0;
+    window.addEventListener('pointermove', (e) => {
+      if (e.pointerType !== 'mouse') return;
+      if (mouseY !== null) {
+        const dy = e.clientY - mouseY;
+        if (dy < 0) {
+          upTravel -= dy;
+          if (upTravel >= 8) header.classList.remove('is-hidden');
+        } else if (dy > 0) upTravel = 0;
+      }
+      mouseY = e.clientY;
+    }, { passive: true });
     // Keyboard users tabbing into the nav should always see it.
     header.addEventListener('focusin', () => header.classList.remove('is-hidden'));
   }
