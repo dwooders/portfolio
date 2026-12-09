@@ -106,6 +106,9 @@ p { margin: 0; }
 .has-cursor.cursor-on .cursor-ring { opacity: 1; }
 .cursor-dot { width: 5px; height: 5px; background: #fff; }
 .cursor-ring { width: 50px; height: 50px; border: 1px solid #fff; }
+/* Over links and buttons the ring fills (shows black on light areas). */
+.has-cursor .cursor-ring { transition: opacity 200ms var(--ease), background-color 220ms var(--ease); }
+.has-cursor.cursor-hover .cursor-ring { background: #fff; }
 
 /* ============================================================
    HEADER
@@ -359,14 +362,13 @@ p { margin: 0; }
 }
 .hero-intro-row {
   display: grid;
-  grid-template-columns: 1fr 200px; /* text left, photo right */
+  grid-template-columns: 200px 1fr; /* photo left, text right */
   column-gap: 48px;
   row-gap: 60px;
   margin-top: clamp(24px, 3.5vw, 48px);
   align-items: start;
 }
 .headshot-frame {
-  order: 2;
   /* Rises in from the bottom of the window as you scroll
      (--fly 0..1 set in Hero.astro). */
   transform: translateY(calc((1 - var(--fly, 1)) * 45vh + var(--drift, 0px)));

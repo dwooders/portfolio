@@ -88,5 +88,11 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
       if (!raf) raf = requestAnimationFrame(follow);
     }, { passive: true });
     document.addEventListener('mouseleave', () => document.documentElement.classList.remove('cursor-on'));
+    // Over anything clickable, the ring fills in.
+    const HOVERABLE = 'a, button, [role="button"], label, summary, select, input, textarea, .cs-card';
+    document.addEventListener('pointerover', (e) => {
+      const on = !!(e.target as Element).closest?.(HOVERABLE);
+      document.documentElement.classList.toggle('cursor-hover', on);
+    });
   }
 </script>
