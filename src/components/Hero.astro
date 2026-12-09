@@ -220,9 +220,9 @@ const intervalMs = Math.max(1, Number(h.rotateSeconds) || 4) * 1000;
         intro.style.setProperty('--ink', p.toFixed(3));
         // Photo card: same progress, eased in and out so it glides and settles.
         intro.style.setProperty('--fly', (p * p * (3 - 2 * p)).toFixed(3));
-        // Parallax: the photo also trails the page at 80% speed the whole
-        // time, so it never quite stops (lined up with the text at p = 1).
-        intro.style.setProperty('--drift', `${((window.scrollY - to) * 0.2).toFixed(1)}px`);
+        // Parallax: the photo also runs ahead of the page, moving up at 120%
+        // speed the whole time, so it never stops (lined up with the text at p = 1).
+        intro.style.setProperty('--drift', `${((to - window.scrollY) * 0.2).toFixed(1)}px`);
       };
       window.addEventListener('scroll', () => {
         if (!inkQueued) { inkQueued = true; requestAnimationFrame(ink); }
