@@ -267,18 +267,8 @@ p { margin: 0; }
   margin-bottom: clamp(32px, 5.5vw, 80px);
   border-bottom: 1px solid #262626;
 }
-/* Home hero: the rule is drawn by ::after so it can collapse toward the centre
-   over the first 200px of scroll (--rule set in Hero.astro). */
-.hero .hero-meta-row { position: relative; border-bottom: 0; }
-.hero .hero-meta-row::after {
-  content: "";
-  position: absolute;
-  inset: auto 0 0 0;
-  height: 1px;
-  background: #262626;
-  transform: scaleX(var(--rule, 1));
-  transform-origin: center;
-}
+/* Home hero: no rule under the top strip. */
+.hero .hero-meta-row { border-bottom: 0; }
 /* Title: "CREATIVE" (outline, beside the kicker) over "STRATEGIST" (solid, full width).
    One fluid size drives both lines; STRATEGIST is ~5.8em wide, so the size is
    tied to the viewport to always fill, never overflow, the content width. */
@@ -1138,16 +1128,20 @@ img { max-width: 100%; }
   .case-h1 { font-size: 96px; }
 }
 
-/* ---- Narrow tablet: nav links don't fit beside logo + CTA ---- */
+/* ---- Narrow tablet: tighter nav; the Contact link stands in for the CTA ---- */
 @media (max-width: 960px) {
-  .header-nav { display: none; }
+  .header-nav { gap: 20px; }
+  .nav-link { font-size: 12px; }
+  .header-cta { display: none; }
 }
 
 /* ---- Mobile ---- */
 @media (max-width: 760px) {
   .site-header { height: 64px; }
-  .header-inner { padding: 0 20px; }
-  .header-nav { display: none; }
+  .header-inner { padding: 0 20px; gap: 16px; }
+  .header-logo { font-size: 15px; }
+  .header-nav { gap: 14px; }
+  .nav-link { font-size: 11px; }
   .header-cta { padding: 8px 12px; font-size: 11px; }
   .hero { padding-top: 64px; }
   .hero-crosshair { display: none; }
@@ -1192,6 +1186,13 @@ img { max-width: 100%; }
 }
 
 /* ---- Small phones: keep logo and CTA on one line ---- */
+/* ---- Phones: the nav drops to its own row under the logo ---- */
+@media (max-width: 560px) {
+  .site-header { height: auto; }
+  .header-inner { flex-wrap: wrap; row-gap: 10px; padding-top: 14px; padding-bottom: 12px; }
+  .header-nav { width: 100%; justify-content: space-between; gap: 8px; }
+  .hero { padding-top: 92px; }
+}
 @media (max-width: 400px) {
   .header-logo { font-size: 15px; letter-spacing: 0.04em; }
   .header-cta { padding: 7px 9px; font-size: 10px; letter-spacing: 0.02em; }
