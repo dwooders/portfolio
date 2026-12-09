@@ -82,6 +82,32 @@ p { margin: 0; }
 .is-revealing .cr-draw text { animation-delay: calc(var(--draw-delay, 0s) + 900ms); }
 
 /* ============================================================
+   CUSTOM CURSOR (Base.astro; mouse/trackpad only)
+   A 5px dot on the pointer and a 1px ring that trails slightly. White
+   with "difference" blending, so it reads black on light areas and
+   white on the black nav, ticker and footer.
+   ============================================================ */
+.cursor-dot, .cursor-ring { display: none; }
+.has-cursor, .has-cursor * { cursor: none !important; }
+.has-cursor .cursor-dot,
+.has-cursor .cursor-ring {
+  display: block;
+  position: fixed;
+  top: 0; left: 0;
+  z-index: 200;
+  pointer-events: none;
+  border-radius: 50%;
+  mix-blend-mode: difference;
+  opacity: 0;
+  transition: opacity 200ms var(--ease);
+  will-change: transform;
+}
+.has-cursor.cursor-on .cursor-dot,
+.has-cursor.cursor-on .cursor-ring { opacity: 1; }
+.cursor-dot { width: 5px; height: 5px; background: #fff; }
+.cursor-ring { width: 30px; height: 30px; border: 1px solid #fff; }
+
+/* ============================================================
    HEADER
    ============================================================ */
 .site-header {

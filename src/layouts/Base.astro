@@ -42,6 +42,8 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
   </head>
   <body>
     <div class="page-reveal" aria-hidden="true"></div>
+    <div class="cursor-ring" aria-hidden="true"></div>
+    <div class="cursor-dot" aria-hidden="true"></div>
     <Header active={active} />
     <slot />
   </body>
@@ -51,4 +53,32 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
   // is-revealing class stays: it holds the hero's delayed fade timings.)
   const panel = document.querySelector<HTMLElement>('.page-reveal');
   panel?.addEventListener('animationend', () => panel.remove());
+
+  // Custom cursor (mouse/trackpad only): the dot tracks the pointer exactly,
+  // the ring eases after it and catches up.
+  const dot = document.querySelector<HTMLElement>('.cursor-dot');
+  const ring = document.querySelector<HTMLElement>('.cursor-ring');
+  if (dot && ring && matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    document.documentElement.classList.add('has-cursor');
+    let x = -100, y = -100, rx = -100, ry = -100, raf = 0;
+    const place = (el: HTMLElement, px: number, py: number) => {
+      el.style.transform = `translate3d(${px}px, ${py}px, 0) translate(-50%, -50%)`;
+    };
+    const follow = () => {
+      rx += (x - rx) * (still ? 1 : 0.2);
+      ry += (y - ry) * (still ? 1 : 0.2);
+      place(ring, rx, ry);
+      raf = Math.abs(x - rx) + Math.abs(y - ry) > 0.1 ? requestAnimationFrame(follow) : 0;
+    };
+    window.addEventListener('pointermove', (e) => {
+      if (e.pointerType !== 'mouse') return;
+      x = e.clientX; y = e.clientY;
+      if (rx < -50) { rx = x; ry = y; }
+      place(dot, x, y);
+      document.documentElement.classList.add('cursor-on');
+      if (!raf) raf = requestAnimationFrame(follow);
+    }, { passive: true });
+    document.addEventListener('mouseleave', () => document.documentElement.classList.remove('cursor-on'));
+  }
 </script>
