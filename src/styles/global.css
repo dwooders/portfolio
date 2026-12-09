@@ -48,7 +48,7 @@ p { margin: 0; }
   z-index: 100;
   background: #ada49b;
   pointer-events: none;
-  animation: page-reveal 1100ms cubic-bezier(0.77, 0, 0.18, 1) 2000ms both;
+  animation: page-reveal 1100ms cubic-bezier(0.77, 0, 0.18, 1) 2150ms both;
 }
 .is-revealing .page-reveal::after {
   content: "";
@@ -60,7 +60,7 @@ p { margin: 0; }
   margin-top: -1px;
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M0 0H100V100Q50 -100 0 100Z' fill='%23ada49b'/%3E%3C/svg%3E") no-repeat 0 0 / 100% 100%;
   /* The curve flattens to a straight edge as the panel nears the top. */
-  animation: page-reveal-flatten 1100ms cubic-bezier(0.77, 0, 0.18, 1) 2000ms both;
+  animation: page-reveal-flatten 1100ms cubic-bezier(0.77, 0, 0.18, 1) 2150ms both;
 }
 @keyframes page-reveal-flatten {
   0%, 30% { height: 9vh; }
@@ -74,27 +74,27 @@ p { margin: 0; }
 .is-revealing .hero > .hero-crosshair,
 .is-revealing .hero .hero-meta-row,
 .is-revealing .hero .hero-title,
-.is-revealing .hero .hero-intro-row { animation-delay: calc(var(--fade-at, 0s) + 2550ms); }
+.is-revealing .hero .hero-intro-row { animation-delay: calc(var(--fade-at, 0s) + 2700ms); }
 .is-revealing .hero > .hero-crosshair,
 .is-revealing .hero .hero-meta-row { --fade-at: 150ms; }
 .is-revealing .hero .hero-title { --fade-at: 600ms; }
 .is-revealing .hero .hero-intro-row { --fade-at: 1100ms; }
-.is-revealing .cr-draw text { animation-delay: calc(var(--draw-delay, 0s) + 2550ms); }
+.is-revealing .cr-draw text { animation-delay: calc(var(--draw-delay, 0s) + 2700ms); }
 
 /* Loader on the panel: the line fills along a faint guide (with a couple
-   of loading-style pauses). Above the middle, a 70px stack of pancake
-   outlines fills in one pancake per step of the bar, the stack giving a
-   little shake each time, while a tilted bottle pours syrup onto the top
-   of the stack and drips run down each pancake; a pat of butter lands on
-   top when it's done. Then the panel rises.
-   Timeline: line fills 625-1450ms, pour 350-1600ms, loader fades 1900ms,
-   panel 2000ms. */
+   of loading-style pauses) while a spatula walks along it, upright. Above
+   the middle, a 70px stack of pancake outlines fills in one pancake per
+   step of the bar, the stack giving a little shake each time; a pat of
+   butter lands on top when it's done. At the end the spatula swings down
+   onto the end of the line, then the panel rises.
+   Timeline: spatula swings in 0-675ms, line fills 625-1450ms, swing
+   1450-2050ms, loader fades 2050ms, panel 2150ms. */
 .page-reveal .loader {
   position: absolute;
   top: 50%; left: 50%;
   width: 170px; height: 40px;
   margin: -20px 0 0 -85px;
-  animation: loader-out 250ms ease 1900ms both;
+  animation: loader-out 250ms ease 2050ms both;
 }
 .loader-line { position: absolute; inset: 0; overflow: visible; }
 .loader-line .loader-guide {
@@ -114,11 +114,11 @@ p { margin: 0; }
   stroke-dashoffset: 174;
   animation: loader-draw 825ms linear 625ms both;
 }
-.loader-stack { position: absolute; overflow: visible; }
+.loader-stack, .loader-spatula { position: absolute; overflow: visible; }
 /* Pancake stack, centred over the bar, its bottom 4px above the line. */
 .loader-stack {
-  left: 50px; top: -66px; /* viewBox starts 42 units up, for the bottle */
-  transform-origin: 35px 90px;
+  left: 50px; top: -24px;
+  transform-origin: 35px 48px;
   animation:
     stack-shake 160ms ease-out 772ms,
     stack-shake 160ms ease-out 955ms,
@@ -144,55 +144,15 @@ p { margin: 0; }
   transform-origin: 50% 100%;
   animation: pancake-in 300ms cubic-bezier(0.3, 1.8, 0.5, 1) 1560ms both;
 }
-/* Syrup: the stream shortens as the stack grows (it always lands on the
-   top pancake), then thins away; each pancake's drips spread in just
-   after it lands. */
-.syrup-stream {
-  transform-box: fill-box;
-  transform-origin: 50% 0;
-  transform: scaleY(0);
-  animation: syrup-pour 1600ms linear 350ms forwards;
-}
-.pc-syrup {
-  transform-box: fill-box;
-  transform-origin: 50% 0;
-  animation: syrup-drip 420ms ease-out both;
-  animation-delay: inherit;
-}
-.pc-1 .pc-syrup { animation-delay: 920ms; }
-.pc-2 .pc-syrup { animation-delay: 1100ms; }
-.pc-3 .pc-syrup { animation-delay: 1220ms; }
-.pc-4 .pc-syrup { animation-delay: 1430ms; }
-.pc-5 .pc-syrup { animation-delay: 1580ms; }
-.syrup-bottle-in {
-  transform-origin: 0 0;
-  animation: bottle-in 380ms cubic-bezier(0.3, 1.5, 0.5, 1) both;
-}
-@keyframes bottle-in {
-  from { opacity: 0; transform: translateY(-10px) rotate(-40deg) scale(0.6); }
-  to { opacity: 1; transform: none; }
-}
-@keyframes syrup-drip {
-  from { opacity: 0; transform: scaleY(0.2); }
-  to { opacity: 1; transform: none; }
-}
-/* Stream length steps with the stack: 70 units down to the line, then to
-   the top of each pancake as it lands (times as the .pc-N delays). */
-@keyframes syrup-pour {
-  0% { transform: scaleY(0); animation-timing-function: ease-in; }
-  12% { transform: scaleY(1); }
-  26.4% { transform: scaleY(1); }
-  27.5% { transform: scaleY(0.886); }
-  37.8% { transform: scaleY(0.886); }
-  38.9% { transform: scaleY(0.786); }
-  45.5% { transform: scaleY(0.786); }
-  46.6% { transform: scaleY(0.686); }
-  58.4% { transform: scaleY(0.686); }
-  59.5% { transform: scaleY(0.586); }
-  68.8% { transform: scaleY(0.586); }
-  69.9% { transform: scaleY(0.486); }
-  76% { transform: scaleY(0.486); opacity: 1; animation-timing-function: ease-in; }
-  100% { transform: translateY(70px) scaleY(0.05); opacity: 0; }
+/* The spatula: upright (blade up, grip on the line), its grip end (15, 71)
+   kept a step behind the head of the line. */
+.loader-spatula {
+  left: -72px; top: -41px;
+  transform-origin: 15px 71px;
+  animation:
+    swatter-pop 675ms cubic-bezier(0.45, 0, 0.3, 1.22) 0ms both,
+    loader-move 825ms linear 625ms both,
+    swatter-smack 600ms linear 1450ms forwards;
 }
 @keyframes pancake-in {
   from { opacity: 0; transform: translateY(-9px) scale(0.9, 0.6); }
@@ -213,6 +173,30 @@ p { margin: 0; }
   58% { stroke-dashoffset: 62; }
   68% { stroke-dashoffset: 56; animation-timing-function: cubic-bezier(0.3, 0, 0.2, 1); }
   100% { stroke-dashoffset: 0; }
+}
+@keyframes loader-move {
+  0% { translate: 0 0; animation-timing-function: cubic-bezier(0.3, 0, 0.6, 1); }
+  22% { translate: 42px 0; }
+  32% { translate: 50px 0; animation-timing-function: cubic-bezier(0.3, 0, 0.6, 1); }
+  58% { translate: 108px 0; }
+  68% { translate: 114px 0; animation-timing-function: cubic-bezier(0.3, 0, 0.2, 1); }
+  100% { translate: 169px 0; }
+}
+/* Entrance: pinned at the contact point, the swatter pops up to size
+   while swinging clockwise into its hover angle. */
+@keyframes swatter-pop {
+  from { opacity: 0; rotate: -120deg; scale: 0.15; }
+  25% { opacity: 1; }
+  to { opacity: 1; rotate: 0deg; scale: 1; }
+}
+/* Wind up (lean back), swat down onto the fly, bounce, then lift a touch. */
+@keyframes swatter-smack {
+  0% { transform: none; animation-timing-function: cubic-bezier(0.3, 0, 0.3, 1); }
+  38% { transform: rotate(-24deg); animation-timing-function: cubic-bezier(0.6, 0, 1, 0.7); }
+  55% { transform: rotate(91deg); animation-timing-function: ease-out; }
+  63% { transform: rotate(83deg); animation-timing-function: ease-in; }
+  72% { transform: rotate(90deg); animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1); }
+  100% { transform: rotate(72deg); }
 }
 @keyframes loader-out { to { opacity: 0; } }
 
@@ -281,7 +265,7 @@ p { margin: 0; }
    hide-on-scroll above keeps working once it has landed. */
 @keyframes header-drop { from { translate: 0 -100%; } to { translate: 0 0; } }
 .site-header { animation: header-drop 800ms cubic-bezier(0.22, 1, 0.36, 1) 150ms backwards; }
-.is-revealing .site-header { animation-delay: 2650ms; }
+.is-revealing .site-header { animation-delay: 2800ms; }
 @media (prefers-reduced-motion: reduce) {
   .site-header { transition: none; animation: none; }
 }
@@ -613,8 +597,8 @@ p { margin: 0; }
   transform-origin: 60px 80px;
   animation: badge-head 260ms cubic-bezier(0.3, 1.6, 0.6, 1) 2550ms both;
 }
-.is-revealing .scroll-badge-arrow { animation-delay: 4150ms; }
-.is-revealing .scroll-badge-head { animation-delay: 5100ms; }
+.is-revealing .scroll-badge-arrow { animation-delay: 4300ms; }
+.is-revealing .scroll-badge-head { animation-delay: 5250ms; }
 .scroll-badge:hover .scroll-badge-text { animation-duration: 6s; }
 @keyframes badge-draw { to { stroke-dashoffset: 0; } }
 @keyframes badge-head { from { opacity: 0; transform: scale(0.3); } to { opacity: 1; transform: none; } }
