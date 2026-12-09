@@ -109,6 +109,9 @@ p { margin: 0; }
 /* Over links and buttons the ring fills (shows black on light areas). */
 .has-cursor .cursor-ring { transition: opacity 200ms var(--ease), background-color 220ms var(--ease); }
 .has-cursor.cursor-hover .cursor-ring { background: #fff; }
+/* ...and the dot gives way to the normal pointing hand. */
+.has-cursor.cursor-hover, .has-cursor.cursor-hover * { cursor: pointer !important; }
+.has-cursor.cursor-on.cursor-hover .cursor-dot { opacity: 0; }
 
 /* ============================================================
    HEADER
