@@ -237,12 +237,10 @@ p { margin: 0; }
 .header-nav { display: flex; gap: 40px; }
 .nav-link {
   white-space: nowrap;
-  font-family: 'Kalam', 'Bradley Hand', 'Segoe Print', cursive; /* handwritten */
-  font-size: 19px;
-  font-weight: 700;
-  letter-spacing: 0.01em;
-  line-height: 1;
-  padding-top: 0.2em; /* Kalam sits high; nudge onto the logo's line */
+  font-size: 13px;
+  font-weight: 300;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
   color: #fff;
   transition: color 200ms var(--ease);
 }
@@ -1249,7 +1247,7 @@ img { max-width: 100%; }
 /* ---- Narrow tablet: tighter nav; the Contact link stands in for the CTA ---- */
 @media (max-width: 960px) {
   .header-nav { gap: 20px; }
-  .nav-link { font-size: 17px; }
+  .nav-link { font-size: 12px; letter-spacing: 0.1em; }
   .header-cta { display: none; }
 }
 
@@ -1259,7 +1257,7 @@ img { max-width: 100%; }
   .header-inner { padding: 0 20px; gap: 16px; }
   .header-logo { font-size: 15px; }
   .header-nav { gap: 14px; }
-  .nav-link { font-size: 14px; }
+  .nav-link { font-size: 11px; letter-spacing: 0.06em; }
   .header-cta { padding: 8px 12px; font-size: 11px; }
   .hero { padding-top: 64px; }
   .hero-crosshair { display: none; }
