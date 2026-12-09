@@ -48,7 +48,7 @@ p { margin: 0; }
   z-index: 100;
   background: #ada49b;
   pointer-events: none;
-  animation: page-reveal 1100ms cubic-bezier(0.77, 0, 0.18, 1) 1450ms both;
+  animation: page-reveal 1100ms cubic-bezier(0.77, 0, 0.18, 1) 1175ms both;
 }
 .is-revealing .page-reveal::after {
   content: "";
@@ -60,7 +60,7 @@ p { margin: 0; }
   margin-top: -1px;
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M0 0H100V100Q50 -100 0 100Z' fill='%23ada49b'/%3E%3C/svg%3E") no-repeat 0 0 / 100% 100%;
   /* The curve flattens to a straight edge as the panel nears the top. */
-  animation: page-reveal-flatten 1100ms cubic-bezier(0.77, 0, 0.18, 1) 1450ms both;
+  animation: page-reveal-flatten 1100ms cubic-bezier(0.77, 0, 0.18, 1) 1175ms both;
 }
 @keyframes page-reveal-flatten {
   0%, 30% { height: 9vh; }
@@ -74,12 +74,12 @@ p { margin: 0; }
 .is-revealing .hero > .hero-crosshair,
 .is-revealing .hero .hero-meta-row,
 .is-revealing .hero .hero-title,
-.is-revealing .hero .hero-intro-row { animation-delay: calc(var(--fade-at, 0s) + 2000ms); }
+.is-revealing .hero .hero-intro-row { animation-delay: calc(var(--fade-at, 0s) + 1725ms); }
 .is-revealing .hero > .hero-crosshair,
 .is-revealing .hero .hero-meta-row { --fade-at: 150ms; }
 .is-revealing .hero .hero-title { --fade-at: 600ms; }
 .is-revealing .hero .hero-intro-row { --fade-at: 1100ms; }
-.is-revealing .cr-draw text { animation-delay: calc(var(--draw-delay, 0s) + 2000ms); }
+.is-revealing .cr-draw text { animation-delay: calc(var(--draw-delay, 0s) + 1725ms); }
 
 /* Loader on the panel: a pencil draws a 170px line (with a couple of
    loading-style pauses), lifts off, and the panel then rises. */
@@ -88,7 +88,7 @@ p { margin: 0; }
   top: 50%; left: 50%;
   width: 170px; height: 40px;
   margin: -20px 0 0 -85px;
-  animation: loader-out 250ms ease 1400ms both;
+  animation: loader-out 250ms ease 1125ms both;
 }
 .loader-line { position: absolute; inset: 0; overflow: visible; }
 .loader-line path {
@@ -97,7 +97,7 @@ p { margin: 0; }
   stroke-linecap: round;
   stroke-dasharray: 170;
   stroke-dashoffset: 170;
-  animation: loader-draw 1100ms linear 200ms both;
+  animation: loader-draw 825ms linear 200ms both;
 }
 .loader-pencil {
   position: absolute;
@@ -105,9 +105,9 @@ p { margin: 0; }
   transform-origin: 0.6px 10px;
   rotate: -38deg;
   animation:
-    loader-move 1100ms linear 200ms both,
-    loader-scribble 160ms ease-in-out 200ms 7 alternate,
-    loader-lift 220ms cubic-bezier(0.3, 0, 0.2, 1) 1300ms forwards;
+    loader-move 825ms linear 200ms both,
+    loader-scribble 120ms ease-in-out 200ms 7 alternate,
+    loader-lift 220ms cubic-bezier(0.3, 0, 0.2, 1) 1025ms forwards;
 }
 @keyframes loader-draw {
   0% { stroke-dashoffset: 170; animation-timing-function: cubic-bezier(0.3, 0, 0.6, 1); }
@@ -197,7 +197,7 @@ p { margin: 0; }
    hide-on-scroll above keeps working once it has landed. */
 @keyframes header-drop { from { translate: 0 -100%; } to { translate: 0 0; } }
 .site-header { animation: header-drop 800ms cubic-bezier(0.22, 1, 0.36, 1) 150ms backwards; }
-.is-revealing .site-header { animation-delay: 2100ms; }
+.is-revealing .site-header { animation-delay: 1825ms; }
 @media (prefers-reduced-motion: reduce) {
   .site-header { transition: none; animation: none; }
 }
@@ -291,6 +291,7 @@ p { margin: 0; }
 /* Location links in the top row: hovering shows a small line map,
    centred behind the linked word. */
 .hero-loc { white-space: nowrap; }
+.loc-word { position: relative; } /* the map centres on this word */
 .loc-link {
   position: relative;
   isolation: isolate; /* keeps the map behind the word but visible */
@@ -530,8 +531,8 @@ p { margin: 0; }
   transform-origin: 60px 80px;
   animation: badge-head 260ms cubic-bezier(0.3, 1.6, 0.6, 1) 2550ms both;
 }
-.is-revealing .scroll-badge-arrow { animation-delay: 3600ms; }
-.is-revealing .scroll-badge-head { animation-delay: 4550ms; }
+.is-revealing .scroll-badge-arrow { animation-delay: 3325ms; }
+.is-revealing .scroll-badge-head { animation-delay: 4275ms; }
 .scroll-badge:hover .scroll-badge-text { animation-duration: 6s; }
 @keyframes badge-draw { to { stroke-dashoffset: 0; } }
 @keyframes badge-head { from { opacity: 0; transform: scale(0.3); } to { opacity: 1; transform: none; } }

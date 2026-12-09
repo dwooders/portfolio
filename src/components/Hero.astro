@@ -44,8 +44,8 @@ const intervalMs = Math.max(1, Number(h.rotateSeconds) || 4) * 1000;
       <span>{h.metaLeft}</span>
       <span class="hide-sm">{h.metaCenter}</span>
       <span class="hero-loc">
-        <a class="loc-link" href={h.basedInUrl} target="_blank" rel="noopener"><LocationMaps kind="ny" />Located in {h.basedIn}</a>,{" "}
-        <a class="loc-link" href={h.availableUrl}><LocationMaps kind="globe" />available {h.available}</a>
+        <a class="loc-link" href={h.basedInUrl} target="_blank" rel="noopener">Located in <span class="loc-word"><LocationMaps kind="ny" />{h.basedIn}</span></a>,{" "}
+        <a class="loc-link" href={h.availableUrl}>available <span class="loc-word"><LocationMaps kind="globe" />{h.available}</span></a>
       </span>
     </div>
     <style is:inline set:html={drawCss}></style>
