@@ -31,14 +31,10 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <script is:inline>
-      // First visit only: cover the page with a panel that lifts away (see
+      // Every page load: cover the page with a panel that lifts away (see
       // .page-reveal in global.css). Skipped for reduced motion.
       (function () {
-        try {
-          if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-          if (localStorage.getItem('dw-revealed')) return;
-          localStorage.setItem('dw-revealed', '1');
-        } catch (e) { /* storage blocked: show it anyway */ }
+        if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
         document.documentElement.classList.add('is-revealing');
       })();
     </script>

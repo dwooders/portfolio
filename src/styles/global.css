@@ -36,9 +36,9 @@ ul { list-style: none; padding: 0; margin: 0; }
 p { margin: 0; }
 
 /* ============================================================
-   PAGE REVEAL (first visit; Base.astro adds html.is-revealing)
+   PAGE REVEAL (every load; Base.astro adds html.is-revealing)
    A solid taupe panel covers the page, then lifts up and out of the
-   window. Its bottom edge bows down slightly.
+   window. Its bottom edge curves up in the middle (corners trail).
    ============================================================ */
 .page-reveal { display: none; }
 .is-revealing .page-reveal {
@@ -58,8 +58,7 @@ p { margin: 0; }
   top: 100%;
   height: 9vh;
   margin-top: -1px;
-  background: inherit;
-  border-radius: 0 0 50% 50% / 0 0 100% 100%;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M0 0H100V100Q50 -100 0 100Z' fill='%23ada49b'/%3E%3C/svg%3E") no-repeat 0 0 / 100% 100%;
 }
 @keyframes page-reveal {
   from { transform: translateY(0); }
