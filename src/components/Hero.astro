@@ -207,7 +207,7 @@ const intervalMs = Math.max(1, Number(h.rotateSeconds) || 4) * 1000;
       let from = 0;
       let to = 1;
       const measureInk = () => {
-        const top = copy.getBoundingClientRect().top + window.scrollY;
+        const top = intro.getBoundingClientRect().top + window.scrollY; // row, not the moving paragraph
         const vh = window.innerHeight;
         from = Math.max(0, top - vh);
         to = Math.max(from + 150, top - vh * 0.45);

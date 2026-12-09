@@ -319,9 +319,11 @@ p { margin: 0; }
 /* Intro text starts pale and darkens to full colour as you scroll (Hero.astro sets --ink). */
 .hero-copy,
 .headshot-meta { opacity: calc(0.28 + 0.72 * var(--ink, 1)); }
+/* The paragraph also rises 75px into place on the same eased progress (--fly). */
+.hero-copy { transform: translateY(calc((1 - var(--fly, 1)) * 75px)); }
 @media (prefers-reduced-motion: reduce) {
   .hero-copy, .headshot-meta { opacity: 1; }
-  .headshot-frame { transform: none; }
+  .headshot-frame, .hero-copy { transform: none; }
 }
 .hero-intro-row {
   display: grid;
