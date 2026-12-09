@@ -337,7 +337,7 @@ p { margin: 0; }
   order: 2;
   /* Rises in from the bottom of the window as you scroll
      (--fly 0..1 set in Hero.astro). */
-  transform: translateY(calc((1 - var(--fly, 1)) * 45vh));
+  transform: translateY(calc((1 - var(--fly, 1)) * 45vh + var(--drift, 0px)));
   transform-origin: 50% 50%;
   will-change: transform;
   background: var(--tile);
@@ -443,6 +443,8 @@ p { margin: 0; }
    MARQUEE
    ============================================================ */
 .marquee-band {
+  position: relative; /* the drifting hero photo passes behind it */
+  z-index: 1;
   background: #0a0a0a;
   color: #fff;
   border-top: 1px solid #262626;
@@ -492,6 +494,8 @@ p { margin: 0; }
    CASE STUDIES
    ============================================================ */
 .case-studies {
+  position: relative; /* sits above the drifting hero photo */
+  z-index: 1;
   background: var(--page-bg);
   padding: 120px 0 100px;
   border-bottom: 1px solid #262626;
