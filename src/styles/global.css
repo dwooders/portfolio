@@ -152,7 +152,8 @@ p { margin: 0; }
   padding-top: 80px;
   background: var(--page-bg);
   border-bottom: 1px solid #262626;
-  overflow: hidden;
+  /* Clip sideways only, so the photo can rise in from the bottom of the window. */
+  overflow-x: clip;
 }
 .hero-crosshair {
   position: absolute;
@@ -326,9 +327,9 @@ p { margin: 0; }
 }
 .headshot-frame {
   order: 2;
-  /* Slides in from the right as you scroll
+  /* Rises in from the bottom of the window as you scroll
      (--fly 0..1 set in Hero.astro). */
-  transform: translateX(calc((1 - var(--fly, 1)) * 40vw));
+  transform: translateY(calc((1 - var(--fly, 1)) * 45vh));
   transform-origin: 50% 50%;
   will-change: transform;
   background: var(--tile);
