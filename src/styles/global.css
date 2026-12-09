@@ -167,6 +167,14 @@ p { margin: 0; }
 /* ...and the dot gives way to the normal pointing hand. */
 .has-cursor.cursor-hover, .has-cursor.cursor-hover * { cursor: pointer !important; }
 .has-cursor.cursor-on.cursor-hover .cursor-dot { opacity: 0; }
+/* Over the taupe loader panel, "difference" would tint the cursor blue:
+   draw it in plain near-black until the panel has gone. */
+.is-loading .cursor-dot, .is-loading .cursor-ring { mix-blend-mode: normal; }
+.is-loading .cursor-dot { background: #0a0a0a; }
+.is-loading .cursor-ring { border-color: #0a0a0a; }
+.is-loading.cursor-hover .cursor-ring { background: transparent; width: 50px; height: 50px; }
+.is-loading.cursor-hover, .is-loading.cursor-hover * { cursor: none !important; }
+.has-cursor.cursor-on.is-loading.cursor-hover .cursor-dot { opacity: 1; }
 
 /* ============================================================
    HEADER
@@ -220,11 +228,12 @@ p { margin: 0; }
 .header-nav { display: flex; gap: 40px; }
 .nav-link {
   white-space: nowrap;
-  font-family: 'Caveat', 'Bradley Hand', 'Segoe Print', cursive; /* handwritten */
-  font-size: 24px;
+  font-family: 'Kalam', 'Bradley Hand', 'Segoe Print', cursive; /* handwritten */
+  font-size: 19px;
   font-weight: 700;
   letter-spacing: 0.01em;
   line-height: 1;
+  padding-top: 0.2em; /* Kalam sits high; nudge onto the logo's line */
   color: #fff;
   transition: color 200ms var(--ease);
 }
@@ -484,9 +493,9 @@ p { margin: 0; }
   border-left: 2px solid var(--accent);
   border-bottom: 2px solid var(--accent);
 }
-/* Hand-drawn "scroll down" badge between the photo and the paragraph:
-   the loop and arrow draw themselves in as the row fades in, the
-   lettering turns slowly around them. */
+/* "Scroll down" badge between the photo and the paragraph: a solid disc
+   with a hand-drawn, looping arrow that draws itself in as the row fades
+   in; serif lettering wraps around the outside and turns slowly. */
 .scroll-badge {
   display: block;
   width: 120px;
@@ -496,36 +505,40 @@ p { margin: 0; }
   transform: translateY(calc((1 - var(--fly, 1)) * 75px));
 }
 .scroll-badge svg { display: block; width: 100%; height: auto; overflow: visible; }
+.scroll-badge-disc { fill: #d3cdc5; }
 .scroll-badge text {
-  font-size: 9.5px;
-  font-weight: 400;
-  letter-spacing: 0.08em;
+  font-family: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  font-size: 12.5px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
   fill: currentColor;
 }
-.scroll-badge-text { transform-origin: 60px 60px; animation: badge-spin 22s linear infinite; }
-.scroll-badge-loop, .scroll-badge-arrow {
+.scroll-badge-text { transform-origin: 60px 60px; animation: badge-spin 24s linear infinite; }
+.scroll-badge-arrow {
   fill: none;
   stroke: currentColor;
-  stroke-width: 1.6;
+  stroke-width: 1.5;
   stroke-linecap: round;
   stroke-linejoin: round;
   stroke-dasharray: 1;
   stroke-dashoffset: 1;
-  animation: badge-draw 900ms cubic-bezier(0.45, 0, 0.2, 1) both;
+  animation: badge-draw 1000ms cubic-bezier(0.45, 0, 0.2, 1) 1600ms both;
 }
-.scroll-badge-loop { animation-delay: 1500ms; }
-.scroll-badge-arrow { animation-delay: 2100ms; animation-duration: 500ms; }
-.scroll-badge-head { animation-delay: 2450ms; animation-duration: 380ms; }
-.is-revealing .scroll-badge-loop { animation-delay: 3500ms; }
-.is-revealing .scroll-badge-arrow { animation-delay: 4100ms; }
-.is-revealing .scroll-badge-head { animation-delay: 4450ms; }
+.scroll-badge-head {
+  fill: currentColor;
+  transform-origin: 60px 80px;
+  animation: badge-head 260ms cubic-bezier(0.3, 1.6, 0.6, 1) 2550ms both;
+}
+.is-revealing .scroll-badge-arrow { animation-delay: 3600ms; }
+.is-revealing .scroll-badge-head { animation-delay: 4550ms; }
 .scroll-badge:hover .scroll-badge-text { animation-duration: 6s; }
 @keyframes badge-draw { to { stroke-dashoffset: 0; } }
+@keyframes badge-head { from { opacity: 0; transform: scale(0.3); } to { opacity: 1; transform: none; } }
 @keyframes badge-spin { to { transform: rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) {
   .scroll-badge { opacity: 1; transform: none; }
-  .scroll-badge-text, .scroll-badge-loop, .scroll-badge-arrow { animation: none; stroke-dashoffset: 0; }
+  .scroll-badge-text, .scroll-badge-arrow, .scroll-badge-head { animation: none; stroke-dashoffset: 0; }
 }
 .hero-copy {
   display: flex;
@@ -1226,7 +1239,7 @@ img { max-width: 100%; }
 /* ---- Narrow tablet: tighter nav; the Contact link stands in for the CTA ---- */
 @media (max-width: 960px) {
   .header-nav { gap: 20px; }
-  .nav-link { font-size: 21px; }
+  .nav-link { font-size: 17px; }
   .header-cta { display: none; }
 }
 
@@ -1236,7 +1249,7 @@ img { max-width: 100%; }
   .header-inner { padding: 0 20px; gap: 16px; }
   .header-logo { font-size: 15px; }
   .header-nav { gap: 14px; }
-  .nav-link { font-size: 18px; }
+  .nav-link { font-size: 14px; }
   .header-cta { padding: 8px 12px; font-size: 11px; }
   .hero { padding-top: 64px; }
   .hero-crosshair { display: none; }

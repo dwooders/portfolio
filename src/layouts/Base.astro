@@ -35,10 +35,10 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
       // .page-reveal in global.css). Skipped for reduced motion.
       (function () {
         if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-        document.documentElement.classList.add('is-revealing');
+        document.documentElement.classList.add('is-revealing', 'is-loading');
       })();
     </script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,300;0,400;0,700;0,900;1,300;1,400;1,700;1,900&family=Unbounded:wght@200;300&family=Caveat:wght@500;700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,300;0,400;0,700;0,900;1,300;1,400;1,700;1,900&family=Unbounded:wght@200;300&family=Kalam:wght@400;700&family=Cormorant+Garamond:wght@500&display=swap" rel="stylesheet" />
   </head>
   <body>
     <div class="page-reveal" aria-hidden="true">
@@ -70,7 +70,10 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
   const panel = document.querySelector<HTMLElement>('.page-reveal');
   // (The loader's own animations bubble up here too, so check which one ended.)
   panel?.addEventListener('animationend', (e) => {
-    if (e.target === panel && e.animationName === 'page-reveal' && !e.pseudoElement) panel.remove();
+    if (e.target === panel && e.animationName === 'page-reveal' && !e.pseudoElement) {
+      panel.remove();
+      document.documentElement.classList.remove('is-loading');
+    }
   });
 
   // Custom cursor (mouse/trackpad only): the dot tracks the pointer exactly,
