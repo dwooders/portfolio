@@ -61,15 +61,23 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
   if (dot && ring && matchMedia('(hover: hover) and (pointer: fine)').matches) {
     const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
     document.documentElement.classList.add('has-cursor');
-    let x = -100, y = -100, rx = -100, ry = -100, raf = 0;
+    let x = -100, y = -100, rx = -100, ry = -100, vx = 0, vy = 0, raf = 0;
     const place = (el: HTMLElement, px: number, py: number) => {
       el.style.transform = `translate3d(${px}px, ${py}px, 0) translate(-50%, -50%)`;
     };
+    // The ring is on a soft spring: it starts slowly (so it trails a bit
+    // more), picks up speed, then eases gently onto the dot.
+    const STIFF = 0.07, DAMP = 0.58;
     const follow = () => {
-      rx += (x - rx) * (still ? 1 : 0.2);
-      ry += (y - ry) * (still ? 1 : 0.2);
+      if (still) { rx = x; ry = y; vx = vy = 0; }
+      else {
+        vx = (vx + (x - rx) * STIFF) * DAMP;
+        vy = (vy + (y - ry) * STIFF) * DAMP;
+        rx += vx; ry += vy;
+      }
       place(ring, rx, ry);
-      raf = Math.abs(x - rx) + Math.abs(y - ry) > 0.1 ? requestAnimationFrame(follow) : 0;
+      const busy = Math.abs(x - rx) + Math.abs(y - ry) + Math.abs(vx) + Math.abs(vy) > 0.05;
+      raf = busy ? requestAnimationFrame(follow) : 0;
     };
     window.addEventListener('pointermove', (e) => {
       if (e.pointerType !== 'mouse') return;
