@@ -10,8 +10,8 @@ const words = (h.rotatingWords?.filter(Boolean).length ? h.rotatingWords.filter(
 // Per letter: draw-in time (0.5-2s, ease-in), how long it then holds fully
 // drawn, and a fixed quick fade. Every letter gets its own keyframes.
 const DRAW = [1.2, 0.6, 1.8, 0.9, 2.0, 0.5, 1.5, 1.0, 1.7, 0.8];
-// Hold fully drawn for at least 3s (3-5.4s, varied so letters stay out of sync).
-const HOLD = [3.6, 5.0, 3.0, 5.4, 4.2, 3.3, 4.6, 3.9, 3.4, 4.8];
+// Hold fully drawn for at least 4.5s (4.5-6.9s, varied so letters stay out of sync).
+const HOLD = [5.1, 6.5, 4.5, 6.9, 5.7, 4.8, 6.1, 5.4, 4.9, 6.3];
 const FADE = 0.5;
 const pct = (n: number) => `${(n * 100).toFixed(2)}%`;
 const drawCss = [...h.outline].map((_, i) => {

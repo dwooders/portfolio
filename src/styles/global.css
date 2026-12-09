@@ -382,9 +382,9 @@ p { margin: 0; }
 .hero-rotator { will-change: translate; } /* scroll drift (Hero.astro) */
 .hero-title-outline {
   color: transparent;
-  -webkit-text-stroke: clamp(1px, 0.12vw, 2px) var(--accent);
+  -webkit-text-stroke: clamp(1px, 0.12vw, 2px) #0a0a0a;
 }
-.hero-title-outline .cr-letter:has(.cr-draw) { -webkit-text-stroke-color: rgba(28,105,212,0.14); } /* faint ghost keeps the word legible while letters redraw */
+.hero-title-outline .cr-letter:has(.cr-draw) { -webkit-text-stroke-color: rgba(10,10,10,0.1); } /* faint ghost keeps the word legible while letters redraw */
 /* Outline word: each letter draws its own outline in, like handwriting.
    The HTML letter keeps the layout (transparent); an SVG copy on top carries
    the stroke and animates its dash in, continuously, with an ease-in. */
@@ -403,7 +403,7 @@ p { margin: 0; }
   font: inherit;
   letter-spacing: inherit;
   fill: none;
-  stroke: var(--accent);
+  stroke: #0a0a0a;
   stroke-width: clamp(1px, 0.12vw, 2px);
   stroke-linejoin: round;
   stroke-dasharray: 6em 6em;
