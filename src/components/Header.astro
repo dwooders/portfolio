@@ -37,8 +37,9 @@ const links = [
     const update = () => {
       const y = Math.max(0, window.scrollY);
       const goingDown = y > lastY;
-      if (pinned || y <= header.offsetHeight) header.classList.remove('is-hidden');
-      else if (goingDown && y - lastY > 2) header.classList.add('is-hidden');
+      // Hide as soon as the page starts moving down; show again at the very top.
+      if (pinned || y <= 0) header.classList.remove('is-hidden');
+      else if (goingDown && y - lastY > 0) header.classList.add('is-hidden');
       else if (!goingDown && lastY - y > 0) header.classList.remove('is-hidden');
       lastY = y;
       ticking = false;
