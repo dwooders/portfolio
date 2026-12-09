@@ -48,7 +48,7 @@ p { margin: 0; }
   z-index: 100;
   background: #ada49b;
   pointer-events: none;
-  animation: page-reveal 1100ms cubic-bezier(0.77, 0, 0.18, 1) 1375ms both;
+  animation: page-reveal 1100ms cubic-bezier(0.77, 0, 0.18, 1) 1825ms both;
 }
 .is-revealing .page-reveal::after {
   content: "";
@@ -60,7 +60,7 @@ p { margin: 0; }
   margin-top: -1px;
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M0 0H100V100Q50 -100 0 100Z' fill='%23ada49b'/%3E%3C/svg%3E") no-repeat 0 0 / 100% 100%;
   /* The curve flattens to a straight edge as the panel nears the top. */
-  animation: page-reveal-flatten 1100ms cubic-bezier(0.77, 0, 0.18, 1) 1375ms both;
+  animation: page-reveal-flatten 1100ms cubic-bezier(0.77, 0, 0.18, 1) 1825ms both;
 }
 @keyframes page-reveal-flatten {
   0%, 30% { height: 9vh; }
@@ -74,12 +74,12 @@ p { margin: 0; }
 .is-revealing .hero > .hero-crosshair,
 .is-revealing .hero .hero-meta-row,
 .is-revealing .hero .hero-title,
-.is-revealing .hero .hero-intro-row { animation-delay: calc(var(--fade-at, 0s) + 1925ms); }
+.is-revealing .hero .hero-intro-row { animation-delay: calc(var(--fade-at, 0s) + 2375ms); }
 .is-revealing .hero > .hero-crosshair,
 .is-revealing .hero .hero-meta-row { --fade-at: 150ms; }
 .is-revealing .hero .hero-title { --fade-at: 600ms; }
 .is-revealing .hero .hero-intro-row { --fade-at: 1100ms; }
-.is-revealing .cr-draw text { animation-delay: calc(var(--draw-delay, 0s) + 1925ms); }
+.is-revealing .cr-draw text { animation-delay: calc(var(--draw-delay, 0s) + 2375ms); }
 
 /* Loader on the panel: a pencil draws a 170px line (with a couple of
    loading-style pauses), lifts off, and the panel then rises. */
@@ -88,7 +88,7 @@ p { margin: 0; }
   top: 50%; left: 50%;
   width: 170px; height: 40px;
   margin: -20px 0 0 -85px;
-  animation: loader-out 250ms ease 1325ms both;
+  animation: loader-out 250ms ease 1775ms both;
 }
 .loader-line { position: absolute; inset: 0; overflow: visible; }
 .loader-line .loader-guide {
@@ -106,7 +106,7 @@ p { margin: 0; }
   stroke-linecap: round;
   stroke-dasharray: 170;
   stroke-dashoffset: 170;
-  animation: loader-draw 825ms linear 400ms both;
+  animation: loader-draw 825ms linear 850ms both;
 }
 .loader-pencil {
   position: absolute;
@@ -114,10 +114,10 @@ p { margin: 0; }
   transform-origin: 0.6px 10px;
   rotate: -38deg;
   animation:
-    loader-pop 460ms cubic-bezier(0.34, 1.5, 0.5, 1) 0ms both,
-    loader-move 825ms linear 400ms both,
-    loader-scribble 120ms ease-in-out 400ms 7 alternate,
-    loader-lift 220ms cubic-bezier(0.3, 0, 0.2, 1) 1225ms forwards;
+    loader-pop 900ms cubic-bezier(0.45, 0, 0.3, 1.22) 0ms both,
+    loader-move 825ms linear 850ms both,
+    loader-scribble 120ms ease-in-out 850ms 7 alternate,
+    loader-lift 220ms cubic-bezier(0.3, 0, 0.2, 1) 1675ms forwards;
 }
 @keyframes loader-draw {
   0% { stroke-dashoffset: 170; animation-timing-function: cubic-bezier(0.3, 0, 0.6, 1); }
@@ -144,8 +144,8 @@ p { margin: 0; }
 /* Entrance: anchored at its tip, the pencil pops up to size while
    swinging clockwise into its writing angle. */
 @keyframes loader-pop {
-  from { opacity: 0; transform: rotate(-70deg) scale(0.2); }
-  40% { opacity: 1; }
+  from { opacity: 0; transform: rotate(-120deg) scale(0.15); }
+  25% { opacity: 1; }
   to { opacity: 1; transform: none; }
 }
 
@@ -214,7 +214,7 @@ p { margin: 0; }
    hide-on-scroll above keeps working once it has landed. */
 @keyframes header-drop { from { translate: 0 -100%; } to { translate: 0 0; } }
 .site-header { animation: header-drop 800ms cubic-bezier(0.22, 1, 0.36, 1) 150ms backwards; }
-.is-revealing .site-header { animation-delay: 2025ms; }
+.is-revealing .site-header { animation-delay: 2475ms; }
 @media (prefers-reduced-motion: reduce) {
   .site-header { transition: none; animation: none; }
 }
@@ -546,8 +546,8 @@ p { margin: 0; }
   transform-origin: 60px 80px;
   animation: badge-head 260ms cubic-bezier(0.3, 1.6, 0.6, 1) 2550ms both;
 }
-.is-revealing .scroll-badge-arrow { animation-delay: 3525ms; }
-.is-revealing .scroll-badge-head { animation-delay: 4475ms; }
+.is-revealing .scroll-badge-arrow { animation-delay: 3975ms; }
+.is-revealing .scroll-badge-head { animation-delay: 4925ms; }
 .scroll-badge:hover .scroll-badge-text { animation-duration: 6s; }
 @keyframes badge-draw { to { stroke-dashoffset: 0; } }
 @keyframes badge-head { from { opacity: 0; transform: scale(0.3); } to { opacity: 1; transform: none; } }
