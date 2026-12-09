@@ -48,7 +48,7 @@ p { margin: 0; }
   z-index: 100;
   background: #ada49b;
   pointer-events: none;
-  animation: page-reveal 1100ms cubic-bezier(0.77, 0, 0.18, 1) 1600ms both;
+  animation: page-reveal 1100ms cubic-bezier(0.77, 0, 0.18, 1) 2150ms both;
 }
 .is-revealing .page-reveal::after {
   content: "";
@@ -60,7 +60,7 @@ p { margin: 0; }
   margin-top: -1px;
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M0 0H100V100Q50 -100 0 100Z' fill='%23ada49b'/%3E%3C/svg%3E") no-repeat 0 0 / 100% 100%;
   /* The curve flattens to a straight edge as the panel nears the top. */
-  animation: page-reveal-flatten 1100ms cubic-bezier(0.77, 0, 0.18, 1) 1600ms both;
+  animation: page-reveal-flatten 1100ms cubic-bezier(0.77, 0, 0.18, 1) 2150ms both;
 }
 @keyframes page-reveal-flatten {
   0%, 30% { height: 9vh; }
@@ -74,21 +74,25 @@ p { margin: 0; }
 .is-revealing .hero > .hero-crosshair,
 .is-revealing .hero .hero-meta-row,
 .is-revealing .hero .hero-title,
-.is-revealing .hero .hero-intro-row { animation-delay: calc(var(--fade-at, 0s) + 2150ms); }
+.is-revealing .hero .hero-intro-row { animation-delay: calc(var(--fade-at, 0s) + 2700ms); }
 .is-revealing .hero > .hero-crosshair,
 .is-revealing .hero .hero-meta-row { --fade-at: 150ms; }
 .is-revealing .hero .hero-title { --fade-at: 600ms; }
 .is-revealing .hero .hero-intro-row { --fade-at: 1100ms; }
-.is-revealing .cr-draw text { animation-delay: calc(var(--draw-delay, 0s) + 2150ms); }
+.is-revealing .cr-draw text { animation-delay: calc(var(--draw-delay, 0s) + 2700ms); }
 
-/* Loader on the panel: a pencil draws a 170px line (with a couple of
-   loading-style pauses), lifts off, and the panel then rises. */
+/* Loader on the panel: a fly buzzes along a faint guide line, the line
+   fills behind it (with a couple of loading-style pauses), a fly swatter
+   hovers after it and, at the end, winds up and smacks it. Then the
+   panel rises.
+   Timeline: swatter swings in 0-675ms, line fills 625-1450ms, smack
+   1450-2050ms (impact ~1780ms), loader fades 2050ms, panel 2150ms. */
 .page-reveal .loader {
   position: absolute;
   top: 50%; left: 50%;
   width: 170px; height: 40px;
   margin: -20px 0 0 -85px;
-  animation: loader-out 250ms ease 1550ms both;
+  animation: loader-out 250ms ease 2050ms both;
 }
 .loader-line { position: absolute; inset: 0; overflow: visible; }
 .loader-line .loader-guide {
@@ -104,23 +108,47 @@ p { margin: 0; }
   stroke: #0a0a0a;
   stroke-width: 2;
   stroke-linecap: round;
-  stroke-dasharray: 170;
-  stroke-dashoffset: 170;
+  stroke-dasharray: 170 400; /* long gap: no stray cap dot at the far end */
+  stroke-dashoffset: 174;
   animation: loader-draw 825ms linear 625ms both;
 }
-.loader-pencil {
-  position: absolute;
-  left: 0; top: 20px; /* the tip (0.6, 10) sits on the line at y = 30 */
-  transform-origin: 0.6px 10px;
-  rotate: -38deg;
+.loader-fly, .loader-swatter, .loader-splat, .loader-impact { position: absolute; overflow: visible; }
+/* The fly rides the head of the line, buzzing. */
+.loader-fly {
+  left: -6px; top: 18px;
   animation:
-    loader-pop 675ms cubic-bezier(0.45, 0, 0.3, 1.22) 0ms both,
     loader-move 825ms linear 625ms both,
-    loader-scribble 120ms ease-in-out 625ms 7 alternate,
-    loader-lift 220ms cubic-bezier(0.3, 0, 0.2, 1) 1450ms forwards;
+    fly-buzz 90ms linear infinite alternate,
+    fly-gone 1ms linear 1780ms forwards;
+}
+.loader-fly-wings { transform-origin: 6px 4px; animation: fly-wings 45ms linear infinite alternate; }
+/* The swatter: the bottom middle of its head (15, 70) is the contact point,
+   kept on the line's head; it hovers above it, tilted, until the smack. */
+.loader-swatter {
+  left: -15px; top: -40px;
+  transform-origin: 15px 70px;
+  transform: translate(0, -18px) rotate(26deg);
+  animation:
+    swatter-pop 675ms cubic-bezier(0.45, 0, 0.3, 1.22) 0ms both,
+    loader-move 825ms linear 625ms both,
+    swatter-smack 600ms linear 1450ms forwards;
+}
+.loader-splat {
+  left: 156px; top: 20px;
+  transform-origin: 13px 8px;
+  opacity: 0;
+  animation: splat-in 220ms cubic-bezier(0.3, 1.6, 0.5, 1) 1780ms forwards;
+}
+.loader-impact {
+  left: 139px; top: 4px;
+  stroke: #0a0a0a; stroke-width: 1.4; stroke-linecap: round;
+}
+.loader-impact path {
+  stroke-dasharray: 1; stroke-dashoffset: 1; opacity: 0;
+  animation: impact 300ms ease-out 1780ms forwards;
 }
 @keyframes loader-draw {
-  0% { stroke-dashoffset: 170; animation-timing-function: cubic-bezier(0.3, 0, 0.6, 1); }
+  0% { stroke-dashoffset: 174; animation-timing-function: cubic-bezier(0.3, 0, 0.6, 1); }
   22% { stroke-dashoffset: 128; }
   32% { stroke-dashoffset: 120; animation-timing-function: cubic-bezier(0.3, 0, 0.6, 1); }
   58% { stroke-dashoffset: 62; }
@@ -135,19 +163,37 @@ p { margin: 0; }
   68% { translate: 114px 0; animation-timing-function: cubic-bezier(0.3, 0, 0.2, 1); }
   100% { translate: 169px 0; }
 }
-@keyframes loader-scribble { from { rotate: -38deg; } to { rotate: -31deg; } }
-@keyframes loader-lift {
-  from { translate: 169px 0; opacity: 1; }
-  to { translate: 178px -12px; opacity: 1; rotate: -24deg; }
+/* Entrance: pinned at the contact point, the swatter pops up to size
+   while swinging clockwise into its hover angle. */
+@keyframes swatter-pop {
+  from { opacity: 0; rotate: -120deg; scale: 0.15; }
+  25% { opacity: 1; }
+  to { opacity: 1; rotate: 0deg; scale: 1; }
+}
+/* Wind up, slam onto the end of the line, squash, then lift off a touch. */
+@keyframes swatter-smack {
+  0% { transform: translate(0, -18px) rotate(26deg); animation-timing-function: cubic-bezier(0.3, 0, 0.3, 1); }
+  45% { transform: translate(8px, -34px) rotate(58deg); animation-timing-function: cubic-bezier(0.7, 0, 1, 0.6); }
+  55% { transform: translate(0, 0) rotate(0deg) scale(1, 1); animation-timing-function: ease-out; }
+  62% { transform: translate(0, 0) rotate(-3deg) scale(1.08, 0.88); }
+  74% { transform: translate(0, 0) rotate(1deg) scale(1, 1); animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1); }
+  100% { transform: translate(4px, -16px) rotate(20deg); }
+}
+@keyframes fly-buzz {
+  0% { transform: translate(0, 0); }
+  33% { transform: translate(1.2px, -1.5px); }
+  66% { transform: translate(-1px, 0.8px); }
+  100% { transform: translate(0.8px, -0.6px); }
+}
+@keyframes fly-wings { from { transform: scaleY(1); } to { transform: scaleY(0.35); } }
+@keyframes fly-gone { to { opacity: 0; } }
+@keyframes splat-in { from { opacity: 1; transform: scale(0.2, 0.6); } to { opacity: 1; transform: none; } }
+@keyframes impact {
+  0% { opacity: 1; stroke-dashoffset: 1; }
+  50% { opacity: 1; stroke-dashoffset: 0; }
+  100% { opacity: 0; stroke-dashoffset: -1; }
 }
 @keyframes loader-out { to { opacity: 0; } }
-/* Entrance: anchored at its tip, the pencil pops up to size while
-   swinging clockwise into its writing angle. */
-@keyframes loader-pop {
-  from { opacity: 0; transform: rotate(-120deg) scale(0.15); }
-  25% { opacity: 1; }
-  to { opacity: 1; transform: none; }
-}
 
 /* ============================================================
    CUSTOM CURSOR (Base.astro; mouse/trackpad only)
@@ -214,7 +260,7 @@ p { margin: 0; }
    hide-on-scroll above keeps working once it has landed. */
 @keyframes header-drop { from { translate: 0 -100%; } to { translate: 0 0; } }
 .site-header { animation: header-drop 800ms cubic-bezier(0.22, 1, 0.36, 1) 150ms backwards; }
-.is-revealing .site-header { animation-delay: 2250ms; }
+.is-revealing .site-header { animation-delay: 2800ms; }
 @media (prefers-reduced-motion: reduce) {
   .site-header { transition: none; animation: none; }
 }
@@ -546,8 +592,8 @@ p { margin: 0; }
   transform-origin: 60px 80px;
   animation: badge-head 260ms cubic-bezier(0.3, 1.6, 0.6, 1) 2550ms both;
 }
-.is-revealing .scroll-badge-arrow { animation-delay: 3750ms; }
-.is-revealing .scroll-badge-head { animation-delay: 4700ms; }
+.is-revealing .scroll-badge-arrow { animation-delay: 4300ms; }
+.is-revealing .scroll-badge-head { animation-delay: 5250ms; }
 .scroll-badge:hover .scroll-badge-text { animation-duration: 6s; }
 @keyframes badge-draw { to { stroke-dashoffset: 0; } }
 @keyframes badge-head { from { opacity: 0; transform: scale(0.3); } to { opacity: 1; transform: none; } }
