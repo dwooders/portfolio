@@ -48,7 +48,7 @@ p { margin: 0; }
   z-index: 100;
   background: #ada49b;
   pointer-events: none;
-  animation: page-reveal 1100ms cubic-bezier(0.77, 0, 0.18, 1) 350ms both;
+  animation: page-reveal 1100ms cubic-bezier(0.77, 0, 0.18, 1) 1450ms both;
 }
 .is-revealing .page-reveal::after {
   content: "";
@@ -60,7 +60,7 @@ p { margin: 0; }
   margin-top: -1px;
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M0 0H100V100Q50 -100 0 100Z' fill='%23ada49b'/%3E%3C/svg%3E") no-repeat 0 0 / 100% 100%;
   /* The curve flattens to a straight edge as the panel nears the top. */
-  animation: page-reveal-flatten 1100ms cubic-bezier(0.77, 0, 0.18, 1) 350ms both;
+  animation: page-reveal-flatten 1100ms cubic-bezier(0.77, 0, 0.18, 1) 1450ms both;
 }
 @keyframes page-reveal-flatten {
   0%, 30% { height: 9vh; }
@@ -74,12 +74,63 @@ p { margin: 0; }
 .is-revealing .hero > .hero-crosshair,
 .is-revealing .hero .hero-meta-row,
 .is-revealing .hero .hero-title,
-.is-revealing .hero .hero-intro-row { animation-delay: calc(var(--fade-at, 0s) + 900ms); }
+.is-revealing .hero .hero-intro-row { animation-delay: calc(var(--fade-at, 0s) + 2000ms); }
 .is-revealing .hero > .hero-crosshair,
 .is-revealing .hero .hero-meta-row { --fade-at: 150ms; }
 .is-revealing .hero .hero-title { --fade-at: 600ms; }
 .is-revealing .hero .hero-intro-row { --fade-at: 1100ms; }
-.is-revealing .cr-draw text { animation-delay: calc(var(--draw-delay, 0s) + 900ms); }
+.is-revealing .cr-draw text { animation-delay: calc(var(--draw-delay, 0s) + 2000ms); }
+
+/* Loader on the panel: a pencil draws a 170px line (with a couple of
+   loading-style pauses), lifts off, and the panel then rises. */
+.page-reveal .loader {
+  position: absolute;
+  top: 50%; left: 50%;
+  width: 170px; height: 40px;
+  margin: -20px 0 0 -85px;
+  animation: loader-out 250ms ease 1400ms both;
+}
+.loader-line { position: absolute; inset: 0; overflow: visible; }
+.loader-line path {
+  stroke: #0a0a0a;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-dasharray: 170;
+  stroke-dashoffset: 170;
+  animation: loader-draw 1100ms linear 200ms both;
+}
+.loader-pencil {
+  position: absolute;
+  left: 0; top: 23px; /* the tip (0.6, 7) sits on the line at y = 30 */
+  transform-origin: 0.6px 7px;
+  rotate: -38deg;
+  animation:
+    loader-move 1100ms linear 200ms both,
+    loader-scribble 160ms ease-in-out 200ms 7 alternate,
+    loader-lift 220ms cubic-bezier(0.3, 0, 0.2, 1) 1300ms forwards;
+}
+@keyframes loader-draw {
+  0% { stroke-dashoffset: 170; animation-timing-function: cubic-bezier(0.3, 0, 0.6, 1); }
+  22% { stroke-dashoffset: 128; }
+  32% { stroke-dashoffset: 120; animation-timing-function: cubic-bezier(0.3, 0, 0.6, 1); }
+  58% { stroke-dashoffset: 62; }
+  68% { stroke-dashoffset: 56; animation-timing-function: cubic-bezier(0.3, 0, 0.2, 1); }
+  100% { stroke-dashoffset: 0; }
+}
+@keyframes loader-move {
+  0% { translate: 0 0; animation-timing-function: cubic-bezier(0.3, 0, 0.6, 1); }
+  22% { translate: 42px 0; }
+  32% { translate: 50px 0; animation-timing-function: cubic-bezier(0.3, 0, 0.6, 1); }
+  58% { translate: 108px 0; }
+  68% { translate: 114px 0; animation-timing-function: cubic-bezier(0.3, 0, 0.2, 1); }
+  100% { translate: 169px 0; }
+}
+@keyframes loader-scribble { from { rotate: -38deg; } to { rotate: -31deg; } }
+@keyframes loader-lift {
+  from { translate: 169px 0; opacity: 1; }
+  to { translate: 178px -12px; opacity: 1; rotate: -24deg; }
+}
+@keyframes loader-out { to { opacity: 0; } }
 
 /* ============================================================
    CUSTOM CURSOR (Base.astro; mouse/trackpad only)
@@ -138,7 +189,7 @@ p { margin: 0; }
    hide-on-scroll above keeps working once it has landed. */
 @keyframes header-drop { from { translate: 0 -100%; } to { translate: 0 0; } }
 .site-header { animation: header-drop 800ms cubic-bezier(0.22, 1, 0.36, 1) 150ms backwards; }
-.is-revealing .site-header { animation-delay: 1000ms; }
+.is-revealing .site-header { animation-delay: 2100ms; }
 @media (prefers-reduced-motion: reduce) {
   .site-header { transition: none; animation: none; }
 }

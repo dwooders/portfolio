@@ -41,7 +41,23 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,300;0,400;0,700;0,900;1,300;1,400;1,700;1,900&family=Unbounded:wght@200;300&display=swap" rel="stylesheet" />
   </head>
   <body>
-    <div class="page-reveal" aria-hidden="true"></div>
+    <div class="page-reveal" aria-hidden="true">
+      <div class="loader">
+        <svg class="loader-line" width="170" height="40" viewBox="0 0 170 40" fill="none">
+          <path d="M1 30C24 28.4 44 31.4 70 30.2S120 28.6 169 30" pathLength="170" />
+        </svg>
+        <svg class="loader-pencil" width="60" height="14" viewBox="0 0 60 14" fill="none">
+          <path d="M14 1H46V13H14Z" fill="#f2c230" />
+          <path d="M14 5.2H46M14 8.8H46" stroke="#d9a520" stroke-width="0.8" />
+          <path d="M46 1H51V13H46Z" fill="#c9c4bd" />
+          <path d="M48.5 1V13" stroke="#9a948c" stroke-width="0.8" />
+          <path d="M51 1H56.5A2.5 2.5 0 0 1 59 3.5V10.5A2.5 2.5 0 0 1 56.5 13H51Z" fill="#ff4fa3" />
+          <path d="M0.6 7L14 1V13Z" fill="#ecd2ab" />
+          <path d="M0.6 7L5.2 4.9V9.1Z" fill="#262626" />
+          <path d="M0.6 7L14 1H56.5A2.5 2.5 0 0 1 59 3.5V10.5A2.5 2.5 0 0 1 56.5 13H14Z" stroke="#0a0a0a" stroke-width="1" stroke-linejoin="round" />
+        </svg>
+      </div>
+    </div>
     <div class="cursor-ring" aria-hidden="true"></div>
     <div class="cursor-dot" aria-hidden="true"></div>
     <Header active={active} />
@@ -52,7 +68,10 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
   // Take the reveal panel out of the page once it has lifted off. (The
   // is-revealing class stays: it holds the hero's delayed fade timings.)
   const panel = document.querySelector<HTMLElement>('.page-reveal');
-  panel?.addEventListener('animationend', () => panel.remove());
+  // (The loader's own animations bubble up here too, so check which one ended.)
+  panel?.addEventListener('animationend', (e) => {
+    if (e.target === panel && e.animationName === 'page-reveal' && !e.pseudoElement) panel.remove();
+  });
 
   // Custom cursor (mouse/trackpad only): the dot tracks the pointer exactly,
   // the ring eases after it and catches up.
