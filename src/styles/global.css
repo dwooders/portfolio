@@ -123,8 +123,14 @@ p { margin: 0; }
 }
 /* Slides up out of view while scrolling down; back on any scroll up. */
 .site-header.is-hidden { transform: translateY(-100%); }
+/* Slides down from the top on page load (after the reveal panel, if any).
+   Uses `translate`, not `transform`, and no forwards fill, so the
+   hide-on-scroll above keeps working once it has landed. */
+@keyframes header-drop { from { translate: 0 -100%; } to { translate: 0 0; } }
+.site-header { animation: header-drop 800ms cubic-bezier(0.22, 1, 0.36, 1) 150ms backwards; }
+.is-revealing .site-header { animation-delay: 1000ms; }
 @media (prefers-reduced-motion: reduce) {
-  .site-header { transition: none; }
+  .site-header { transition: none; animation: none; }
 }
 .header-inner {
   max-width: 1440px;
