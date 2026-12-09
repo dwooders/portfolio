@@ -195,7 +195,6 @@ p { margin: 0; }
   position: relative;
   padding-top: 80px;
   background: var(--page-bg);
-  border-bottom: 1px solid #262626;
   /* Clip sideways only, so the photo can rise in from the bottom of the window. */
   overflow-x: clip;
 }
@@ -512,7 +511,6 @@ p { margin: 0; }
   z-index: 1;
   background: #0a0a0a;
   color: #fff;
-  border-top: 1px solid #262626;
   border-bottom: 1px solid #262626;
   overflow: hidden;
   padding: 22px 0;
