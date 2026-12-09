@@ -48,7 +48,7 @@ p { margin: 0; }
   z-index: 100;
   background: #ada49b;
   pointer-events: none;
-  animation: page-reveal 1100ms cubic-bezier(0.77, 0, 0.18, 1) 2150ms both;
+  animation: page-reveal 1100ms cubic-bezier(0.77, 0, 0.18, 1) 2650ms both;
 }
 .is-revealing .page-reveal::after {
   content: "";
@@ -60,7 +60,7 @@ p { margin: 0; }
   margin-top: -1px;
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M0 0H100V100Q50 -100 0 100Z' fill='%23ada49b'/%3E%3C/svg%3E") no-repeat 0 0 / 100% 100%;
   /* The curve flattens to a straight edge as the panel nears the top. */
-  animation: page-reveal-flatten 1100ms cubic-bezier(0.77, 0, 0.18, 1) 2150ms both;
+  animation: page-reveal-flatten 1100ms cubic-bezier(0.77, 0, 0.18, 1) 2650ms both;
 }
 @keyframes page-reveal-flatten {
   0%, 30% { height: 9vh; }
@@ -74,25 +74,26 @@ p { margin: 0; }
 .is-revealing .hero > .hero-crosshair,
 .is-revealing .hero .hero-meta-row,
 .is-revealing .hero .hero-title,
-.is-revealing .hero .hero-intro-row { animation-delay: calc(var(--fade-at, 0s) + 2700ms); }
+.is-revealing .hero .hero-intro-row { animation-delay: calc(var(--fade-at, 0s) + 3200ms); }
 .is-revealing .hero > .hero-crosshair,
 .is-revealing .hero .hero-meta-row { --fade-at: 150ms; }
 .is-revealing .hero .hero-title { --fade-at: 600ms; }
 .is-revealing .hero .hero-intro-row { --fade-at: 1100ms; }
-.is-revealing .cr-draw text { animation-delay: calc(var(--draw-delay, 0s) + 2700ms); }
+.is-revealing .cr-draw text { animation-delay: calc(var(--draw-delay, 0s) + 3200ms); }
 
 /* Loader on the panel: a fly buzzes along a faint guide line, the line
    fills behind it (with a couple of loading-style pauses), a fly swatter
    hovers after it and, at the end, winds up and smacks it. Then the
    panel rises.
-   Timeline: swatter swings in 0-675ms, line fills 625-1450ms, smack
-   1450-2050ms (impact ~1780ms), loader fades 2050ms, panel 2150ms. */
+   Timeline: line fills 625-1450ms, swatter swings in 1450-1950ms (once
+   the fly has reached the end), smack 1950-2550ms (impact ~2280ms),
+   loader fades 2550ms, panel 2650ms. */
 .page-reveal .loader {
   position: absolute;
   top: 50%; left: 50%;
   width: 170px; height: 40px;
   margin: -20px 0 0 -120px; /* centres the line plus the swatter on its right */
-  animation: loader-out 250ms ease 2050ms both;
+  animation: loader-out 250ms ease 2550ms both;
 }
 .loader-line { position: absolute; inset: 0; overflow: visible; }
 .loader-line .loader-guide {
@@ -119,7 +120,7 @@ p { margin: 0; }
   animation:
     loader-move 825ms linear 625ms both,
     fly-buzz 90ms linear infinite alternate,
-    fly-gone 1ms linear 1780ms forwards;
+    fly-gone 1ms linear 2280ms forwards;
 }
 .loader-fly-wings { transform-origin: 6px 4px; animation: fly-wings 45ms linear infinite alternate; }
 /* The swatter waits at the right end, its grip end (15, 71) planted on the
@@ -130,14 +131,14 @@ p { margin: 0; }
   left: 211px; top: -41px;
   transform-origin: 15px 71px;
   animation:
-    swatter-pop 675ms cubic-bezier(0.45, 0, 0.3, 1.22) 0ms both,
-    swatter-smack 600ms linear 1450ms forwards;
+    swatter-pop 500ms cubic-bezier(0.45, 0, 0.3, 1.22) 1450ms both,
+    swatter-smack 600ms linear 1950ms forwards;
 }
 .loader-splat {
   left: 156px; top: 20px;
   transform-origin: 13px 8px;
   opacity: 0;
-  animation: splat-in 220ms cubic-bezier(0.3, 1.6, 0.5, 1) 1780ms forwards;
+  animation: splat-in 220ms cubic-bezier(0.3, 1.6, 0.5, 1) 2280ms forwards;
 }
 .loader-impact {
   left: 139px; top: 4px;
@@ -145,7 +146,7 @@ p { margin: 0; }
 }
 .loader-impact path {
   stroke-dasharray: 1; stroke-dashoffset: 1; opacity: 0;
-  animation: impact 300ms ease-out 1780ms forwards;
+  animation: impact 300ms ease-out 2280ms forwards;
 }
 @keyframes loader-draw {
   0% { stroke-dashoffset: 174; animation-timing-function: cubic-bezier(0.3, 0, 0.6, 1); }
@@ -260,7 +261,7 @@ p { margin: 0; }
    hide-on-scroll above keeps working once it has landed. */
 @keyframes header-drop { from { translate: 0 -100%; } to { translate: 0 0; } }
 .site-header { animation: header-drop 800ms cubic-bezier(0.22, 1, 0.36, 1) 150ms backwards; }
-.is-revealing .site-header { animation-delay: 2800ms; }
+.is-revealing .site-header { animation-delay: 3300ms; }
 @media (prefers-reduced-motion: reduce) {
   .site-header { transition: none; animation: none; }
 }
@@ -494,6 +495,25 @@ p { margin: 0; }
   transition: transform 650ms cubic-bezier(0.7, 0, 0.2, 1), opacity 450ms var(--ease);
 }
 .rot-word.is-active { transform: none; opacity: 1; }
+/* Hover: a purple topographic line map shows through the letters in a
+   spotlight around the pointer, feathering out at its edge (Hero.astro
+   sets --topo, --mx and --my). */
+.rot-word { position: relative; }
+.rot-word::after {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  color: transparent;
+  background: var(--topo, none) center / 800px 400px repeat;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-mask-image: radial-gradient(circle 150px at var(--mx, -999px) var(--my, -999px), #000 0%, #000 30%, transparent 100%);
+  mask-image: radial-gradient(circle 150px at var(--mx, -999px) var(--my, -999px), #000 0%, #000 30%, transparent 100%);
+  opacity: 0;
+  transition: opacity 350ms var(--ease);
+  pointer-events: none;
+}
+.hero-rotator.topo-on .rot-word.is-active::after { opacity: 1; }
 .rot-word.is-leaving { transform: translateY(-105%); opacity: 0; }
 @media (prefers-reduced-motion: reduce) {
   .rot-word { transition: none; }
@@ -592,8 +612,8 @@ p { margin: 0; }
   transform-origin: 60px 80px;
   animation: badge-head 260ms cubic-bezier(0.3, 1.6, 0.6, 1) 2550ms both;
 }
-.is-revealing .scroll-badge-arrow { animation-delay: 4300ms; }
-.is-revealing .scroll-badge-head { animation-delay: 5250ms; }
+.is-revealing .scroll-badge-arrow { animation-delay: 4800ms; }
+.is-revealing .scroll-badge-head { animation-delay: 5750ms; }
 .scroll-badge:hover .scroll-badge-text { animation-duration: 6s; }
 @keyframes badge-draw { to { stroke-dashoffset: 0; } }
 @keyframes badge-head { from { opacity: 0; transform: scale(0.3); } to { opacity: 1; transform: none; } }

@@ -70,8 +70,9 @@ const intervalMs = Math.max(1, Number(h.rotateSeconds) || 4) * 1000;
       </span>
       <span class="hero-title-line hero-title-solid hero-rotator" data-interval={intervalMs}>
         {words.map((w, i) => (
-          <span class:list={['rot-word', { 'is-active': i === 0 }]} aria-hidden={i === 0 ? undefined : 'true'}>{w}</span>
+          <span class:list={['rot-word', { 'is-active': i === 0 }]} data-text={w} aria-hidden={i === 0 ? undefined : 'true'}>{w}</span>
         ))}
+        <img class="topo-src" src="/images/topo.svg" alt="" hidden loading="lazy" />
       </span>
     </h1>
     <div class="hero-intro-row">
@@ -134,6 +135,31 @@ const intervalMs = Math.max(1, Number(h.rotateSeconds) || 4) * 1000;
     fit();
     document.fonts?.ready.then(fit);
     new ResizeObserver(fit).observe(title.parentElement!);
+
+    // Hover: a purple topographic map shows through the letters in a soft
+    // spotlight around the pointer (mouse/trackpad only).
+    const topo = rot.querySelector<HTMLImageElement>('.topo-src');
+    if (topo && matchMedia('(hover: hover) and (pointer: fine)').matches) {
+      rot.style.setProperty('--topo', `url("${topo.src}")`);
+      // Each word gets the pointer in its own box, so the spotlight stays put
+      // when the next word rolls in under a still cursor.
+      let px = 0, py = 0;
+      const place = () => {
+        for (const w of words) {
+          const r = w.getBoundingClientRect();
+          w.style.setProperty('--mx', `${px - r.left}px`);
+          w.style.setProperty('--my', `${py - r.top}px`);
+        }
+      };
+      let queued = false;
+      rot.addEventListener('pointermove', (e) => {
+        px = e.clientX; py = e.clientY;
+        rot.classList.add('topo-on');
+        if (!queued) { queued = true; requestAnimationFrame(() => { queued = false; place(); }); }
+      });
+      rot.addEventListener('transitionend', () => { if (rot.classList.contains('topo-on')) place(); });
+      rot.addEventListener('pointerleave', () => rot.classList.remove('topo-on'));
+    }
 
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
     let i = 0;
