@@ -36,6 +36,47 @@ ul { list-style: none; padding: 0; margin: 0; }
 p { margin: 0; }
 
 /* ============================================================
+   PAGE REVEAL (first visit; Base.astro adds html.is-revealing)
+   A solid taupe panel covers the page, then lifts up and out of the
+   window. Its bottom edge bows down slightly.
+   ============================================================ */
+.page-reveal { display: none; }
+.is-revealing .page-reveal {
+  display: block;
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: #ada49b;
+  pointer-events: none;
+  animation: page-reveal 1100ms cubic-bezier(0.77, 0, 0.18, 1) 350ms both;
+}
+.is-revealing .page-reveal::after {
+  content: "";
+  position: absolute;
+  left: -5%;
+  right: -5%;
+  top: 100%;
+  height: 9vh;
+  margin-top: -1px;
+  background: inherit;
+  border-radius: 0 0 50% 50% / 0 0 100% 100%;
+}
+@keyframes page-reveal {
+  from { transform: translateY(0); }
+  to   { transform: translateY(calc(-100% - 10vh)); }
+}
+/* Hold the home page's own load fades until the panel is mostly gone. */
+.is-revealing .hero > .hero-crosshair,
+.is-revealing .hero .hero-meta-row,
+.is-revealing .hero .hero-title,
+.is-revealing .hero .hero-intro-row { animation-delay: calc(var(--fade-at, 0s) + 900ms); }
+.is-revealing .hero > .hero-crosshair,
+.is-revealing .hero .hero-meta-row { --fade-at: 150ms; }
+.is-revealing .hero .hero-title { --fade-at: 600ms; }
+.is-revealing .hero .hero-intro-row { --fade-at: 1100ms; }
+.is-revealing .cr-draw text { animation-delay: calc(var(--draw-delay, 0s) + 900ms); }
+
+/* ============================================================
    HEADER
    ============================================================ */
 .site-header {

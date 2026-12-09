@@ -30,10 +30,29 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <script is:inline>
+      // First visit only: cover the page with a panel that lifts away (see
+      // .page-reveal in global.css). Skipped for reduced motion.
+      (function () {
+        try {
+          if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+          if (localStorage.getItem('dw-revealed')) return;
+          localStorage.setItem('dw-revealed', '1');
+        } catch (e) { /* storage blocked: show it anyway */ }
+        document.documentElement.classList.add('is-revealing');
+      })();
+    </script>
     <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,300;0,400;0,700;0,900;1,300;1,400;1,700;1,900&family=Unbounded:wght@200;300&display=swap" rel="stylesheet" />
   </head>
   <body>
+    <div class="page-reveal" aria-hidden="true"></div>
     <Header active={active} />
     <slot />
   </body>
 </html>
+<script>
+  // Take the reveal panel out of the page once it has lifted off. (The
+  // is-revealing class stays: it holds the hero's delayed fade timings.)
+  const panel = document.querySelector<HTMLElement>('.page-reveal');
+  panel?.addEventListener('animationend', () => panel.remove());
+</script>
