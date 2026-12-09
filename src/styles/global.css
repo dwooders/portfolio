@@ -81,12 +81,14 @@ p { margin: 0; }
 .is-revealing .hero .hero-intro-row { --fade-at: 1100ms; }
 .is-revealing .cr-draw text { animation-delay: calc(var(--draw-delay, 0s) + 2700ms); }
 
-/* Loader on the panel: a fly buzzes along a faint guide line, the line
-   fills behind it (with a couple of loading-style pauses), a fly swatter
-   hovers after it and, at the end, winds up and smacks it. Then the
-   panel rises.
-   Timeline: swatter swings in 0-675ms, line fills 625-1450ms, smack
-   1450-2050ms (impact ~1780ms), loader fades 2050ms, panel 2150ms. */
+/* Loader on the panel: the line fills along a faint guide (with a couple
+   of loading-style pauses) while a spatula walks along it, upright. Above
+   the middle, a 70px stack of pancake outlines fills in one pancake per
+   step of the bar, the stack giving a little shake each time; a pat of
+   butter lands on top when it's done. At the end the spatula swings down
+   onto the end of the line, then the panel rises.
+   Timeline: spatula swings in 0-675ms, line fills 625-1450ms, swing
+   1450-2050ms, loader fades 2050ms, panel 2150ms. */
 .page-reveal .loader {
   position: absolute;
   top: 50%; left: 50%;
@@ -112,20 +114,39 @@ p { margin: 0; }
   stroke-dashoffset: 174;
   animation: loader-draw 825ms linear 625ms both;
 }
-.loader-fly, .loader-swatter, .loader-splat, .loader-impact { position: absolute; overflow: visible; }
-/* The fly rides the head of the line, buzzing. */
-.loader-fly {
-  left: -6px; top: 18px;
+.loader-stack, .loader-spatula { position: absolute; overflow: visible; }
+/* Pancake stack, centred over the bar, its bottom 4px above the line. */
+.loader-stack {
+  left: 50px; top: -24px;
+  transform-origin: 35px 48px;
   animation:
-    loader-move 825ms linear 625ms both,
-    fly-buzz 90ms linear infinite alternate,
-    fly-gone 1ms linear 1780ms forwards;
+    stack-shake 160ms ease-out 772ms,
+    stack-shake 160ms ease-out 955ms,
+    stack-shake 160ms ease-out 1078ms,
+    stack-shake 160ms ease-out 1285ms,
+    stack-shake 160ms ease-out 1450ms;
 }
-.loader-fly-wings { transform-origin: 6px 4px; animation: fly-wings 45ms linear infinite alternate; }
-/* The swatter stands upright (grip at the bottom, on the line) and walks
-   along behind the fly; at the end it swings down clockwise on its grip
-   (15, 71) and lands head-first on the fly at the end of the line. */
-.loader-swatter {
+.pc-ghost { stroke: #0a0a0a; stroke-opacity: 0.2; stroke-width: 1; }
+.pc-cake {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: pancake-in 260ms cubic-bezier(0.3, 1.5, 0.5, 1) both;
+}
+.pc-1 .pc-cake { animation-delay: 772ms; }
+.pc-2 .pc-cake { animation-delay: 955ms; }
+.pc-3 .pc-cake { animation-delay: 1078ms; }
+.pc-4 .pc-cake { animation-delay: 1285ms; }
+.pc-5 .pc-cake { animation-delay: 1450ms; }
+.pc-butter {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: pancake-in 300ms cubic-bezier(0.3, 1.8, 0.5, 1) 1560ms both;
+}
+/* The spatula: upright (blade up, grip on the line), its grip end (15, 71)
+   kept a step behind the head of the line. */
+.loader-spatula {
   left: -72px; top: -41px;
   transform-origin: 15px 71px;
   animation:
@@ -133,19 +154,17 @@ p { margin: 0; }
     loader-move 825ms linear 625ms both,
     swatter-smack 600ms linear 1450ms forwards;
 }
-.loader-splat {
-  left: 156px; top: 20px;
-  transform-origin: 13px 8px;
-  opacity: 0;
-  animation: splat-in 220ms cubic-bezier(0.3, 1.6, 0.5, 1) 1780ms forwards;
+@keyframes pancake-in {
+  from { opacity: 0; transform: translateY(-9px) scale(0.9, 0.6); }
+  45% { opacity: 1; }
+  to { opacity: 1; transform: none; }
 }
-.loader-impact {
-  left: 139px; top: 4px;
-  stroke: #0a0a0a; stroke-width: 1.4; stroke-linecap: round;
-}
-.loader-impact path {
-  stroke-dasharray: 1; stroke-dashoffset: 1; opacity: 0;
-  animation: impact 300ms ease-out 1780ms forwards;
+@keyframes stack-shake {
+  0% { rotate: 0deg; translate: 0 0; }
+  25% { rotate: -3deg; translate: -1.5px 0; }
+  55% { rotate: 2.4deg; translate: 1.2px 0; }
+  80% { rotate: -1deg; translate: -0.4px 0; }
+  100% { rotate: 0deg; translate: 0 0; }
 }
 @keyframes loader-draw {
   0% { stroke-dashoffset: 174; animation-timing-function: cubic-bezier(0.3, 0, 0.6, 1); }
@@ -178,20 +197,6 @@ p { margin: 0; }
   63% { transform: rotate(83deg); animation-timing-function: ease-in; }
   72% { transform: rotate(90deg); animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1); }
   100% { transform: rotate(72deg); }
-}
-@keyframes fly-buzz {
-  0% { transform: translate(0, 0); }
-  33% { transform: translate(1.2px, -1.5px); }
-  66% { transform: translate(-1px, 0.8px); }
-  100% { transform: translate(0.8px, -0.6px); }
-}
-@keyframes fly-wings { from { transform: scaleY(1); } to { transform: scaleY(0.35); } }
-@keyframes fly-gone { to { opacity: 0; } }
-@keyframes splat-in { from { opacity: 1; transform: scale(0.2, 0.6); } to { opacity: 1; transform: none; } }
-@keyframes impact {
-  0% { opacity: 1; stroke-dashoffset: 1; }
-  50% { opacity: 1; stroke-dashoffset: 0; }
-  100% { opacity: 0; stroke-dashoffset: -1; }
 }
 @keyframes loader-out { to { opacity: 0; } }
 
