@@ -221,32 +221,33 @@ p { margin: 0; }
 @media (prefers-reduced-motion: reduce) {
   .hero > .hero-crosshair, .hero .hero-meta-row, .hero .hero-title, .hero .hero-intro-row { animation: none; }
 }
-/* Location links in the top row: hovering shows a small line map. */
+/* Location links in the top row: hovering shows a small line map,
+   centred behind the linked word. */
 .hero-loc { white-space: nowrap; }
 .loc-link {
   position: relative;
+  isolation: isolate; /* keeps the map behind the word but visible */
   color: var(--fg-primary);
-  border-bottom: 1px solid currentColor;
 }
 .loc-map {
   position: absolute;
-  top: calc(100% + 14px);
-  right: 0;
-  width: 100px;
-  height: 100px;
+  top: 50%;
+  left: 50%;
+  z-index: -1;
+  width: 60px;
+  height: 60px;
   fill: none;
   stroke: #757575;
   stroke-width: 1;
-  vector-effect: non-scaling-stroke;
   stroke-linejoin: round;
   opacity: 0;
-  translate: 0 6px;
+  transform: translate(-50%, -50%) scale(0.9);
   pointer-events: none;
-  transition: opacity 260ms var(--ease), translate 260ms var(--ease);
+  transition: opacity 260ms var(--ease), transform 260ms var(--ease);
 }
 .loc-map * { vector-effect: non-scaling-stroke; }
 .loc-link:hover .loc-map,
-.loc-link:focus-visible .loc-map { opacity: 1; translate: 0 0; }
+.loc-link:focus-visible .loc-map { opacity: 1; transform: translate(-50%, -50%) scale(1); }
 
 .hero-meta-row {
   display: flex;

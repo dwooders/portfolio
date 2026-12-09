@@ -89,8 +89,8 @@ content:
             fields:
               - { name: metaLeft, label: Top row left, type: string }
               - { name: metaCenter, label: Top row centre, type: string }
-              - { name: basedIn, label: Top row right – based in, type: string }
-              - { name: basedInUrl, label: Based in link, type: string }
+              - { name: basedIn, label: Top row right – located in, type: string }
+              - { name: basedInUrl, label: Located in link, type: string }
               - { name: available, label: Top row right – available, type: string }
               - { name: availableUrl, label: Available link, type: string }
               - { name: kicker, label: Kicker, type: string }
