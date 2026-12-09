@@ -91,6 +91,15 @@ p { margin: 0; }
   animation: loader-out 250ms ease 1125ms both;
 }
 .loader-line { position: absolute; inset: 0; overflow: visible; }
+.loader-line .loader-guide {
+  stroke: #0a0a0a;
+  stroke-opacity: 0.14;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-dasharray: none;
+  stroke-dashoffset: 0;
+  animation: none;
+}
 .loader-line path {
   stroke: #0a0a0a;
   stroke-width: 2;
