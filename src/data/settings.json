@@ -7,7 +7,10 @@
   "hero": {
     "metaLeft": "(01) — Index",
     "metaCenter": "Creative Direction & Design",
-    "metaRight": "New York · Worldwide",
+    "basedIn": "New York",
+    "basedInUrl": "https://maps.google.com/?q=New+York",
+    "available": "Worldwide",
+    "availableUrl": "#contact",
     "kicker": "DW/01",
     "headline": "Strategist",
     "rotatingWords": [
