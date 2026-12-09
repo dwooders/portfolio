@@ -3,7 +3,6 @@ import { getCollection } from 'astro:content';
 import WorkCard from './WorkCard.astro';
 const all = (await getCollection('work', ({ data }) => !data.draft)).sort((a, b) => a.data.order - b.data.order);
 const featured = all.filter((e) => e.data.featured);
-const pad = (n: number) => String(n).padStart(2, '0');
 ---
 <section id="work" class="case-studies">
   <div class="cs-inner">
@@ -14,7 +13,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
       </div>
       <div class="cs-right">
         <p class="cs-desc">Selected collaborations across video, motion, and digital, for brands from Deloitte and Vogue to Jones New York. Each project starts with strategy and ends with craft.</p>
-        <a href="/work/" class="cs-index-link">All work {pad(featured.length)} / {pad(all.length)} ↗</a>
+        <a href="/work/" class="cs-index-link">View all work ↗</a>
       </div>
     </div>
     <div class="cs-grid">
