@@ -39,7 +39,7 @@ const letterDelay = (i: number) => {
 const rotIn = Math.max(...[...h.outline].map((_, i) => letterDelay(i) + DRAW[i % DRAW.length])) - 0.3; // fades in a touch before the last letters finish
 // Hover colour for each rotating word: the spotlight under the pointer turns
 // the letters this colour (with the topographic lines over it).
-const HOVER: Record<string, string> = { director: '#1c69d4', designer: '#ff4f9a', writer: '#8c8c8c', strategist: '#7b3fe4' };
+const HOVER: Record<string, string> = { director: '#1c69d4', designer: '#ff4f9a', builder: '#ff4f9a', strategist: '#7b3fe4' };
 const hoverOf = (w: string) => HOVER[w.trim().toLowerCase()] ?? '#7b3fe4';
 // Mask for the hover shapes, inlined as a data URL: browsers refuse mask images
 // from other files when the page is opened straight from disk.
