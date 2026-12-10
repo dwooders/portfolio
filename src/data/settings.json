@@ -37,52 +37,52 @@
     {
       "name": "Samsung",
       "project": "samsung",
-      "logo": ""
+      "logo": "/images/clients/samsung.svg"
     },
     {
       "name": "American Express",
       "project": "american-express",
-      "logo": ""
+      "logo": "/images/clients/american-express.svg"
     },
     {
       "name": "Vogue",
       "project": "vogue",
-      "logo": ""
+      "logo": "/images/clients/vogue.svg"
     },
     {
       "name": "Heineken",
       "project": "heineken-experience-channel",
-      "logo": ""
+      "logo": "/images/clients/heineken.svg"
     },
     {
       "name": "Lexus",
       "project": "vogue",
-      "logo": ""
+      "logo": "/images/clients/lexus.svg"
     },
     {
       "name": "Deloitte",
       "project": "deloitte",
-      "logo": ""
+      "logo": "/images/clients/deloitte.svg"
     },
     {
       "name": "AT&T",
       "project": "att-media-lab",
-      "logo": ""
+      "logo": "/images/clients/att.svg"
     },
     {
       "name": "NHL",
       "project": "nhl-history-vs-history",
-      "logo": ""
+      "logo": "/images/clients/nhl.svg"
     },
     {
       "name": "E*TRADE",
       "project": "e-trade",
-      "logo": ""
+      "logo": "/images/clients/etrade.svg"
     },
     {
       "name": "Discover",
       "project": "discover",
-      "logo": ""
+      "logo": "/images/clients/discover.svg"
     },
     {
       "name": "Nine West",
@@ -107,7 +107,7 @@
     {
       "name": "Maxim",
       "project": "maxim",
-      "logo": ""
+      "logo": "/images/clients/maxim.svg"
     },
     {
       "name": "Jones New York",
@@ -137,7 +137,7 @@
     {
       "name": "O Boticário",
       "project": "o-boticario",
-      "logo": ""
+      "logo": "/images/clients/o-boticario.svg"
     },
     {
       "name": "Indio",
