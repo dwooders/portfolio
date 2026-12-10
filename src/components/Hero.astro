@@ -1,4 +1,5 @@
 ---
+import topoMaskSvg from '../assets/topo-mask.svg?raw';
 import settings from '../data/settings.json';
 import LocationMaps from './LocationMaps.astro';
 const h = settings.hero;
@@ -35,6 +36,13 @@ const letterDelay = (i: number) => {
   return 0.8 + i * 0.07 + r * 0.25;
 };
 const rotIn = Math.max(...[...h.outline].map((_, i) => letterDelay(i) + DRAW[i % DRAW.length])) + 0.15;
+// Hover colour for each rotating word: the spotlight under the pointer turns
+// the letters this colour (with the topographic lines over it).
+const HOVER: Record<string, string> = { director: '#1c69d4', designer: '#ff4f9a', writer: '#8c8c8c', strategist: '#7b3fe4' };
+const hoverOf = (w: string) => HOVER[w.trim().toLowerCase()] ?? '#7b3fe4';
+// Mask for the hover shapes, inlined as a data URL: browsers refuse mask images
+// from other files when the page is opened straight from disk.
+const topoMask = `url("data:image/svg+xml,${encodeURIComponent(topoMaskSvg)}")`;
 const intervalMs = Math.max(1, Number(h.rotateSeconds) || 4) * 1000;
 ---
 <section id="home" class="hero">
@@ -74,9 +82,9 @@ const intervalMs = Math.max(1, Number(h.rotateSeconds) || 4) * 1000;
           </span>
         </span>
       </span>
-      <span class="hero-title-line hero-title-solid hero-rotator" data-interval={intervalMs} data-rot-in={Math.round(rotIn * 1000)} style={`--rot-in:${rotIn.toFixed(2)}s`}>
+      <span class="hero-title-line hero-title-solid hero-rotator" data-interval={intervalMs} data-rot-in={Math.round(rotIn * 1000)} style={`--rot-in:${rotIn.toFixed(2)}s;--topo-mask:${topoMask}`}>
         {words.map((w, i) => (
-          <span class:list={['rot-word', { 'is-active': i === 0 }]} data-text={w} aria-hidden={i === 0 ? undefined : 'true'}>{w}</span>
+          <span class:list={['rot-word', { 'is-active': i === 0 }]} data-text={w} style={`--wc:${hoverOf(w)}`} aria-hidden={i === 0 ? undefined : 'true'}>{w}</span>
         ))}
         <img class="topo-src" src="/images/topo.svg" alt="" hidden loading="lazy" />
       </span>
@@ -142,8 +150,9 @@ const intervalMs = Math.max(1, Number(h.rotateSeconds) || 4) * 1000;
     document.fonts?.ready.then(fit);
     new ResizeObserver(fit).observe(title.parentElement!);
 
-    // Hover: a purple topographic map shows through the letters in a soft
-    // spotlight around the pointer (mouse/trackpad only).
+    // Hover: around the pointer the letters take the word's colour, with the
+    // topographic lines over it, in drifting shapes that follow the contours
+    // (mouse/trackpad only).
     const topo = rot.querySelector<HTMLImageElement>('.topo-src');
     if (topo && matchMedia('(hover: hover) and (pointer: fine)').matches) {
       rot.style.setProperty('--topo', `url("${topo.src}")`);

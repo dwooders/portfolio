@@ -492,20 +492,32 @@ p { margin: 0; }
   transition: transform 650ms cubic-bezier(0.7, 0, 0.2, 1), opacity 450ms var(--ease);
 }
 .rot-word.is-active { transform: none; opacity: 1; }
-/* Hover: a purple topographic line map shows through the letters in a
-   spotlight around the pointer, feathering out at its edge (Hero.astro
-   sets --topo, --mx and --my). */
+/* Hover: around the pointer (~200px) the black letters turn the word's own
+   colour (--wc, set per word in Hero.astro) with the topographic line map
+   over it, in organic shapes that follow the contours and feather into black (Hero.astro sets
+   --topo, --mx and --my). */
 .rot-word { position: relative; }
 .rot-word::after {
   content: attr(data-text);
   position: absolute;
   inset: 0;
   color: transparent;
-  background: var(--topo, none) center / 800px 400px repeat;
+  background: var(--topo, none) center / 800px 400px repeat, var(--wc, #7b3fe4);
   -webkit-background-clip: text;
   background-clip: text;
-  -webkit-mask-image: radial-gradient(circle 150px at var(--mx, -999px) var(--my, -999px), #000 0%, #000 30%, transparent 100%);
-  mask-image: radial-gradient(circle 150px at var(--mx, -999px) var(--my, -999px), #000 0%, #000 30%, transparent 100%);
+  /* Two masks, intersected: a soft ~200px pool around the pointer, and
+     drifting shapes cut along the map's contour lines (topo-mask.svg shares
+     the map's size, position and warp, so the shapes move with the lines). */
+  -webkit-mask-image: radial-gradient(circle 110px at var(--mx, -999px) var(--my, -999px), #000 0%, rgba(0,0,0,0.8) 40%, transparent 100%), var(--topo-mask, linear-gradient(#000, #000));
+  mask-image: radial-gradient(circle 110px at var(--mx, -999px) var(--my, -999px), #000 0%, rgba(0,0,0,0.8) 40%, transparent 100%), var(--topo-mask, linear-gradient(#000, #000));
+  -webkit-mask-size: 100% 100%, 800px 400px;
+  mask-size: 100% 100%, 800px 400px;
+  -webkit-mask-position: 0 0, center;
+  mask-position: 0 0, center;
+  -webkit-mask-repeat: no-repeat, repeat;
+  mask-repeat: no-repeat, repeat;
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
   opacity: 0;
   transition: opacity 350ms var(--ease);
   pointer-events: none;
