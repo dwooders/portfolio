@@ -218,6 +218,16 @@
       "name": "Lucy Woodward",
       "project": "lucy-woodward-ragdoll",
       "logo": ""
+    },
+    {
+      "name": "La Catrina",
+      "project": "restaurant-clients",
+      "logo": ""
+    },
+    {
+      "name": "La Casa de los Huesos",
+      "project": "restaurant-clients",
+      "logo": ""
     }
   ]
 }
