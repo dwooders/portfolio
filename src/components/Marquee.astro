@@ -5,11 +5,11 @@ import settings from '../data/settings.json';
 const run = Array.from({ length: Math.max(2, Math.ceil(12 / settings.marquee.length)) }, () => settings.marquee).flat();
 const items = [...run, ...run];
 ---
-<div class="marquee-band" aria-hidden="true">
+<div class="marquee-wrap"><div class="marquee-band" aria-hidden="true">
   <div class="marquee-track">
     {items.map((t) => (<><span class="marquee-tok">{t}</span><span class="marquee-x">×</span></>))}
   </div>
-</div>
+</div></div>
 
 <script>
   // As the band scrolls into view it fades in, and its words appear one by one from left to

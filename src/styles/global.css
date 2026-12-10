@@ -683,6 +683,12 @@ p { margin: 0; }
 /* ============================================================
    MARQUEE
    ============================================================ */
+/* Clips the tilted band's overhanging ends sideways (no horizontal scroll),
+   leaves it free vertically. */
+.marquee-wrap {
+  overflow-x: clip;
+  padding-block: 7vw;
+}
 .marquee-band {
   position: relative; /* the drifting hero photo passes behind it */
   z-index: 1;
@@ -691,6 +697,11 @@ p { margin: 0; }
   border-bottom: 1px solid #262626;
   overflow: hidden;
   padding: 22px 0;
+  /* 7° slant, rising to the right. Wider than the window so the tilted ends
+     never show a gap; the vertical margin makes room for the tilt. */
+  width: 116vw;
+  margin-left: -8vw;
+  rotate: -7deg;
 }
 .marquee-track {
   display: inline-flex;
