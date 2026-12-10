@@ -114,7 +114,14 @@ content:
                   - { name: value, type: string }
               - { name: secondary, label: Secondary headline (leave empty to hide), type: text }
               - { name: reelUrl, label: Reel link (leave empty to hide), type: string }
-          - { name: marquee, label: Scrolling band (client names, best known first), type: string, list: true }
+          - name: clients
+            label: Client band (best known first)
+            type: object
+            list: true
+            fields:
+              - { name: name, label: Client name, type: string }
+              - { name: project, label: Project page (file name in Work, e.g. vogue), type: string }
+              - { name: logo, label: Logo (SVG; shows the name until one is added), type: image }
           - name: footer
             label: Footer
             type: object

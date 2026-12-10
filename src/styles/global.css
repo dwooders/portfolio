@@ -746,12 +746,17 @@ p { margin: 0; }
   to   { transform: translateX(-50%); }
 }
 .marquee-tok {
+  color: #8a8a8a; /* client names and logos: grey, white on hover */
+  text-decoration: none;
+  transition: color 200ms var(--ease);
   font-size: 22px;
   font-weight: 900;
   letter-spacing: 0.04em;
   text-transform: uppercase;
   padding: 0 28px;
 }
+.marquee-tok:hover, .marquee-tok:focus-visible { color: #fff; }
+.marquee-tok.has-logo svg { height: 26px; width: auto; display: inline-block; vertical-align: middle; }
 .marquee-x {
   font-size: 22px;
   font-weight: 300;

@@ -1,16 +1,41 @@
 ---
+import fs from 'node:fs';
 import settings from '../data/settings.json';
-// Repeat the tokens so the track is always wider than the screen, then
+// Client band: each client links to its project. A client with a logo (an SVG
+// in public/, set in Pages CMS) shows the logo inline so it takes the band's
+// grey/white colours; the rest show their name.
+type Client = { name: string; project?: string; logo?: string };
+const clients = (settings.clients as Client[]).filter((c) => c.name);
+const logoSvg = (src?: string) => {
+  if (!src || !src.endsWith('.svg')) return '';
+  try {
+    return fs.readFileSync(new URL(`../../public${src}`, import.meta.url), 'utf8')
+      .replace(/<\?xml[^>]*>|<!--[\s\S]*?-->|<title>[\s\S]*?<\/title>/g, '')
+      .replace(/\s(fill|stroke)="(?!none)[^"]*"/g, ' $1="currentColor"')
+      .replace('<svg', '<svg fill="currentColor" aria-hidden="true" focusable="false"');
+  } catch { return ''; }
+};
+const items = clients.map((c) => ({ ...c, svg: logoSvg(c.logo) }));
+// Repeat the list so the track is always wider than the screen, then
 // duplicate the whole run for a seamless -50% loop.
-const run = Array.from({ length: Math.max(1, Math.ceil(12 / settings.marquee.length)) }, () => settings.marquee).flat();
-const items = [...run, ...run];
-// Keep the drift speed steady however many names there are: the loop time
+const reps = Math.max(1, Math.ceil(12 / Math.max(1, items.length)));
+const run = Array.from({ length: reps }, () => items).flat();
+// Keep the drift speed steady however many clients there are: the loop time
 // follows the length of one run (about 0.48s per character, plus padding).
-const loopSecs = Math.round(run.reduce((n, t) => n + t.length + 4, 0) * 0.476);
+const loopSecs = Math.round(run.reduce((n, t) => n + t.name.length + 4, 0) * 0.476);
 ---
-<div class="marquee-wrap"><div class="marquee-band" aria-hidden="true">
+<div class="marquee-wrap"><div class="marquee-band" role="region" aria-label="Clients">
   <div class="marquee-track" style={`animation-duration:${loopSecs}s`}>
-    {items.map((t) => (<><span class="marquee-tok">{t}</span><span class="marquee-x">×</span></>))}
+    {[0, 1].map((copy) => run.map((c) => (
+      <>
+        <a class:list={['marquee-tok', { 'has-logo': c.svg }]} href={c.project ? `/work/${c.project}/` : '/work/'}
+           aria-hidden={copy ? 'true' : undefined} tabindex={copy ? -1 : undefined} title={c.name}>
+          {c.svg ? <Fragment set:html={c.svg} /> : c.name}
+          {c.svg && <span class="sr-only">{c.name}</span>}
+        </a>
+        <span class="marquee-x" aria-hidden="true">×</span>
+      </>
+    )))}
   </div>
 </div></div>
 

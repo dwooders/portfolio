@@ -28,48 +28,196 @@
     "secondary": "",
     "reelUrl": ""
   },
-  "marquee": [
-    "Samsung",
-    "American Express",
-    "Vogue",
-    "Heineken",
-    "Lexus",
-    "Deloitte",
-    "AT&T",
-    "NHL",
-    "E*TRADE",
-    "Discover",
-    "Nine West",
-    "Dos Equis",
-    "Tecate",
-    "Amstel",
-    "Maxim",
-    "Jones New York",
-    "Nu Skin",
-    "Rachel Roy",
-    "Brian Atwood",
-    "Marc Fisher",
-    "O Boticário",
-    "Indio",
-    "Ash Footwear",
-    "Hobo Bags",
-    "Glo Jeans",
-    "Collectrium",
-    "Alfred University",
-    "Digital Content Next",
-    "NTENT",
-    "A Call to Men",
-    "Teawolf",
-    "Risk Focus",
-    "Flik",
-    "Digitalent",
-    "Vertical Search Works",
-    "indigo rd.",
-    "Lucy Woodward"
-  ],
   "footer": {
     "left": "© Davy Woodward",
     "center": "Designed in New York City",
     "right": "Built with Astro"
-  }
+  },
+  "clients": [
+    {
+      "name": "Samsung",
+      "project": "samsung",
+      "logo": ""
+    },
+    {
+      "name": "American Express",
+      "project": "american-express",
+      "logo": ""
+    },
+    {
+      "name": "Vogue",
+      "project": "vogue",
+      "logo": ""
+    },
+    {
+      "name": "Heineken",
+      "project": "heineken-experience-channel",
+      "logo": ""
+    },
+    {
+      "name": "Lexus",
+      "project": "vogue",
+      "logo": ""
+    },
+    {
+      "name": "Deloitte",
+      "project": "deloitte",
+      "logo": ""
+    },
+    {
+      "name": "AT&T",
+      "project": "att-media-lab",
+      "logo": ""
+    },
+    {
+      "name": "NHL",
+      "project": "nhl-history-vs-history",
+      "logo": ""
+    },
+    {
+      "name": "E*TRADE",
+      "project": "e-trade",
+      "logo": ""
+    },
+    {
+      "name": "Discover",
+      "project": "discover",
+      "logo": ""
+    },
+    {
+      "name": "Nine West",
+      "project": "nine-west",
+      "logo": ""
+    },
+    {
+      "name": "Dos Equis",
+      "project": "dos-equis-engagement-hub",
+      "logo": ""
+    },
+    {
+      "name": "Tecate",
+      "project": "tecate-engagement-hub",
+      "logo": ""
+    },
+    {
+      "name": "Amstel",
+      "project": "ecommerce-ad-units",
+      "logo": ""
+    },
+    {
+      "name": "Maxim",
+      "project": "maxim",
+      "logo": ""
+    },
+    {
+      "name": "Jones New York",
+      "project": "jones-new-york",
+      "logo": ""
+    },
+    {
+      "name": "Nu Skin",
+      "project": "nu-skin",
+      "logo": ""
+    },
+    {
+      "name": "Rachel Roy",
+      "project": "rachel-roy",
+      "logo": ""
+    },
+    {
+      "name": "Brian Atwood",
+      "project": "brian-atwood",
+      "logo": ""
+    },
+    {
+      "name": "Marc Fisher",
+      "project": "marc-fisher",
+      "logo": ""
+    },
+    {
+      "name": "O Boticário",
+      "project": "o-boticario",
+      "logo": ""
+    },
+    {
+      "name": "Indio",
+      "project": "indio-website",
+      "logo": ""
+    },
+    {
+      "name": "Ash Footwear",
+      "project": "ash-footwear",
+      "logo": ""
+    },
+    {
+      "name": "Hobo Bags",
+      "project": "hobo-bags",
+      "logo": ""
+    },
+    {
+      "name": "Glo Jeans",
+      "project": "glo-jeans",
+      "logo": ""
+    },
+    {
+      "name": "Collectrium",
+      "project": "collectrium",
+      "logo": ""
+    },
+    {
+      "name": "Alfred University",
+      "project": "alfred-university",
+      "logo": ""
+    },
+    {
+      "name": "Digital Content Next",
+      "project": "digital-content-next",
+      "logo": ""
+    },
+    {
+      "name": "NTENT",
+      "project": "ntent",
+      "logo": ""
+    },
+    {
+      "name": "A Call to Men",
+      "project": "a-call-to-men",
+      "logo": ""
+    },
+    {
+      "name": "Teawolf",
+      "project": "teawolf",
+      "logo": ""
+    },
+    {
+      "name": "Risk Focus",
+      "project": "risk-focus",
+      "logo": ""
+    },
+    {
+      "name": "Flik",
+      "project": "flik",
+      "logo": ""
+    },
+    {
+      "name": "Digitalent",
+      "project": "digitalent",
+      "logo": ""
+    },
+    {
+      "name": "Vertical Search Works",
+      "project": "vertical-search-works",
+      "logo": ""
+    },
+    {
+      "name": "indigo rd.",
+      "project": "indigo-rd",
+      "logo": ""
+    },
+    {
+      "name": "Lucy Woodward",
+      "project": "lucy-woodward-ragdoll",
+      "logo": ""
+    }
+  ]
 }
