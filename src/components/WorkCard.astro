@@ -15,7 +15,15 @@ const fig = String(index + 1).padStart(2, '0');
     <span class="cs-view">View case study</span>
   </div>
   <div class="cs-image">
-    <img src={d.thumbnail} alt={`${d.title}: ${d.discipline}`} loading="lazy" decoding="async" width="800" height="650" />
+    {d.thumbnail ? (
+      <img src={d.thumbnail} alt={`${d.title}: ${d.discipline}`} loading="lazy" decoding="async" width="800" height="650" />
+    ) : (
+      <div class="cs-type" aria-hidden="true">
+        <span class="cs-type-kicker">{d.tagline ?? d.category}</span>
+        <span class="cs-type-title">{d.title}</span>
+        <span class="cs-type-disc">{d.discipline}</span>
+      </div>
+    )}
     <div class="cs-image-overlay"><span>Open project</span><span>→</span></div>
   </div>
   <div class="cs-footer"><span>{d.tags.join(' · ') || d.category}</span><span>{d.year ?? d.category}</span></div>

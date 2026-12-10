@@ -43,7 +43,7 @@ content:
         options: { values: [Website, Video, Branding] }
       - { name: tags, label: Tags, type: string, list: true, description: 'e.g. UX/UI, Video, Motion, Scriptwriting' }
       - { name: year, label: Year, type: string }
-      - { name: thumbnail, label: Card image, type: image, required: true, description: 'Shown on the home page and the work index. Landscape, about 800 × 650.' }
+      - { name: thumbnail, label: Card image, type: image, description: 'Shown on the home page and the work index. Landscape, about 800 × 650. Leave empty to show the project name as type.' }
       - { name: cover, label: Cover image, type: image, description: 'Wide image at the top of the project page.' }
       - { name: featured, label: Show on home page, type: boolean, default: false }
       - { name: order, label: Sort order, type: number, default: 100, description: 'Lower numbers come first.' }

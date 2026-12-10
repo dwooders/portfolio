@@ -14,7 +14,7 @@ const work = defineCollection({
     category: z.enum(['Video', 'Website', 'Branding']).default('Website'),
     tags: z.array(z.string()).default([]),    // e.g. ["UX/UI", "Video"]
     year: z.string().optional(),
-    thumbnail: z.string(),                    // Card image
+    thumbnail: z.string().optional(),         // Card image (without one, the card shows the title as type)
     cover: z.string().optional(),             // Wide hero image on the case-study page
     featured: z.boolean().default(false),     // Show on the home page
     order: z.number().default(100),           // Lower numbers come first
