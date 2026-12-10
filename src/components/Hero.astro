@@ -28,6 +28,13 @@ const letterTiming = (i: number) => {
   // The title starts fading in at 0.6s (see .hero-title in global.css).
   return `--len:${lenOf(h.outline[i])}em;--draw-name:cr-draw-${i};--draw-dur:${total.toFixed(2)}s;--draw-delay:${(0.8 + i * 0.07 + r * 0.25).toFixed(2)}s`;
 };
+// The rotating word fades in only once CREATIVE has fully drawn in the first
+// time: the last letter to finish, plus a short beat.
+const letterDelay = (i: number) => {
+  const r = ((Math.sin((i + 1) * 12.9898) * 43758.5453) % 1 + 1) % 1;
+  return 0.8 + i * 0.07 + r * 0.25;
+};
+const rotIn = Math.max(...[...h.outline].map((_, i) => letterDelay(i) + DRAW[i % DRAW.length])) + 0.15;
 const intervalMs = Math.max(1, Number(h.rotateSeconds) || 4) * 1000;
 ---
 <section id="home" class="hero">
@@ -67,7 +74,7 @@ const intervalMs = Math.max(1, Number(h.rotateSeconds) || 4) * 1000;
           </span>
         </span>
       </span>
-      <span class="hero-title-line hero-title-solid hero-rotator" data-interval={intervalMs}>
+      <span class="hero-title-line hero-title-solid hero-rotator" data-interval={intervalMs} data-rot-in={Math.round(rotIn * 1000)} style={`--rot-in:${rotIn.toFixed(2)}s`}>
         {words.map((w, i) => (
           <span class:list={['rot-word', { 'is-active': i === 0 }]} data-text={w} aria-hidden={i === 0 ? undefined : 'true'}>{w}</span>
         ))}
@@ -177,7 +184,9 @@ const intervalMs = Math.max(1, Number(h.rotateSeconds) || 4) * 1000;
       window.clearInterval(timer);
       if (words.length > 1 && !reduce.matches) timer = window.setInterval(step, Number(rot.dataset.interval) || 2500);
     };
-    start();
+    // Words start cycling once the rotator has faded in (see --rot-in).
+    const firstIn = (Number(rot.dataset.rotIn) || 0) + 900 + (document.documentElement.classList.contains('is-revealing') ? 3200 : 0);
+    window.setTimeout(start, Math.max(0, firstIn - performance.now()));
     reduce.addEventListener?.('change', start);
     document.addEventListener('visibilitychange', () => (document.hidden ? window.clearInterval(timer) : start()));
 

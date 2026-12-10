@@ -79,6 +79,7 @@ p { margin: 0; }
 .is-revealing .hero .hero-meta-row { --fade-at: 150ms; }
 .is-revealing .hero .hero-title { --fade-at: 600ms; }
 .is-revealing .hero .hero-intro-row { --fade-at: 1100ms; }
+.is-revealing .hero .hero-rotator { animation-delay: calc(var(--rot-in, 0s) + 3200ms); }
 .is-revealing .cr-draw text { animation-delay: calc(var(--draw-delay, 0s) + 3200ms); }
 
 /* Loader on the panel: a fly buzzes along a faint guide line, the line
@@ -345,10 +346,13 @@ p { margin: 0; }
 /* Then the title block (DW/01, CREATIVE, rotating word). Keep the 0.6s + 0.9s
    in step with TITLE_IN in Hero.astro. */
 .hero .hero-title { animation: hero-fade-in 900ms ease-out 600ms both; }
+/* The rotating word waits until CREATIVE has fully drawn in (--rot-in is set
+   in Hero.astro from the letters' draw timings). */
+.hero .hero-rotator { animation: hero-fade-in 900ms ease-out var(--rot-in, 0s) both; }
 /* Then the intro row (photo, paragraph, stats). */
 .hero .hero-intro-row { animation: hero-fade-in 900ms ease-out 1100ms both; }
 @media (prefers-reduced-motion: reduce) {
-  .hero > .hero-crosshair, .hero .hero-meta-row, .hero .hero-title, .hero .hero-intro-row { animation: none; }
+  .hero > .hero-crosshair, .hero .hero-meta-row, .hero .hero-title, .hero .hero-rotator, .hero .hero-intro-row { animation: none; }
 }
 /* Location links in the top row: hovering shows a small line map,
    centred behind the linked word. */
@@ -739,6 +743,31 @@ p { margin: 0; }
 .marquee-band.is-armed .is-in {
   opacity: 1;
   transform: none;
+}
+
+/* ============================================================
+   FLOW ART (About: CONFLUENCE, Contact: TRIBUTARY)
+   Scroll-driven line-work behind the section content (FlowArt.astro).
+   ============================================================ */
+.about, .contact { position: relative; overflow: hidden; }
+.ab-inner, .ct-inner { position: relative; z-index: 1; }
+.flow-art {
+  --ink: #2e2e2e; /* low contrast on the black sections; set #111 on light grounds */
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  color: var(--ink);
+  pointer-events: none;
+  z-index: 0;
+}
+.flow-art .fa-dash path { stroke-dasharray: 14 10; }
+.flow-art .fa-flow path { stroke-dasharray: 90 2000; stroke-dashoffset: 90; opacity: 0; }
+.flow-art .fa-source,
+.flow-art .fa-channel { stroke-dasharray: 1000 1000; stroke-dashoffset: 1000; }
+.flow-art .fa-node { transition: opacity 400ms var(--ease); }
+@media (prefers-reduced-motion: reduce) {
+  .flow-art .fa-source, .flow-art .fa-channel { stroke-dashoffset: 0; }
 }
 
 /* ============================================================

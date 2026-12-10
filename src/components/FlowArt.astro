@@ -1,0 +1,131 @@
+---
+// Scroll-driven line-work for the About (CONFLUENCE) and Contact (TRIBUTARY)
+// backgrounds. One stroke weight, monochrome via --ink, transparent ground.
+// The script below sets each mark from its section's scroll progress (0 -> 1).
+interface Props { kind: 'confluence' | 'tributary' }
+const { kind } = Astro.props;
+// Tributary channels: end point on the right edge, and how far each channel's
+// fan starts folded toward the source line (degrees, undone as it extends).
+const channels = [
+  { d: 'M600 540 C 900 520 1300 300 1920 150', fold: 14 },
+  { d: 'M600 540 C 900 535 1350 470 1920 420', fold: 5 },
+  { d: 'M600 540 C 900 548 1350 640 1920 700', fold: -6 },
+  { d: 'M600 540 C 900 565 1300 820 1920 960', fold: -15 },
+];
+---
+{kind === 'confluence' ? (
+  <svg class="flow-art" data-flow="confluence" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">
+    <g id="confluence" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+      <g id="tributaries" class="fa-dash">
+        <path id="tributary-upper" d="M0 330 C 420 310 650 430 960 540" pathLength="1000" />
+        <path id="tributary-lower" d="M0 800 C 400 820 660 650 960 540" pathLength="1000" />
+      </g>
+      <g id="merged" class="fa-dash">
+        <path id="merged-stroke" d="M960 540 C 1250 545 1550 580 1920 585" pathLength="1000" stroke-width="4" />
+      </g>
+      <g id="flow" class="fa-flow">
+        <path class="fa-pulse-a" d="M0 330 C 420 310 650 430 960 540" pathLength="1000" />
+        <path class="fa-pulse-a" d="M0 800 C 400 820 660 650 960 540" pathLength="1000" />
+        <path class="fa-pulse-b" d="M960 540 C 1250 545 1550 580 1920 585" pathLength="1000" stroke-width="4" />
+      </g>
+      <g id="node">
+        <circle class="fa-node" cx="960" cy="540" r="5" fill="currentColor" stroke="none" />
+        <circle class="fa-swell" cx="960" cy="540" r="10" />
+      </g>
+    </g>
+  </svg>
+) : (
+  <svg class="flow-art" data-flow="tributary" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">
+    <g id="tributary" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+      <g id="source">
+        <path class="fa-source" d="M0 540 C 200 541 400 539 600 540" pathLength="1000" />
+      </g>
+      <g id="channels">
+        {channels.map((c, i) => (
+          <path class="fa-channel" id={`channel-${i + 1}`} d={c.d} pathLength="1000" data-fold={c.fold} />
+        ))}
+      </g>
+      <g id="split">
+        <circle class="fa-node" cx="600" cy="540" r="5" fill="currentColor" stroke="none" />
+      </g>
+    </g>
+  </svg>
+)}
+
+<script>
+  // Each mark follows its section's scroll progress: 0 as the section's top
+  // enters the window, 1 once its bottom reaches the window's bottom. The value
+  // eases toward the target every frame, so the motion stays slow and smooth.
+  const arts = [...document.querySelectorAll<SVGSVGElement>('svg.flow-art')];
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const clamp = (v: number) => Math.min(1, Math.max(0, v));
+  const ease = (t: number) => (t < 0.5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2); // easeInOutQuad
+  const seg = (p: number, a: number, b: number) => ease(clamp((p - a) / (b - a)));
+
+  type Art = { svg: SVGSVGElement; kind: string; p: number; target: number };
+  const items: Art[] = arts.map((svg) => ({ svg, kind: svg.dataset.flow || '', p: 0, target: 0 }));
+
+  const draw = (it: Art) => {
+    const p = it.p, s = it.svg;
+    if (it.kind === 'confluence') {
+      // Dashes drift toward the node, then on along the merged line.
+      s.querySelectorAll<SVGPathElement>('.fa-dash path').forEach((el) => el.style.strokeDashoffset = (-p * 160).toFixed(2));
+      // A short solid pulse runs down both tributaries, then the merged stroke.
+      const a = seg(p, 0.05, 0.5), b = seg(p, 0.5, 0.95);
+      s.querySelectorAll<SVGPathElement>('.fa-pulse-a').forEach((el) => {
+        el.style.strokeDashoffset = (90 - a * 1090).toFixed(2);
+        el.style.opacity = a > 0 && a < 1 ? '1' : '0';
+      });
+      const pb = s.querySelector<SVGPathElement>('.fa-pulse-b');
+      if (pb) { pb.style.strokeDashoffset = (90 - b * 1090).toFixed(2); pb.style.opacity = b > 0 && b < 1 ? '1' : '0'; }
+      // The node swells as the two flows meet, then settles.
+      const sw = Math.max(0, 1 - Math.abs(p - 0.5) / 0.12);
+      const swell = s.querySelector<SVGCircleElement>('.fa-swell');
+      if (swell) { swell.setAttribute('r', (10 + ease(sw) * 16).toFixed(2)); swell.style.opacity = (0.35 + 0.65 * ease(sw)).toFixed(3); }
+    } else {
+      // The source draws on first, then the four channels extend and fan apart.
+      const src = seg(p, 0, 0.35);
+      const so = s.querySelector<SVGPathElement>('.fa-source');
+      if (so) so.style.strokeDashoffset = (1000 * (1 - src)).toFixed(2);
+      const node = s.querySelector<SVGCircleElement>('.fa-node');
+      if (node) node.style.opacity = src >= 1 ? '1' : '0';
+      s.querySelectorAll<SVGPathElement>('.fa-channel').forEach((el, i) => {
+        const f = seg(p, 0.33 + i * 0.03, 0.92 + i * 0.02);
+        el.style.strokeDashoffset = (1000 * (1 - f)).toFixed(2);
+        const fold = Number(el.dataset.fold) || 0;
+        el.setAttribute('transform', `rotate(${(-fold * (1 - f)).toFixed(3)} 600 540)`);
+      });
+    }
+  };
+
+  const measure = () => {
+    const vh = window.innerHeight;
+    for (const it of items) {
+      const sec = it.svg.parentElement;
+      if (!sec) continue;
+      const r = sec.getBoundingClientRect();
+      it.target = reduce.matches ? 1 : clamp((vh - r.top) / Math.max(1, r.height));
+    }
+  };
+
+  let raf = 0;
+  const tick = () => {
+    raf = 0;
+    let moving = false;
+    for (const it of items) {
+      const d = it.target - it.p;
+      it.p = reduce.matches || Math.abs(d) < 0.0005 ? it.target : it.p + d * 0.08;
+      if (it.p !== it.target) moving = true;
+      draw(it);
+    }
+    if (moving) raf = requestAnimationFrame(tick);
+  };
+  const kick = () => { measure(); if (!raf) raf = requestAnimationFrame(tick); };
+
+  if (items.length) {
+    window.addEventListener('scroll', kick, { passive: true });
+    window.addEventListener('resize', kick);
+    reduce.addEventListener?.('change', kick);
+    kick();
+  }
+</script>
