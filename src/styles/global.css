@@ -453,8 +453,8 @@ p { margin: 0; }
   stroke: #0a0a0a;
   stroke-width: clamp(1px, 0.12vw, 2px);
   stroke-linejoin: round;
-  stroke-dasharray: 3.5em 3.5em; /* just longer than the longest glyph contour, so every bit of the offset shows */
-  stroke-dashoffset: 3.5em;
+  stroke-dasharray: var(--len, 4.4em) var(--len, 4.4em); /* just longer than the longest glyph contour, so every bit of the offset shows */
+  stroke-dashoffset: var(--len, 4.4em);
   /* draw in, hold, undraw (the dash runs on off the end), short pause, repeat */
   animation: var(--draw-name, none) var(--draw-dur, 8s) linear var(--draw-delay, 0s) infinite backwards;
 }
