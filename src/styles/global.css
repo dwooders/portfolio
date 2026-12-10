@@ -77,7 +77,7 @@ p { margin: 0; }
 .is-revealing .hero .hero-intro-row { animation-delay: calc(var(--fade-at, 0s) + 3200ms); }
 .is-revealing .hero > .hero-crosshair,
 .is-revealing .hero .hero-meta-row { --fade-at: 150ms; }
-.is-revealing .hero .hero-title { --fade-at: 600ms; }
+.is-revealing .hero .hero-title { --fade-at: 400ms; }
 .is-revealing .hero .hero-intro-row { --fade-at: 1100ms; }
 .is-revealing .hero .hero-rotator { animation-delay: calc(var(--rot-in, 0s) + 3200ms); }
 .is-revealing .cr-draw text { animation-delay: calc(var(--draw-delay, 0s) + 3200ms); }
@@ -343,9 +343,9 @@ p { margin: 0; }
 @keyframes hero-fade-in { from { opacity: 0; } to { opacity: 1; } }
 .hero > .hero-crosshair,
 .hero .hero-meta-row { animation: hero-fade-in 900ms ease-out 150ms both; }
-/* Then the title block (DW/01, CREATIVE, rotating word). Keep the 0.6s + 0.9s
+/* Then the title block (kicker, CREATIVE ghost outline). Keep the 0.4s + 0.5s
    in step with TITLE_IN in Hero.astro. */
-.hero .hero-title { animation: hero-fade-in 900ms ease-out 600ms both; }
+.hero .hero-title { animation: hero-fade-in 500ms ease-out 400ms both; }
 /* The rotating word waits until CREATIVE has fully drawn in (--rot-in is set
    in Hero.astro from the letters' draw timings). */
 .hero .hero-rotator { animation: hero-fade-in 900ms ease-out var(--rot-in, 0s) both; }
