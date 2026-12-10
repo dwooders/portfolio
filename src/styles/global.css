@@ -497,17 +497,24 @@ p { margin: 0; }
    over it, in organic shapes that follow the contours and feather into black (Hero.astro sets
    --topo, --mx and --my). */
 .rot-word { position: relative; }
+.rot-word::before,
 .rot-word::after {
   content: attr(data-text);
   position: absolute;
   inset: 0;
   color: transparent;
-  background: var(--topo, none) center / 800px 400px repeat, var(--wc, #7b3fe4);
   -webkit-background-clip: text;
   background-clip: text;
-  /* Two masks, intersected: a soft ~200px pool around the pointer, and
-     drifting shapes cut along the map's contour lines (topo-mask.svg shares
-     the map's size, position and warp, so the shapes move with the lines). */
+  opacity: 0;
+  transition: opacity 350ms var(--ease);
+  pointer-events: none;
+}
+/* Colour: the word's own colour, in drifting shapes cut along the map's
+   contour lines (topo-mask.svg shares the map's size, position and warp, so
+   the shapes move with the lines), inside a soft ~200px pool around the
+   pointer. The two masks are intersected. */
+.rot-word::before {
+  background-color: var(--wc, #7b3fe4);
   -webkit-mask-image: radial-gradient(circle 110px at var(--mx, -999px) var(--my, -999px), #000 0%, rgba(0,0,0,0.8) 40%, transparent 100%), var(--topo-mask, linear-gradient(#000, #000));
   mask-image: radial-gradient(circle 110px at var(--mx, -999px) var(--my, -999px), #000 0%, rgba(0,0,0,0.8) 40%, transparent 100%), var(--topo-mask, linear-gradient(#000, #000));
   -webkit-mask-size: 100% 100%, 800px 400px;
@@ -518,10 +525,17 @@ p { margin: 0; }
   mask-repeat: no-repeat, repeat;
   -webkit-mask-composite: source-in;
   mask-composite: intersect;
-  opacity: 0;
-  transition: opacity 350ms var(--ease);
-  pointer-events: none;
 }
+/* Lines: the purple topographic map, on top, in a soft spotlight that
+   feathers out at its edge. */
+.rot-word::after {
+  background-image: var(--topo, none);
+  background-position: center;
+  background-size: 800px 400px;
+  -webkit-mask-image: radial-gradient(circle 150px at var(--mx, -999px) var(--my, -999px), #000 0%, #000 30%, transparent 100%);
+  mask-image: radial-gradient(circle 150px at var(--mx, -999px) var(--my, -999px), #000 0%, #000 30%, transparent 100%);
+}
+.hero-rotator.topo-on .rot-word.is-active::before,
 .hero-rotator.topo-on .rot-word.is-active::after { opacity: 1; }
 .rot-word.is-leaving { transform: translateY(-105%); opacity: 0; }
 @media (prefers-reduced-motion: reduce) {
