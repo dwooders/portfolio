@@ -92,7 +92,7 @@ p { margin: 0; }
   position: absolute;
   top: 50%; left: 50%;
   width: 170px; height: 40px;
-  margin: -20px 0 0 -120px; /* centres the line plus the swatter on its right */
+  margin: -20px 0 0 -85px;
   animation: loader-out 250ms ease 2550ms both;
 }
 .loader-line { position: absolute; inset: 0; overflow: visible; }
@@ -123,13 +123,13 @@ p { margin: 0; }
     fly-gone 1ms linear 2280ms forwards;
 }
 .loader-fly-wings { transform-origin: 6px 4px; animation: fly-wings 45ms linear infinite alternate; }
-/* The swatter waits at the right end, its grip end (15, 71) planted on the
-   ground 57px past the line, so its head lands right on the end of the
-   line. It pops in on that anchor, swinging up into place, stands upright
-   while the fly crosses, then swings down to the left onto the fly. */
+/* The swatter appears planted at the middle of the bar once the fly has
+   reached the end: drawn at 1.47x so its head reaches exactly from the
+   middle to the end of the line. Its grip end (22, 104) stays on the
+   ground: it pops in swinging left to right, then swats right onto the fly. */
 .loader-swatter {
-  left: 211px; top: -41px;
-  transform-origin: 15px 71px;
+  left: 63px; top: -74px;
+  transform-origin: 22px 104px;
   animation:
     swatter-pop 500ms cubic-bezier(0.45, 0, 0.3, 1.22) 1450ms both,
     swatter-smack 600ms linear 1950ms forwards;
@@ -167,18 +167,18 @@ p { margin: 0; }
 /* Entrance: pinned at the contact point, the swatter pops up to size
    while swinging clockwise into its hover angle. */
 @keyframes swatter-pop {
-  from { opacity: 0; rotate: 120deg; scale: 0.15; }
+  from { opacity: 0; rotate: -120deg; scale: 0.15; }
   25% { opacity: 1; }
   to { opacity: 1; rotate: 0deg; scale: 1; }
 }
 /* Wind up (lean back), swat down onto the fly, bounce, then lift a touch. */
 @keyframes swatter-smack {
   0% { transform: none; animation-timing-function: cubic-bezier(0.3, 0, 0.3, 1); }
-  38% { transform: rotate(24deg); animation-timing-function: cubic-bezier(0.6, 0, 1, 0.7); }
-  55% { transform: rotate(-91deg); animation-timing-function: ease-out; }
-  63% { transform: rotate(-83deg); animation-timing-function: ease-in; }
-  72% { transform: rotate(-90deg); animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1); }
-  100% { transform: rotate(-72deg); }
+  38% { transform: rotate(-24deg); animation-timing-function: cubic-bezier(0.6, 0, 1, 0.7); }
+  55% { transform: rotate(91deg); animation-timing-function: ease-out; }
+  63% { transform: rotate(83deg); animation-timing-function: ease-in; }
+  72% { transform: rotate(90deg); animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1); }
+  100% { transform: rotate(72deg); }
 }
 @keyframes fly-buzz {
   0% { transform: translate(0, 0); }
