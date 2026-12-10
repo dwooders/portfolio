@@ -427,8 +427,7 @@ p { margin: 0; }
   letter-spacing: -0.01em;
   line-height: 1;
 }
-.hero-kicker-text { font-weight: 900; }
-.hero-kicker-slash { font-weight: 300; color: #757575; }
+.hero-kicker-text { font-weight: 900; word-spacing: 0.18em; } /* "I AM A": keep the words apart under the tight tracking */
 .hero-title-outline,
 .hero-rotator { will-change: translate; } /* scroll drift (Hero.astro) */
 .hero-title-outline {
