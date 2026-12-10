@@ -114,7 +114,7 @@ content:
                   - { name: value, type: string }
               - { name: secondary, label: Secondary headline (leave empty to hide), type: text }
               - { name: reelUrl, label: Reel link (leave empty to hide), type: string }
-          - { name: marquee, label: Scrolling band words, type: string, list: true }
+          - { name: marquee, label: Scrolling band (client names, best known first), type: string, list: true }
           - name: footer
             label: Footer
             type: object

@@ -2,11 +2,14 @@
 import settings from '../data/settings.json';
 // Repeat the tokens so the track is always wider than the screen, then
 // duplicate the whole run for a seamless -50% loop.
-const run = Array.from({ length: Math.max(2, Math.ceil(12 / settings.marquee.length)) }, () => settings.marquee).flat();
+const run = Array.from({ length: Math.max(1, Math.ceil(12 / settings.marquee.length)) }, () => settings.marquee).flat();
 const items = [...run, ...run];
+// Keep the drift speed steady however many names there are: the loop time
+// follows the length of one run (about 0.48s per character, plus padding).
+const loopSecs = Math.round(run.reduce((n, t) => n + t.length + 4, 0) * 0.476);
 ---
 <div class="marquee-wrap"><div class="marquee-band" aria-hidden="true">
-  <div class="marquee-track">
+  <div class="marquee-track" style={`animation-duration:${loopSecs}s`}>
     {items.map((t) => (<><span class="marquee-tok">{t}</span><span class="marquee-x">×</span></>))}
   </div>
 </div></div>
