@@ -1,11 +1,9 @@
 ---
-import FlowArt from './FlowArt.astro';
 import c from '../data/contact.json';
 import settings from '../data/settings.json';
 const tel = c.phone ? 'tel:+1' + c.phone.replace(/\D/g, '') : '';
 ---
 <section id="contact" class="contact">
-  <FlowArt kind="tributary" />
   <div class="ct-inner">
     <div class="ct-kicker">{c.kicker}</div>
     <h2 class="ct-h2">{c.headline}<br /><span class="ct-outline">{c.headlineOutline}</span></h2>

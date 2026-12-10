@@ -746,31 +746,6 @@ p { margin: 0; }
 }
 
 /* ============================================================
-   FLOW ART (About: CONFLUENCE, Contact: TRIBUTARY)
-   Scroll-driven line-work behind the section content (FlowArt.astro).
-   ============================================================ */
-.about, .contact { position: relative; overflow: hidden; }
-.ab-inner, .ct-inner { position: relative; z-index: 1; }
-.flow-art {
-  --ink: #2e2e2e; /* low contrast on the black sections; set #111 on light grounds */
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  color: var(--ink);
-  pointer-events: none;
-  z-index: 0;
-}
-.flow-art .fa-dash path { stroke-dasharray: 14 10; }
-.flow-art .fa-flow path { stroke-dasharray: 90 2000; stroke-dashoffset: 90; opacity: 0; }
-.flow-art .fa-source,
-.flow-art .fa-channel { stroke-dasharray: 1000 1000; stroke-dashoffset: 1000; }
-.flow-art .fa-node { transition: opacity 400ms var(--ease); }
-@media (prefers-reduced-motion: reduce) {
-  .flow-art .fa-source, .flow-art .fa-channel { stroke-dashoffset: 0; }
-}
-
-/* ============================================================
    CASE STUDIES
    ============================================================ */
 .case-studies {
