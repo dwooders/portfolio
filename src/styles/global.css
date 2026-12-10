@@ -517,12 +517,12 @@ p { margin: 0; }
   background-color: var(--wc, #7b3fe4);
   -webkit-mask-image: radial-gradient(circle 110px at var(--mx, -999px) var(--my, -999px), #000 0%, rgba(0,0,0,0.8) 40%, transparent 100%), var(--topo-mask, linear-gradient(#000, #000));
   mask-image: radial-gradient(circle 110px at var(--mx, -999px) var(--my, -999px), #000 0%, rgba(0,0,0,0.8) 40%, transparent 100%), var(--topo-mask, linear-gradient(#000, #000));
-  -webkit-mask-size: 100% 100%, 800px 400px;
-  mask-size: 100% 100%, 800px 400px;
+  -webkit-mask-size: 100% 100%, max(1600px, 100%) auto;
+  mask-size: 100% 100%, max(1600px, 100%) auto;
   -webkit-mask-position: 0 0, center;
   mask-position: 0 0, center;
-  -webkit-mask-repeat: no-repeat, repeat;
-  mask-repeat: no-repeat, repeat;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
   -webkit-mask-composite: source-in;
   mask-composite: intersect;
 }
@@ -531,7 +531,9 @@ p { margin: 0; }
 .rot-word::after {
   background-image: var(--topo, none);
   background-position: center;
-  background-size: 800px 400px;
+  /* One tile, always wider than the word: tile edges would show as hard seams. */
+  background-size: max(1600px, 100%) auto;
+  background-repeat: no-repeat;
   -webkit-mask-image: radial-gradient(circle 150px at var(--mx, -999px) var(--my, -999px), #000 0%, #000 30%, transparent 100%);
   mask-image: radial-gradient(circle 150px at var(--mx, -999px) var(--my, -999px), #000 0%, #000 30%, transparent 100%);
 }
