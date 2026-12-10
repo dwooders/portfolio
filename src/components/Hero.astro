@@ -5,29 +5,15 @@ const h = settings.hero;
 // Second title line cycles through these words. The first is the one search
 // engines and screen readers get; the rest are decorative.
 const words = (h.rotatingWords?.filter(Boolean).length ? h.rotatingWords.filter(Boolean) : [h.headline]) as string[];
-// Each outline letter "writes itself in" on its own clock: a fixed pseudo-random
-// duration and start offset per letter, so no two letters move in step.
-// Per letter: draw-in time (0.5-2s, ease-in), how long it then holds fully
-// drawn, and a fixed quick fade. Every letter gets its own keyframes.
-const DRAW = [1.2, 0.6, 1.8, 0.9, 2.0, 0.5, 1.5, 1.0, 1.7, 0.8];
-// Hold fully drawn for at least 4.5s (4.5-6.9s, varied so letters stay out of sync).
-const HOLD = [5.1, 6.5, 4.5, 6.9, 5.7, 4.8, 6.1, 5.4, 4.9, 6.3];
-const FADE = 0.5;
-const pct = (n: number) => `${(n * 100).toFixed(2)}%`;
-const drawCss = [...h.outline].map((_, i) => {
-  const d = DRAW[i % DRAW.length], hold = HOLD[i % HOLD.length], total = d + hold + FADE;
-  return `@keyframes cr-draw-${i}{0%{stroke-dashoffset:6em;opacity:1;animation-timing-function:cubic-bezier(.42,0,1,1)}${pct(d / total)}{stroke-dashoffset:0;opacity:1}${pct((d + hold) / total)}{stroke-dashoffset:0;opacity:1;animation-timing-function:ease}100%{stroke-dashoffset:0;opacity:0}}`;
-}).join('');
+// The outline word writes itself in once, letter by letter, as the title
+// fades in, then holds fully drawn. Scrolling down undraws it back to the
+// faint ghost outline (scrolling back up draws it again): see the script below.
+// Per letter: draw-in time (s) and a small pseudo-random start offset.
+const DRAW = [1.0, 0.6, 1.3, 0.8, 1.4, 0.5, 1.1, 0.9, 1.2, 0.7];
 const letterTiming = (i: number) => {
   const r = ((Math.sin((i + 1) * 12.9898) * 43758.5453) % 1 + 1) % 1;
-  const d = DRAW[i % DRAW.length], hold = HOLD[i % HOLD.length], total = d + hold + FADE;
-  // Start each letter inside its "fully drawn" hold so the word shows solid on
-  // load; each begins its first fade 0.5s-0.75s in.
-  // TITLE_IN: the title fades in after the top strip (see .hero-title in
-  // global.css: 0.6s delay + 0.9s fade), so the 0.5s solid hold starts then.
-  const TITLE_IN = 1.5;
-  const firstFade = TITLE_IN + 0.5 + r * 0.25;
-  return `--draw-name:cr-draw-${i};--draw-dur:${total.toFixed(2)}s;--draw-delay:${(firstFade - (d + hold)).toFixed(2)}s`;
+  // The title starts fading in at 0.6s (see .hero-title in global.css).
+  return `--draw-dur:${DRAW[i % DRAW.length]}s;--draw-delay:${(0.8 + i * 0.07 + r * 0.25).toFixed(2)}s`;
 };
 const intervalMs = Math.max(1, Number(h.rotateSeconds) || 4) * 1000;
 ---
@@ -48,7 +34,6 @@ const intervalMs = Math.max(1, Number(h.rotateSeconds) || 4) * 1000;
         <a class="loc-link" href={h.availableUrl}>available <span class="loc-word"><LocationMaps kind="globe" />{h.available}</span></a>
       </span>
     </div>
-    <style is:inline set:html={drawCss}></style>
     <h1 class="hero-title">
       <span class="hero-headline-row">
         <span class="hero-kicker-col" aria-hidden="true">
@@ -121,6 +106,23 @@ const intervalMs = Math.max(1, Number(h.rotateSeconds) || 4) * 1000;
   // Cycle the hero's second word. Every word sits in the same grid cell, so the
   // line is always as wide as the longest word and nothing below it moves.
   const title = document.querySelector<HTMLElement>('.hero-title');
+  // Scrolling undraws the outline word (each letter a beat after the one
+  // before); scrolling back to the top draws it in again.
+  const drawn = [...document.querySelectorAll<SVGTextElement>('.hero .cr-draw text')];
+  if (drawn.length) {
+    let q = false;
+    const undraw = () => {
+      q = false;
+      const p = Math.min(1, Math.max(0, window.scrollY / 320));
+      drawn.forEach((t, i) => {
+        const u = Math.min(1, Math.max(0, (p - i * 0.045) / 0.6));
+        t.style.setProperty('--u', u.toFixed(3));
+      });
+    };
+    window.addEventListener('scroll', () => { if (!q) { q = true; requestAnimationFrame(undraw); } }, { passive: true });
+    undraw();
+  }
+
   const rot = document.querySelector<HTMLElement>('.hero-rotator');
   if (title && rot) {
     const words = [...rot.querySelectorAll<HTMLElement>('.rot-word')];

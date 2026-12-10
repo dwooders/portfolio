@@ -431,7 +431,7 @@ p { margin: 0; }
   color: transparent;
   -webkit-text-stroke: clamp(1px, 0.12vw, 2px) #0a0a0a;
 }
-.hero-title-outline .cr-letter:has(.cr-draw) { -webkit-text-stroke-color: rgba(10,10,10,0.1); } /* faint ghost keeps the word legible while letters redraw */
+.hero-title-outline .cr-letter:has(.cr-draw) { -webkit-text-stroke-color: rgba(10,10,10,0.1); } /* faint ghost outline shows when the word is undrawn */
 /* Outline word: each letter draws its own outline in, like handwriting.
    The HTML letter keeps the layout (transparent); an SVG copy on top carries
    the stroke and animates its dash in, continuously, with an ease-in. */
@@ -454,16 +454,14 @@ p { margin: 0; }
   stroke-width: clamp(1px, 0.12vw, 2px);
   stroke-linejoin: round;
   stroke-dasharray: 6em 6em;
-  stroke-dashoffset: 0;
-  animation: var(--draw-name, cr-draw) var(--draw-dur, 6s) var(--draw-delay, 0s) infinite;
+  /* --u (0-1) is set on scroll: 0 fully drawn, 1 undrawn. */
+  stroke-dashoffset: calc(var(--u, 0) * 6em);
+  animation: cr-draw-once var(--draw-dur, 1s) cubic-bezier(0.42, 0, 0.58, 1) var(--draw-delay, 0s) backwards;
 }
-/* Continuous draw (sub-pixel steps) with an ease-in: starts slow, speeds up. */
-@keyframes cr-draw {
-  /* draw in (ease-in) → hold → quick fade → next draw starts straight away */
-  0%   { stroke-dashoffset: 6em; opacity: 1; animation-timing-function: cubic-bezier(0.42, 0, 1, 1); }
-  60%  { stroke-dashoffset: 0;   opacity: 1; }
-  97%  { stroke-dashoffset: 0;   opacity: 1; animation-timing-function: ease; }
-  100% { stroke-dashoffset: 0;   opacity: 0; }
+/* Writes the letter in once; afterwards the scroll-driven value above rules. */
+@keyframes cr-draw-once {
+  from { stroke-dashoffset: 6em; }
+  to   { stroke-dashoffset: 0; }
 }
 .sr-only {
   position: absolute; width: 1px; height: 1px; overflow: hidden;
