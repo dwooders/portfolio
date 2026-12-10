@@ -453,14 +453,14 @@ p { margin: 0; }
   stroke: #0a0a0a;
   stroke-width: clamp(1px, 0.12vw, 2px);
   stroke-linejoin: round;
-  stroke-dasharray: 6em 6em;
+  stroke-dasharray: 3.5em 3.5em; /* just longer than the longest glyph contour, so every bit of the offset shows */
   /* --u (0-1) is set on scroll: 0 fully drawn, 1 undrawn. */
-  stroke-dashoffset: calc(var(--u, 0) * 6em);
+  stroke-dashoffset: calc(var(--u, 0) * 3.5em);
   animation: cr-draw-once var(--draw-dur, 1s) cubic-bezier(0.42, 0, 0.58, 1) var(--draw-delay, 0s) backwards;
 }
 /* Writes the letter in once; afterwards the scroll-driven value above rules. */
 @keyframes cr-draw-once {
-  from { stroke-dashoffset: 6em; }
+  from { stroke-dashoffset: 3.5em; }
   to   { stroke-dashoffset: 0; }
 }
 .sr-only {
