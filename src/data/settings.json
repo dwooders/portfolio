@@ -1,0 +1,233 @@
+{
+  "siteTitle": "Davy Woodward — Creative Direction & Design",
+  "description": "Davy Woodward is a creative director based in New York who works with brands to provide strategic user experience, motion graphics and identity design.",
+  "logoBold": "Davy",
+  "logoLight": "Woodward",
+  "headerCta": "Start a project →",
+  "hero": {
+    "metaLeft": "(01) — Index",
+    "metaCenter": "Creative Direction, Design & Motion",
+    "basedIn": "NY",
+    "basedInUrl": "https://maps.google.com/?q=New+York",
+    "available": "worldwide",
+    "availableUrl": "#contact",
+    "kicker": "I AM A...",
+    "headline": "Strategist",
+    "rotatingWords": [
+      "Strategist",
+      "Director",
+      "Designer",
+      "Builder"
+    ],
+    "rotateSeconds": 4,
+    "outline": "Creative",
+    "headshot": "/images/davy-woodward-headshot.jpg",
+    "headshotAlt": "Davy Woodward",
+    "intro": "Hi, I'm Davy, a creative director and designer. I work with brands to provide strategic UX/UI, motion graphics and identity design, with 15+ years creating websites and videos for top-tier brands and startups.",
+    "stats": [],
+    "secondary": "",
+    "reelUrl": ""
+  },
+  "footer": {
+    "left": "© Davy Woodward",
+    "center": "Designed in New York City",
+    "right": "Built with Astro"
+  },
+  "clients": [
+    {
+      "name": "Samsung",
+      "project": "samsung",
+      "logo": "/images/clients/samsung.svg"
+    },
+    {
+      "name": "American Express",
+      "project": "american-express",
+      "logo": "/images/clients/american-express.svg"
+    },
+    {
+      "name": "Vogue",
+      "project": "vogue",
+      "logo": "/images/clients/vogue.svg"
+    },
+    {
+      "name": "Heineken",
+      "project": "heineken-experience-channel",
+      "logo": "/images/clients/heineken.svg"
+    },
+    {
+      "name": "Lexus",
+      "project": "vogue",
+      "logo": "/images/clients/lexus.svg"
+    },
+    {
+      "name": "Deloitte",
+      "project": "deloitte",
+      "logo": "/images/clients/deloitte.svg"
+    },
+    {
+      "name": "AT&T",
+      "project": "att-media-lab",
+      "logo": "/images/clients/att.svg"
+    },
+    {
+      "name": "NHL",
+      "project": "nhl-history-vs-history",
+      "logo": "/images/clients/nhl.svg"
+    },
+    {
+      "name": "E*TRADE",
+      "project": "e-trade",
+      "logo": "/images/clients/etrade.svg"
+    },
+    {
+      "name": "Discover",
+      "project": "discover",
+      "logo": "/images/clients/discover.svg"
+    },
+    {
+      "name": "Nine West",
+      "project": "nine-west",
+      "logo": ""
+    },
+    {
+      "name": "Dos Equis",
+      "project": "dos-equis-engagement-hub",
+      "logo": ""
+    },
+    {
+      "name": "Tecate",
+      "project": "tecate-engagement-hub",
+      "logo": ""
+    },
+    {
+      "name": "Amstel",
+      "project": "ecommerce-ad-units",
+      "logo": ""
+    },
+    {
+      "name": "Maxim",
+      "project": "maxim",
+      "logo": "/images/clients/maxim.svg"
+    },
+    {
+      "name": "Jones New York",
+      "project": "jones-new-york",
+      "logo": ""
+    },
+    {
+      "name": "Nu Skin",
+      "project": "nu-skin",
+      "logo": ""
+    },
+    {
+      "name": "Rachel Roy",
+      "project": "rachel-roy",
+      "logo": ""
+    },
+    {
+      "name": "Brian Atwood",
+      "project": "brian-atwood",
+      "logo": ""
+    },
+    {
+      "name": "Marc Fisher",
+      "project": "marc-fisher",
+      "logo": ""
+    },
+    {
+      "name": "O Boticário",
+      "project": "o-boticario",
+      "logo": "/images/clients/o-boticario.svg"
+    },
+    {
+      "name": "Indio",
+      "project": "indio-website",
+      "logo": ""
+    },
+    {
+      "name": "Ash Footwear",
+      "project": "ash-footwear",
+      "logo": ""
+    },
+    {
+      "name": "Hobo Bags",
+      "project": "hobo-bags",
+      "logo": ""
+    },
+    {
+      "name": "Glo Jeans",
+      "project": "glo-jeans",
+      "logo": ""
+    },
+    {
+      "name": "Collectrium",
+      "project": "collectrium",
+      "logo": ""
+    },
+    {
+      "name": "Alfred University",
+      "project": "alfred-university",
+      "logo": ""
+    },
+    {
+      "name": "Digital Content Next",
+      "project": "digital-content-next",
+      "logo": ""
+    },
+    {
+      "name": "NTENT",
+      "project": "ntent",
+      "logo": ""
+    },
+    {
+      "name": "A Call to Men",
+      "project": "a-call-to-men",
+      "logo": ""
+    },
+    {
+      "name": "Teawolf",
+      "project": "teawolf",
+      "logo": ""
+    },
+    {
+      "name": "Risk Focus",
+      "project": "risk-focus",
+      "logo": ""
+    },
+    {
+      "name": "Flik",
+      "project": "flik",
+      "logo": ""
+    },
+    {
+      "name": "Digitalent",
+      "project": "digitalent",
+      "logo": ""
+    },
+    {
+      "name": "Vertical Search Works",
+      "project": "vertical-search-works",
+      "logo": ""
+    },
+    {
+      "name": "indigo rd.",
+      "project": "indigo-rd",
+      "logo": ""
+    },
+    {
+      "name": "Lucy Woodward",
+      "project": "lucy-woodward-ragdoll",
+      "logo": ""
+    },
+    {
+      "name": "La Catrina",
+      "project": "restaurant-clients",
+      "logo": ""
+    },
+    {
+      "name": "La Casa de los Huesos",
+      "project": "restaurant-clients",
+      "logo": ""
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "kicker": "(03) — Process",
+  "headline": "Stages of website",
+  "headlineOutline": "development",
+  "stages": [
+    { "title": "Briefing", "body": "At the start of any engagement we align on objectives, audience, and constraint. The brief is short, written, and agreed before any visual work begins. Output: a signed scope of work and a project schedule." },
+    { "title": "Analytics", "body": "Existing surfaces are audited for performance, accessibility, and conversion. Heuristic review pairs with quantitative data to identify what is working and what is not." },
+    { "title": "Prototyping", "body": "Wireframes evolve into interactive prototypes quickly. Flows are tested on real devices before any pixel is committed to the visual layer." },
+    { "title": "Design", "body": "Visual direction is committed across the system, not slide by slide. Components are built once and reused everywhere, ensuring consistency at any scale." },
+    { "title": "Empathy", "body": "Designs are tested with real users. Usability, comprehension, and tone are evaluated; copy and information architecture are revised accordingly." },
+    { "title": "The Final", "body": "Final files, design tokens, and a written handoff document are delivered, with support through launch." }
+  ]
+}

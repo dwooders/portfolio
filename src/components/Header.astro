@@ -1,0 +1,78 @@
+---
+import settings from '../data/settings.json';
+const { active = 'home' } = Astro.props;
+const links = [
+  { id: 'home', href: '/#home', label: 'Home' },
+  { id: 'work', href: '/#work', label: 'Case Studies' },
+  { id: 'services', href: '/#services', label: 'Services' },
+  { id: 'about', href: '/#about', label: 'About' },
+  { id: 'contact', href: '/#contact', label: 'Contact' },
+];
+---
+<header class="site-header">
+  <div class="header-inner">
+    <a href="/" class="header-logo" aria-label="Davy Woodward, home">
+      <span class="logo-bold">{settings.logoBold}</span>
+      <span class="logo-light">{settings.logoLight}</span>
+    </a>
+    <nav class="header-nav" aria-label="Main">
+      {links.map((l) => (
+        <a href={l.href} class:list={['nav-link', { 'is-active': l.id === active }]} data-nav={l.id}>{l.label}</a>
+      ))}
+    </nav>
+    <a href="/#contact" class="header-cta">{settings.headerCta}</a>
+  </div>
+</header>
+
+<script>
+  // Hide the header while scrolling down, show it again on the slightest scroll up.
+  const header = document.querySelector<HTMLElement>('.site-header');
+  if (header) {
+    let lastY = window.scrollY;
+    let ticking = false;
+    // After a nav click the page scrolls on its own: keep the header pinned
+    // until the visitor scrolls by hand again.
+    let pinned = false;
+    const unpin = () => { pinned = false; };
+    const update = () => {
+      const y = Math.max(0, window.scrollY);
+      const goingDown = y > lastY;
+      // Hide as soon as the page starts moving down; show again at the very top.
+      if (pinned || y <= 0) header.classList.remove('is-hidden');
+      else if (goingDown && y - lastY > 0) header.classList.add('is-hidden');
+      else if (!goingDown && lastY - y > 0) header.classList.remove('is-hidden');
+      lastY = y;
+      ticking = false;
+    };
+    window.addEventListener('scroll', () => {
+      if (!ticking) { ticking = true; requestAnimationFrame(update); }
+    }, { passive: true });
+    header.addEventListener('click', (e) => {
+      if ((e.target as HTMLElement).closest('a')) {
+        pinned = true;
+        header.classList.remove('is-hidden');
+      }
+    });
+    window.addEventListener('wheel', unpin, { passive: true });
+    window.addEventListener('touchmove', unpin, { passive: true });
+    window.addEventListener('keydown', (e) => {
+      if (['ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', ' ', 'Home', 'End'].includes(e.key)) unpin();
+    });
+    // Moving the mouse upward (8px or more in one go) brings it back too.
+    let mouseY: number | null = null;
+    let upTravel = 0;
+    window.addEventListener('pointermove', (e) => {
+      if (e.pointerType !== 'mouse') return;
+      if (mouseY !== null) {
+        const dy = e.clientY - mouseY;
+        if (dy < 0) {
+          upTravel -= dy;
+          if (upTravel >= 8) header.classList.remove('is-hidden');
+        } else if (dy > 0) upTravel = 0;
+      }
+      mouseY = e.clientY;
+    }, { passive: true });
+    // Keyboard users tabbing into the nav should always see it.
+    header.addEventListener('focusin', () => header.classList.remove('is-hidden'));
+  }
+</script>

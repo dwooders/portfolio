@@ -1,0 +1,82 @@
+---
+import fs from 'node:fs';
+import path from 'node:path';
+import settings from '../data/settings.json';
+// Client band: each client links to its project. A client with a logo (an SVG
+// in public/, set in Pages CMS) shows the logo inline so it takes the band's
+// grey/white colours; the rest show their name.
+type Client = { name: string; project?: string; logo?: string };
+const clients = (settings.clients as Client[]).filter((c) => c.name);
+const logoSvg = (src?: string) => {
+  if (!src || !src.endsWith('.svg')) return '';
+  try {
+    return fs.readFileSync(path.join(process.cwd(), 'public', src), 'utf8')
+      .replace(/<\?xml[^>]*>|<!--[\s\S]*?-->|<title>[\s\S]*?<\/title>/g, '')
+      .replace(/\s(fill|stroke)="(?!none)[^"]*"/g, ' $1="currentColor"')
+      .replace(/<svg([^>]*?)viewBox="([^"]+)"/, (m, a, vb) => {
+        // Optical sizing: wide wordmarks sit a little lower, square marks a little taller.
+        const [, , w, h] = vb.trim().split(/[\s,]+/).map(Number);
+        const px = Math.min(38, Math.max(18, Math.round(26 * Math.pow(4 / (w / h || 4), 0.35))));
+        return `<svg${a}viewBox="${vb}" style="height:${px}px"`;
+      })
+      .replace('<svg', '<svg fill="currentColor" aria-hidden="true" focusable="false"');
+  } catch { return ''; }
+};
+const items = clients.map((c) => ({ ...c, svg: logoSvg(c.logo) }));
+// Repeat the list so the track is always wider than the screen, then
+// duplicate the whole run for a seamless -50% loop.
+const reps = Math.max(1, Math.ceil(12 / Math.max(1, items.length)));
+const run = Array.from({ length: reps }, () => items).flat();
+// Keep the drift speed steady however many clients there are: the loop time
+// follows the length of one run (about 0.48s per character, plus padding).
+const loopSecs = Math.round(run.reduce((n, t) => n + t.name.length + 4, 0) * 0.476);
+---
+<div class="marquee-wrap"><div class="marquee-band" role="region" aria-label="Clients">
+  <div class="marquee-track" style={`animation-duration:${loopSecs}s`}>
+    {[0, 1].map((copy) => run.map((c) => (
+      <>
+        <a class:list={['marquee-tok', { 'has-logo': c.svg }]} href={c.project ? `/work/${c.project}/` : '/work/'}
+           aria-hidden={copy ? 'true' : undefined} tabindex={copy ? -1 : undefined} title={c.name}>
+          {c.svg ? <Fragment set:html={c.svg} /> : c.name}
+          {c.svg && <span class="sr-only">{c.name}</span>}
+        </a>
+        <span class="marquee-x" aria-hidden="true">×</span>
+      </>
+    )))}
+  </div>
+</div></div>
+
+<script>
+  // As the band scrolls into view it fades in, and its words appear one by one from left to
+  // right; scrolling back up hides them again. The band keeps drifting, so
+  // each word's place on screen decides when it shows.
+  const band = document.querySelector<HTMLElement>('.marquee-band');
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  if (band && !reduce.matches) {
+    const bits = [...band.querySelectorAll<HTMLElement>('.marquee-tok, .marquee-x')];
+    band.classList.add('is-armed');
+    let raf = 0;
+    const update = () => {
+      raf = 0;
+      const vh = window.innerHeight;
+      const vw = document.documentElement.clientWidth;
+      const top = band.getBoundingClientRect().top;
+      // 0 until the band is 20% of the way up the window, 1 by the time
+      // it's 65% of the way up.
+      const p = Math.min(1, Math.max(0, (vh * 0.8 - top) / (vh * 0.45)));
+      // The band itself fades in over the first half of that range.
+      band.style.opacity = Math.min(1, p * 2).toFixed(3);
+      const edge = p * 1.08 * vw;
+      for (const b of bits) {
+        const x = b.getBoundingClientRect().left;
+        b.classList.toggle('is-in', p >= 1 || x < edge);
+      }
+      // Words keep sliding in from the right while the reveal is under way.
+      if (p > 0 && p < 1) raf = requestAnimationFrame(update);
+    };
+    const kick = () => { if (!raf) raf = requestAnimationFrame(update); };
+    window.addEventListener('scroll', kick, { passive: true });
+    window.addEventListener('resize', kick);
+    kick();
+  }
+</script>

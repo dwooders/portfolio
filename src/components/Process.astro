@@ -1,0 +1,23 @@
+---
+import p from '../data/process.json';
+---
+<section id="process" class="stages">
+  <div class="stages-inner">
+    <div class="stages-header">
+      <div class="section-kicker">{p.kicker}</div>
+      <h2 class="stages-h2">{p.headline}<br /><span class="stages-outline">{p.headlineOutline}</span></h2>
+    </div>
+    <ul class="stages-list" id="stages-list">
+      {p.stages.map((s, i) => (
+        <li class:list={['stage-row', { open: i === 0 }]}>
+          <button class="stage-trigger" aria-expanded={i === 0 ? 'true' : 'false'}>
+            <span class="stage-num">STAGE {String(i + 1).padStart(2, '0')}</span>
+            <span class="stage-lbl">{s.title}</span>
+            <span class="stage-icon">+</span>
+          </button>
+          <div class="stage-body"><div class="stage-body-inner"><p class="stage-body-p">{s.body}</p></div></div>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
