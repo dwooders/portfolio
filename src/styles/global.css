@@ -70,17 +70,63 @@ p { margin: 0; }
   from { transform: translateY(0); }
   to   { transform: translateY(calc(-100% - 10vh)); }
 }
+/* --rv: when a page's own load fades start, once the panel is mostly gone. */
+.is-revealing { --rv: 3200ms; }
+
+/* Moving between pages (Base.astro): clicking an internal link drops a
+   taupe panel down over the page (its bottom edge leads in the middle),
+   then the next page opens covered and runs the same lift, much quicker
+   and without the loader. */
+.is-revealing.is-quick { --rv: 500ms; }
+.is-quick .page-reveal .loader { display: none; }
+.is-revealing.is-quick .page-reveal { animation: page-reveal 800ms cubic-bezier(0.77, 0, 0.18, 1) 120ms both; }
+.is-revealing.is-quick .page-reveal::after { animation: page-reveal-flatten 800ms cubic-bezier(0.77, 0, 0.18, 1) 120ms both; }
+.page-cover {
+  position: fixed;
+  inset: 0;
+  z-index: 101;
+  background: #ada49b;
+  pointer-events: none;
+  visibility: hidden;
+  transform: translateY(calc(-100% - 10vh));
+}
+.page-cover::after {
+  content: "";
+  position: absolute;
+  left: -5%;
+  right: -5%;
+  top: 100%;
+  height: 0;
+  margin-top: -1px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M0 0H100Q50 200 0 0Z' fill='%23ada49b'/%3E%3C/svg%3E") no-repeat 0 0 / 100% 100%;
+}
+.is-leaving .page-cover {
+  visibility: visible;
+  pointer-events: auto;
+  animation: page-cover 650ms cubic-bezier(0.77, 0, 0.18, 1) both;
+}
+.is-leaving .page-cover::after { animation: page-cover-curve 650ms cubic-bezier(0.77, 0, 0.18, 1) both; }
+@keyframes page-cover {
+  from { transform: translateY(calc(-100% - 10vh)); }
+  to   { transform: translateY(0); }
+}
+@keyframes page-cover-curve {
+  0%, 25% { height: 0; }
+  45%, 70% { height: 9vh; }
+  100% { height: 0; }
+}
+
 /* Hold the home page's own load fades until the panel is mostly gone. */
 .is-revealing .hero > .hero-crosshair,
 .is-revealing .hero .hero-meta-row,
 .is-revealing .hero .hero-title,
-.is-revealing .hero .hero-intro-row { animation-delay: calc(var(--fade-at, 0s) + 3200ms); }
+.is-revealing .hero .hero-intro-row { animation-delay: calc(var(--fade-at, 0s) + var(--rv)); }
 .is-revealing .hero > .hero-crosshair,
 .is-revealing .hero .hero-meta-row { --fade-at: 150ms; }
 .is-revealing .hero .hero-title { --fade-at: 400ms; }
 .is-revealing .hero .hero-intro-row { --fade-at: 1100ms; }
-.is-revealing .hero .hero-rotator { animation-delay: calc(var(--rot-in, 0s) + 3200ms); }
-.is-revealing .cr-draw text { animation-delay: calc(var(--draw-delay, 0s) + 3200ms); }
+.is-revealing .hero .hero-rotator { animation-delay: calc(var(--rot-in, 0s) + var(--rv)); }
+.is-revealing .cr-draw text { animation-delay: calc(var(--draw-delay, 0s) + var(--rv)); }
 
 /* Loader on the panel: a fly buzzes along a faint guide line, the line
    fills behind it (with a couple of loading-style pauses), a fly swatter
@@ -262,7 +308,7 @@ p { margin: 0; }
    hide-on-scroll above keeps working once it has landed. */
 @keyframes header-drop { from { translate: 0 -100%; } to { translate: 0 0; } }
 .site-header { animation: header-drop 800ms cubic-bezier(0.22, 1, 0.36, 1) 150ms backwards; }
-.is-revealing .site-header { animation-delay: 3300ms; }
+.is-revealing .site-header { animation-delay: calc(var(--rv) + 100ms); }
 @media (prefers-reduced-motion: reduce) {
   .site-header { transition: none; animation: none; }
 }
@@ -636,8 +682,8 @@ p { margin: 0; }
   transform-origin: 60px 80px;
   animation: badge-head 260ms cubic-bezier(0.3, 1.6, 0.6, 1) 2550ms both;
 }
-.is-revealing .scroll-badge-arrow { animation-delay: 4800ms; }
-.is-revealing .scroll-badge-head { animation-delay: 5750ms; }
+.is-revealing .scroll-badge-arrow { animation-delay: calc(var(--rv) + 1600ms); }
+.is-revealing .scroll-badge-head { animation-delay: calc(var(--rv) + 2550ms); }
 .scroll-badge:hover .scroll-badge-text { animation-duration: 6s; }
 @keyframes badge-draw { to { stroke-dashoffset: 0; } }
 @keyframes badge-head { from { opacity: 0; transform: scale(0.3); } to { opacity: 1; transform: none; } }

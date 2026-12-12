@@ -35,7 +35,17 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
       // .page-reveal in global.css). Skipped for reduced motion.
       (function () {
         if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-        document.documentElement.classList.add('is-revealing', 'is-loading');
+        var html = document.documentElement;
+        html.classList.add('is-revealing', 'is-loading');
+        // Arrived by clicking a link on this site: quick reveal, no loader.
+        var quick = false;
+        try { quick = sessionStorage.getItem('dw-nav') === '1'; sessionStorage.removeItem('dw-nav'); } catch (e) {}
+        if (!quick && document.referrer) {
+          try { quick = new URL(document.referrer).origin === location.origin; } catch (e) {}
+        }
+        // Back/forward to a page of this site counts too.
+        try { if (!quick && performance.getEntriesByType('navigation')[0].type === 'back_forward') quick = true; } catch (e) {}
+        if (quick) html.classList.add('is-quick');
       })();
     </script>
     <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,300;0,400;0,700;0,900;1,300;1,400;1,700;1,900&family=Unbounded:wght@200;300&family=Cormorant+Garamond:wght@500&display=swap" rel="stylesheet" />
@@ -74,6 +84,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
         </svg>
       </div>
     </div>
+    <div class="page-cover" aria-hidden="true"></div>
     <div class="cursor-ring" aria-hidden="true"></div>
     <div class="cursor-dot" aria-hidden="true"></div>
     <Header active={active} />
@@ -91,6 +102,29 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
       document.documentElement.classList.remove('is-loading');
     }
   });
+
+  // Leaving for another page on this site: drop the cover over this one
+  // first, then go. (New tabs, downloads, same-page anchors and modified
+  // clicks go straight through.)
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const html = document.documentElement;
+    document.addEventListener('click', (e) => {
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      const a = (e.target as Element).closest?.('a[href]') as HTMLAnchorElement | null;
+      if (!a || (a.target && a.target !== '_self') || a.hasAttribute('download')) return;
+      const url = new URL(a.href, location.href);
+      if (url.origin !== location.origin || !/^https?:|^file:/.test(url.protocol)) return;
+      if (url.pathname === location.pathname && url.search === location.search) return; // anchors on this page
+      e.preventDefault();
+      if (html.classList.contains('is-leaving')) return;
+      html.classList.add('is-leaving');
+      try { sessionStorage.setItem('dw-nav', '1'); } catch {}
+      setTimeout(() => { location.href = url.href; }, 680);
+    });
+    // Coming back with the browser's back button can restore this page as it
+    // was left: lift the cover off again.
+    window.addEventListener('pageshow', (e) => { if (e.persisted) html.classList.remove('is-leaving'); });
+  }
 
   // Custom cursor (mouse/trackpad only): the dot tracks the pointer exactly,
   // the ring eases after it and catches up.
