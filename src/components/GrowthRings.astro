@@ -1,0 +1,197 @@
+---
+// "Growth rings" for the profile row of the home page (Hero.astro).
+// The row pins (sticky, inside .gr-pin) while the visitor scrolls through
+// it; tree rings grow outward from behind the photo, half tree cross-section,
+// half ripples on water. Scroll progress (0-1) drives everything and scrubs
+// both ways; window.dwRings.setProgress(p) can drive it directly.
+// 16 rings: one for each of Davy's 15+ years.
+// Lines of copy marked .gr-line[data-ring="n"] fade in once ring n is drawn.
+// Reduced motion: finished rings, no pinning.
+---
+<svg class="gr-svg" aria-hidden="true" fill="none"></svg>
+
+<script>
+  const svg = document.querySelector<SVGSVGElement>('.gr-svg');
+  const row = svg?.closest<HTMLElement>('.hero-intro-row');
+  const pin = row?.closest<HTMLElement>('.gr-pin');
+  const box = row?.querySelector<HTMLElement>('.headshot-box');
+  if (svg && row && pin && box) {
+    const NS = 'http://www.w3.org/2000/svg';
+    const RINGS = 16;
+    const DRAW_END = 0.8;     // rings finish drawing here; the last stretch is the ripple
+    const SPAN = 2.4;         // how many rings' worth of scroll each ring takes to draw
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+    const lines = [...row.querySelectorAll<HTMLElement>('.gr-line')];
+
+    // Seeded random, so the tree grows the same way on every visit.
+    let seed = 1615;
+    const rnd = () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
+    // Shared deformation (real rings echo each other), plus a little per ring.
+    const shared = [2, 3, 5].map((k) => ({ k, a: 0.006 + rnd() * 0.012, ph: rnd() * Math.PI * 2 }));
+    const own = Array.from({ length: RINGS + 1 }, () =>
+      [3, 4, 7].map((k) => ({ k, a: 0.003 + rnd() * 0.007, ph: rnd() * Math.PI * 2 })));
+    // Growth years: some fat, some lean.
+    const widths = Array.from({ length: RINGS }, () => 0.55 + rnd() * 0.95);
+    // Each ring starts drawing from its own point on the circle.
+    const starts = Array.from({ length: RINGS + 1 }, () => rnd() * Math.PI * 2);
+
+    // Ink for the oldest wood, easing to a soft blue-grey (the accent blue
+    // mixed into the taupe page) for the youngest ring, like water.
+    const INK = [38, 38, 38], WATER = [104, 140, 188];
+    const colorAt = (t: number) => `rgb(${INK.map((v, i) => Math.round(v + (WATER[i] - v) * t)).join(',')})`;
+
+    const rings: { el: SVGPathElement; r: number; done: boolean; age: number }[] = [];
+    for (let i = 0; i < RINGS; i++) {
+      const el = document.createElementNS(NS, 'path');
+      const t = i / (RINGS - 1);
+      el.setAttribute('pathLength', '1');
+      el.setAttribute('stroke', colorAt(t * t));
+      el.setAttribute('stroke-width', (1 + 0.5 * t).toFixed(2));
+      el.setAttribute('stroke-opacity', (0.95 - 0.2 * t).toFixed(2));
+      el.style.strokeDasharray = '1 1';
+      svg.appendChild(el);
+      rings.push({ el, r: 0, done: false, age: 9 });
+    }
+    const ripple = document.createElementNS(NS, 'path');
+    ripple.setAttribute('stroke', colorAt(1));
+    ripple.setAttribute('stroke-width', '1.25');
+    ripple.style.opacity = '0';
+    svg.appendChild(ripple);
+
+    let cx = 0, cy = 0, size = 0, rMax = 0, start = 0, range = 1;
+
+    const shape = (i: number, r: number, wob = 0, wph = 0) => {
+      const n = 120;
+      let d = '';
+      for (let j = 0; j <= n; j++) {
+        const th = starts[i] + (j / n) * Math.PI * 2;
+        let f = 1;
+        for (const s of shared) f += s.a * Math.sin(s.k * th + s.ph);
+        for (const s of own[i]) f += s.a * Math.sin(s.k * th + s.ph);
+        const rr = r * f + wob * Math.sin(3 * th + wph) + wob * 0.5 * Math.sin(5 * th - wph * 1.3);
+        const x = size / 2 + rr * Math.cos(th), y = size / 2 + rr * Math.sin(th);
+        d += (j ? 'L' : 'M') + x.toFixed(1) + ' ' + y.toFixed(1);
+      }
+      return d + 'Z';
+    };
+
+    const layout = () => {
+      const vw = document.documentElement.clientWidth, vh = window.innerHeight;
+      const small = vw <= 760;
+      pin.style.setProperty('--gr-range', small ? '80vh' : '140vh');
+      // Centre on the photo (layout position, ignoring its scroll transforms).
+      let x = 0, y = 0, n: HTMLElement | null = box;
+      while (n && n !== row) { x += n.offsetLeft; y += n.offsetTop; n = n.offsetParent as HTMLElement | null; }
+      cx = x + box.offsetWidth / 2; cy = y + box.offsetHeight / 2;
+      // Rings scale to the smaller side of the window; the first ones start
+      // just outside the photo frame where there's room.
+      rMax = Math.min(vw, vh) * (small ? 0.6 : 0.46);
+      const frame = box.parentElement!;
+      const rIn = Math.min(Math.hypot(frame.offsetWidth, frame.offsetHeight) / 2 + 12, rMax * 0.5);
+      size = Math.ceil(rMax * 3.4);
+      svg.setAttribute('viewBox', `0 0 ${size} ${size}`);
+      svg.style.width = svg.style.height = size + 'px';
+      svg.style.left = (cx - size / 2) + 'px';
+      svg.style.top = (cy - size / 2) + 'px';
+      const total = widths.reduce((a, b) => a + b, 0);
+      let r = rIn;
+      rings.forEach((g, i) => { r += (widths[i] / total) * (rMax - rIn) * (i ? 1 : 0.4); g.r = r; g.el.setAttribute('d', shape(i, r)); });
+      // Pin so the row sits in the middle of the window.
+      const top = Math.max(24, (vh - row.offsetHeight) / 2);
+      pin.style.setProperty('--gr-top', top + 'px');
+      const margin = parseFloat(getComputedStyle(row).marginTop) || 0;
+      start = pin.getBoundingClientRect().top + window.scrollY + margin - top;
+      range = Math.max(1, pin.offsetHeight - row.offsetHeight - margin);
+      dirty = true; kick();
+    };
+
+    // ---- Drawing --------------------------------------------------------------
+    let progress = 0, forced: number | null = null, dirty = true;
+    let visible = false, raf = 0, last = 0, lastScroll = -1e9, wobbleClock = 0;
+    const ease = (t: number) => t * t * (3 - 2 * t);
+
+    const frame = (now: number) => {
+      raf = 0;
+      const dt = Math.min(0.1, (now - (last || now)) / 1000); last = now;
+      const scrolling = now - lastScroll < 180;
+      if (scrolling) wobbleClock += dt; // the wobble only lives while scrolling
+      const p = reduce.matches ? 1 : forced ?? Math.min(1, Math.max(0, (window.scrollY - start) / range));
+      const changed = dirty || p !== progress;
+      progress = p; dirty = false;
+      const q = Math.min(1, p / DRAW_END) * (RINGS - 1 + SPAN);
+      let wobbling = false;
+      rings.forEach((g, i) => {
+        const local = Math.min(1, Math.max(0, (q - i) / SPAN));
+        if (changed) g.el.style.strokeDashoffset = (1 - ease(local)).toFixed(4);
+        const done = local >= 1;
+        if (done && !g.done && !reduce.matches) g.age = 0;   // just closed: settle like a ripple
+        if (!done) g.age = 9;
+        g.done = done;
+        if (g.age < 1.6) {
+          if (scrolling) g.age += dt;
+          const amp = 3.2 * Math.exp(-g.age / 0.4);
+          g.el.setAttribute('d', shape(i, g.r, amp * Math.sin(g.age * 15), g.age * 5 + i));
+          if (g.age >= 1.6) g.el.setAttribute('d', shape(i, g.r));
+          wobbling = true;
+        }
+      });
+      // Copy that waits for a ring.
+      for (const l of lines) l.classList.toggle('is-in', reduce.matches || rings[(Number(l.dataset.ring) || 1) - 1]?.done);
+      // The outer ring keeps going as one soft ripple and fades.
+      const rp = reduce.matches ? 0 : Math.max(0, (p - DRAW_END + 0.04) / (1 - DRAW_END + 0.04));
+      if (rp > 0 && rp < 1) {
+        const outer = rings[RINGS - 1];
+        ripple.setAttribute('d', shape(RINGS, outer.r * (1 + 0.65 * Math.sin((rp * Math.PI) / 2))));
+        ripple.style.opacity = (Math.sin(Math.min(1, rp * 3) * Math.PI / 2) * (1 - rp) * 0.9).toFixed(3);
+      } else ripple.style.opacity = '0';
+      // The finished rings themselves soften a touch as the ripple leaves.
+      svg.style.opacity = (1 - 0.35 * ease(rp)).toFixed(3);
+      if (visible && wobbling) raf = requestAnimationFrame(frame);
+    };
+    const kick = () => { if (visible && !raf) raf = requestAnimationFrame(frame); };
+
+    window.addEventListener('scroll', () => { lastScroll = performance.now(); kick(); }, { passive: true });
+    new IntersectionObserver((es) => {
+      visible = es.some((e) => e.isIntersecting);
+      if (visible) { dirty = true; kick(); }
+    }, { rootMargin: '25% 0px' }).observe(pin);
+    window.addEventListener('resize', layout);
+    reduce.addEventListener?.('change', layout);
+    document.fonts?.ready.then(layout);
+    window.addEventListener('load', layout);
+    layout();
+
+    (window as any).dwRings = {
+      setProgress(p: number | null) { forced = p == null ? null : Math.min(1, Math.max(0, +p)); lastScroll = performance.now(); dirty = true; visible = true; kick(); },
+      get progress() { return progress; },
+    };
+  }
+</script>
+
+<style is:global>
+  /* The pin: the profile row sticks in the middle of the window for
+     --gr-range of scrolling while the rings grow. */
+  .gr-pin::after { content: ""; display: block; height: var(--gr-range, 140vh); }
+  .gr-pin > .hero-intro-row { position: sticky; top: var(--gr-top, 120px); }
+  .hero-intro-row > :not(.gr-svg) { position: relative; z-index: 1; }
+  .gr-svg {
+    position: absolute;
+    z-index: 0;
+    pointer-events: none;
+    overflow: visible;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .gr-line { opacity: 0; transition: opacity 700ms cubic-bezier(0.2, 0, 0.2, 1); }
+  .gr-line.is-in { opacity: 1; }
+  @media (max-width: 760px) {
+    /* Text above the rings, with room for them to grow clear of it. */
+    .gr-pin .hero-copy { order: -1; }
+    .gr-pin > .hero-intro-row { row-gap: clamp(64px, 26vw, 110px); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .gr-pin::after { display: none; }
+    .gr-pin > .hero-intro-row { position: relative; top: auto; }
+    .gr-line { opacity: 1; transition: none; }
+  }
+</style>

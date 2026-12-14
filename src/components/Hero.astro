@@ -2,7 +2,11 @@
 import topoMaskSvg from '../assets/topo-mask.svg?raw';
 import settings from '../data/settings.json';
 import LocationMaps from './LocationMaps.astro';
+import GrowthRings from './GrowthRings.astro';
 const h = settings.hero;
+// The intro's sentences: the first shows as the row scrolls in, the next ones
+// wait for the growth rings (ring 10, then 14).
+const introLines: string[] = (h.intro || '').split(/(?<=[.!?])\s+/).filter(Boolean);
 // Second title line cycles through these words. The first is the one search
 // engines and screen readers get; the rest are decorative.
 const words = (h.rotatingWords?.filter(Boolean).length ? h.rotatingWords.filter(Boolean) : [h.headline]) as string[];
@@ -89,7 +93,8 @@ const intervalMs = Math.max(1, Number(h.rotateSeconds) || 4) * 1000;
         <img class="topo-src" src="/images/topo.svg" alt="" hidden loading="lazy" />
       </span>
     </h1>
-    <div class="hero-intro-row">
+    <div class="gr-pin"><div class="hero-intro-row">
+      <GrowthRings />
       <div class="headshot-frame">
         <div class="headshot-meta"><span>FIG. 01</span><span>DW</span></div>
         <div class="headshot-box">
@@ -109,7 +114,7 @@ const intervalMs = Math.max(1, Number(h.rotateSeconds) || 4) * 1000;
         </svg>
       </a>
       <div class="hero-copy">
-        <p class="hero-intro-p">{h.intro}</p>
+        <p class="hero-intro-p">{introLines.map((t, i) => i === 0 ? t : <> <span class="gr-line" data-ring={i === 1 ? 10 : 14}>{t}</span></>)}</p>
         {h.stats?.length > 0 && (
           <div class="hero-stats">
             {h.stats.map((s) => (
@@ -127,7 +132,7 @@ const intervalMs = Math.max(1, Number(h.rotateSeconds) || 4) * 1000;
           <h2 class="hero-h2">{h.secondary}</h2>
         </div>
       )}
-    </div>
+    </div></div>
   </div>
 </section>
 
@@ -270,7 +275,7 @@ const intervalMs = Math.max(1, Number(h.rotateSeconds) || 4) * 1000;
         intro.style.setProperty('--fly', (p * p * (3 - 2 * p)).toFixed(3));
         // Parallax: the photo also runs ahead of the page, moving up at 120%
         // speed the whole time, so it never stops (lined up with the text at p = 1).
-        intro.style.setProperty('--drift', `${((to - window.scrollY) * 0.2).toFixed(1)}px`);
+        intro.style.setProperty('--drift', `${(Math.max(0, to - window.scrollY) * 0.2).toFixed(1)}px`); // still once settled (the row pins)
       };
       window.addEventListener('scroll', () => {
         if (!inkQueued) { inkQueued = true; requestAnimationFrame(ink); }
