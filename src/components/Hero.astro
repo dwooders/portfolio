@@ -2,11 +2,11 @@
 import topoMaskSvg from '../assets/topo-mask.svg?raw';
 import settings from '../data/settings.json';
 import LocationMaps from './LocationMaps.astro';
-import GrowthRings from './GrowthRings.astro';
+import CurrentReeds from './CurrentReeds.astro';
 const h = settings.hero;
-// The intro's sentences: the first shows as the row scrolls in, the next ones
-// wait for the growth rings (ring 10, then 14).
-const introLines: string[] = (h.intro || '').split(/(?<=[.!?])\s+/).filter(Boolean);
+// The intro, word by word: each word lights up as the current in the reeds
+// below passes beneath it (CurrentReeds.astro).
+const introWords: string[] = (h.intro || '').split(/\s+/).filter(Boolean);
 // Second title line cycles through these words. The first is the one search
 // engines and screen readers get; the rest are decorative.
 const words = (h.rotatingWords?.filter(Boolean).length ? h.rotatingWords.filter(Boolean) : [h.headline]) as string[];
@@ -93,8 +93,8 @@ const intervalMs = Math.max(1, Number(h.rotateSeconds) || 4) * 1000;
         <img class="topo-src" src="/images/topo.svg" alt="" hidden loading="lazy" />
       </span>
     </h1>
-    <div class="gr-pin"><div class="hero-intro-row">
-      <GrowthRings />
+    <div class="reeds-pin"><div class="hero-intro-row">
+      <CurrentReeds />
       <div class="headshot-frame">
         <div class="headshot-meta"><span>FIG. 01</span><span>DW</span></div>
         <div class="headshot-box">
@@ -114,7 +114,7 @@ const intervalMs = Math.max(1, Number(h.rotateSeconds) || 4) * 1000;
         </svg>
       </a>
       <div class="hero-copy">
-        <p class="hero-intro-p">{introLines.map((t, i) => i === 0 ? t : <> <span class="gr-line" data-ring={i === 1 ? 10 : 14}>{t}</span></>)}</p>
+        <p class="hero-intro-p">{introWords.map((w, i) => <>{i > 0 && ' '}<span class="reed-word">{w}</span></>)}</p>
         {h.stats?.length > 0 && (
           <div class="hero-stats">
             {h.stats.map((s) => (
