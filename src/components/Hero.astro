@@ -194,8 +194,12 @@ const intervalMs = Math.max(1, Number(h.rotateSeconds) || 4) * 1000;
       if (words.length > 1 && !reduce.matches) timer = window.setInterval(step, Number(rot.dataset.interval) || 2500);
     };
     // Words start cycling once the rotator has faded in (see --rot-in).
-    const firstIn = (Number(rot.dataset.rotIn) || 0) + 900 + (document.documentElement.classList.contains('is-revealing') ? (document.documentElement.classList.contains('is-quick') ? 500 : 3200) : 0);
-    window.setTimeout(start, Math.max(0, firstIn - performance.now()));
+    // (After the loader opens on a first visit; see --rv in global.css.)
+    const rootCl = document.documentElement.classList;
+    const startAfter = (from: number, rv: number) =>
+      window.setTimeout(start, Math.max(0, from + rv + (Number(rot.dataset.rotIn) || 0) + 900 - performance.now()));
+    if (rootCl.contains('is-gathering')) document.addEventListener('dw:revealed', () => startAfter(performance.now(), 350), { once: true });
+    else startAfter(0, rootCl.contains('is-quick') ? 500 : 0);
     reduce.addEventListener?.('change', start);
     document.addEventListener('visibilitychange', () => (document.hidden ? window.clearInterval(timer) : start()));
 
