@@ -1,7 +1,7 @@
 ---
 // "Confluence" page loader (first visits only; Base.astro adds html.is-gathering).
-// A river line flows in from the left and a woods line grows in from the right,
-// sprouting branches and roots. Their length follows real loading progress
+// Two branching woods lines grow in, one from each side, sprouting branches.
+// Their length follows real loading progress
 // (document, fonts, above-the-fold images). When everything has loaded they meet
 // in the middle, send out one ripple, fade, and the page opens from that point.
 // On narrow portrait screens the lines run from the top and the bottom instead.
@@ -13,7 +13,8 @@
   <svg class="cf-svg" width="100%" height="100%" fill="none">
     <path class="cf-line cf-river" />
     <path class="cf-line cf-woods" />
-    <path class="cf-line cf-branches" />
+    <path class="cf-line cf-branches cf-branches-l" />
+    <path class="cf-line cf-branches cf-branches-r" />
     <circle class="cf-ripple" r="0" />
   </svg>
   <p class="cf-caption">gathering…</p>
@@ -30,7 +31,8 @@
   var svg = el.querySelector('.cf-svg');
   var river = el.querySelector('.cf-river');
   var woods = el.querySelector('.cf-woods');
-  var twigs = el.querySelector('.cf-branches');
+  var twigsL = el.querySelector('.cf-branches-l');
+  var twigsR = el.querySelector('.cf-branches-r');
   var ripple = el.querySelector('.cf-ripple');
   var caption = el.querySelector('.cf-caption');
 
@@ -118,21 +120,15 @@
   var seed = 7;
   function rnd() { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; }
 
-  var W = 0, H = 0, vert = false, half = 0, amp = 0, branches = [];
-  function layout() {
-    W = window.innerWidth; H = window.innerHeight;
-    vert = W < 700 && H > W;
-    half = (vert ? H : W) / 2;
-    amp = Math.max(6, Math.min(14, (vert ? W : H) * 0.018));
-    svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
-    ripple.setAttribute('cx', W / 2); ripple.setAttribute('cy', H / 2);
-    // Branches along the woods line, every 40-75px, alternating sides with
-    // the odd repeat; some fork into a twig.
-    seed = 7; branches = [];
+  var W = 0, H = 0, vert = false, half = 0, amp = 0, branchesL = [], branchesR = [];
+  // Branches along a line, every 40-75px, alternating sides with the odd
+  // repeat; some fork into a twig. Each line gets its own seed.
+  function grow(sd) {
+    seed = sd; var out = [];
     var s = 34 + rnd() * 30, side = 1;
     while (s < half - 40) {
       if (rnd() > 0.25) side = -side;
-      branches.push({
+      out.push({
         s: s, side: side,
         len: 9 + rnd() * 16,
         ang: (28 + rnd() * 30) * Math.PI / 180,
@@ -141,6 +137,16 @@
       });
       s += 40 + rnd() * 35;
     }
+    return out;
+  }
+  function layout() {
+    W = window.innerWidth; H = window.innerHeight;
+    vert = W < 700 && H > W;
+    half = (vert ? H : W) / 2;
+    amp = Math.max(6, Math.min(14, (vert ? W : H) * 0.018));
+    svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+    ripple.setAttribute('cx', W / 2); ripple.setAttribute('cy', H / 2);
+    branchesL = grow(23); branchesR = grow(7);
   }
   layout();
   window.addEventListener('resize', layout);
@@ -149,11 +155,13 @@
   // middle, so the two lines meet cleanly.
   function env(s) { var u = Math.min(1, s / half); return Math.pow(Math.sin(Math.PI * u), 0.85); }
   var TAU = Math.PI * 2;
+  // The left line now grows like the right one (slow, knotty, branching),
+  // just with its own phases so the two aren't mirror images.
   function riverOff(s, t) {
-    return amp * env(s) * (
-      0.62 * Math.sin(s * TAU / 260 - t * 1.5) +
-      0.28 * Math.sin(s * TAU / 120 + t * 1.05 + 1.3) +
-      0.10 * Math.sin(s * TAU / 53 - t * 2.4));
+    return amp * 0.95 * env(s) * (
+      0.55 * Math.sin(s * TAU / 320 + 2.6 + Math.sin(t * 0.2 + 1.1) * 0.6) +
+      0.30 * Math.sin(s * TAU / 103 + 0.7 + t * 0.16) +
+      0.15 * Math.sin(s * TAU / 41 + 1.9));
   }
   function woodsOff(s, t) {
     return amp * 0.95 * env(s) * (
@@ -176,17 +184,17 @@
     }
     return d;
   }
-  function branchPaths(len, t) {
+  function branchPaths(branches, fromEnd, offFn, len, t) {
     var d = '';
     for (var i = 0; i < branches.length; i++) {
       var b = branches[i];
       var g = easeOut(Math.max(0, Math.min(1, (len - b.s) / 46)));
       if (g <= 0) continue;
-      var base = pt(true, b.s, woodsOff(b.s, t));
+      var base = pt(fromEnd, b.s, offFn(b.s, t));
       // Grow forward (towards the middle) and out to one side, with a slow sway.
       var sway = Math.sin(t * 0.6 + b.s * 0.05) * 0.06;
       var a = b.ang + sway;
-      var fwd = vert ? [0, -1] : [-1, 0];
+      var fwd = fromEnd ? (vert ? [0, -1] : [-1, 0]) : (vert ? [0, 1] : [1, 0]);
       var perp = vert ? [1, 0] : [0, 1];
       var dir = [fwd[0] * Math.cos(a) + perp[0] * b.side * Math.sin(a), fwd[1] * Math.cos(a) + perp[1] * b.side * Math.sin(a)];
       var L = b.len * g;
@@ -226,7 +234,8 @@
     var len = shown * half;
     river.setAttribute('d', pathOf(false, len, riverOff, t));
     woods.setAttribute('d', pathOf(true, len, woodsOff, t));
-    twigs.setAttribute('d', branchPaths(len, t));
+    twigsL.setAttribute('d', branchPaths(branchesL, false, riverOff, len, t));
+    twigsR.setAttribute('d', branchPaths(branchesR, true, woodsOff, len, t));
 
     if (metAt) {
       var e = now - metAt;
@@ -272,7 +281,7 @@
     stroke-linejoin: round;
     opacity: var(--cf-lines, 1);
   }
-  .cf-woods { stroke-width: 1.35; }
+  .cf-river, .cf-woods { stroke-width: 1.35; }
   .cf-branches { stroke-width: 1; }
   .cf-ripple { fill: none; stroke: #262626; stroke-width: 1.1; opacity: 0; }
   .cf-caption {
