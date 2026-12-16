@@ -5,7 +5,7 @@ const { entry, index } = Astro.props;
 const d = entry.data;
 const fig = String(index + 1).padStart(2, '0');
 ---
-<a href={`/work/${entry.id}/`} class="cs-card">
+<a href={`/work/${entry.id}/`} class="cs-card" data-tilt>
   <div class="cs-card-head">
     <div>
       <div class="cs-fig">FIG. {fig}</div>

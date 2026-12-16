@@ -120,6 +120,45 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
         window.addEventListener('scroll', function () { if (px > -1e4) { aim(); kick(); } }, { passive: true });
       });
     </script>
+    <script is:inline>
+      // Card tilt ([data-tilt]): on hover the card tips towards the pointer
+      // (up to 7 degrees) on a soft spring, with a faint sheen under the
+      // pointer, and settles flat when the pointer leaves.
+      // Fine pointers only; reduced motion keeps cards flat.
+      document.addEventListener('DOMContentLoaded', function () {
+        if (!matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+        if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        var MAX = 7;
+        [].forEach.call(document.querySelectorAll('[data-tilt]'), function (el) {
+          var t = { rx: 0, ry: 0, g: 0 }, c = { rx: 0, ry: 0, g: 0 }, v = { rx: 0, ry: 0, g: 0 };
+          var gx = 50, gy = 50, running = false, last = 0;
+          function step(now) {
+            var dt = Math.min(0.05, (now - last) / 1000); last = now;
+            var k = 120, d = 2 * Math.sqrt(k) * 0.8, busy = false;
+            for (var key in t) {
+              v[key] += (k * (t[key] - c[key]) - d * v[key]) * dt; c[key] += v[key] * dt;
+              if (Math.abs(t[key] - c[key]) + Math.abs(v[key]) > 0.002) busy = true;
+            }
+            el.style.setProperty('--rx', c.rx.toFixed(3) + 'deg');
+            el.style.setProperty('--ry', c.ry.toFixed(3) + 'deg');
+            el.style.setProperty('--glare', Math.max(0, c.g).toFixed(3));
+            el.style.setProperty('--gx', gx.toFixed(1) + '%');
+            el.style.setProperty('--gy', gy.toFixed(1) + '%');
+            if (busy) requestAnimationFrame(step); else running = false;
+          }
+          function kick() { if (!running) { running = true; last = performance.now(); requestAnimationFrame(step); } }
+          el.addEventListener('pointermove', function (e) {
+            if (e.pointerType !== 'mouse') return;
+            var r = el.getBoundingClientRect();
+            var nx = (e.clientX - r.left) / r.width - 0.5, ny = (e.clientY - r.top) / r.height - 0.5;
+            t.ry = nx * 2 * MAX; t.rx = -ny * 2 * MAX; t.g = 1;
+            gx = (nx + 0.5) * 100; gy = (ny + 0.5) * 100;
+            kick();
+          });
+          el.addEventListener('pointerleave', function () { t.rx = 0; t.ry = 0; t.g = 0; kick(); });
+        });
+      });
+    </script>
   </body>
 </html>
 <script>
