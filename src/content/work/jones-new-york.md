@@ -11,7 +11,7 @@ thumbnail: https://cdn.prod.website-files.com/60e0cd74c44479cb68b7d657/61882b849
 cover: https://cdn.prod.website-files.com/60e0cd74c44479cb68b7d657/61e6e01409a1737b7b93cbc3_work_hero_jny.jpg
 featured: true
 order: 37
-featuredOrder: 3
+featuredOrder: 5
 gallery:
   - image: https://cdn.prod.website-files.com/60e0cd74c44479cb68b7d657/62bc3872e899f3d43bae2b79_jny_empowerment.jpg
   - image: https://cdn.prod.website-files.com/60e0cd74c44479cb68b7d657/62910373828bfbc312932869_1920x1080_jny2.png

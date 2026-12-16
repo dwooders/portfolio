@@ -11,7 +11,7 @@ thumbnail: https://cdn.prod.website-files.com/60e0cd74c44479cb68b7d657/61882ad79
 cover: https://cdn.prod.website-files.com/60e0cd74c44479cb68b7d657/61898865bfa0eb744e6f1198_work_hero_ash_footwear.jpg
 featured: true
 order: 21
-featuredOrder: 7
+featuredOrder: 9
 videos:
   - title: "Campaign video"
     url: https://player.vimeo.com/video/496680042

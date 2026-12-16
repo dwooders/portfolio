@@ -11,7 +11,7 @@ thumbnail: https://cdn.prod.website-files.com/60e0cd74c44479cb68b7d657/618827119
 cover: https://cdn.prod.website-files.com/60e0cd74c44479cb68b7d657/61897bb1b552d4b8ab4bd5e6_work_hero_indigord.jpg
 featured: true
 order: 38
-featuredOrder: 8
+featuredOrder: 10
 videos:
   - title: "Lookbook campaign"
     url: https://player.vimeo.com/video/317704153

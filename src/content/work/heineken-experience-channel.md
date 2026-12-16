@@ -8,8 +8,9 @@ tags:
   - "Website"
   - "UX/UI"
   - "Interactive"
-featured: false
-order: 3
+featured: true
+order: 4
+featuredOrder: 3
 ---
 
 ### The challenge
