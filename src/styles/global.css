@@ -162,6 +162,9 @@ p { margin: 0; }
 }
 /* ...and grows 16px, springing back when the pointer leaves the link. */
 .has-cursor.cursor-hover .cursor-ring { background: #fff; width: 66px; height: 66px; }
+/* Over the nav links the ring stays an outline, so the pink hover colour
+   isn't inverted (to green) by the "difference" blend. */
+.has-cursor.cursor-hover:has(.nav-link:hover) .cursor-ring { background: transparent; }
 /* ...and the dot gives way to the normal pointing hand. */
 .has-cursor.cursor-hover, .has-cursor.cursor-hover * { cursor: pointer !important; }
 .has-cursor.cursor-on.cursor-hover .cursor-dot { opacity: 0; }
@@ -210,6 +213,8 @@ p { margin: 0; }
 }
 .header-logo {
   display: inline-flex;
+  transform-origin: 0% 50%; /* swells out from its left edge (magnetic, Base.astro) */
+  will-change: transform;
   align-items: baseline;
   gap: 0.4em;
   white-space: nowrap;
@@ -226,17 +231,20 @@ p { margin: 0; }
 .header-nav { display: flex; gap: 40px; }
 .nav-link {
   white-space: nowrap;
-  font-size: 13px;
-  font-weight: 400;
+  font-size: 14px;
+  font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: #fff;
   transition: color 200ms var(--ease);
 }
+.header-cta-label { display: inline-block; will-change: transform; }
 .nav-link.is-active { color: var(--accent); }
 .nav-link:hover,
 .nav-link:focus-visible { color: #ff4fa3; } /* hot pink, high contrast on the black nav */
 .header-cta {
+  display: inline-block;
+  will-change: transform;
   white-space: nowrap;
   font-size: 13px;
   font-weight: 700;
@@ -1357,7 +1365,7 @@ img { max-width: 100%; }
 /* ---- Narrow tablet: tighter nav; the Contact link stands in for the CTA ---- */
 @media (max-width: 960px) {
   .header-nav { gap: 20px; }
-  .nav-link { font-size: 12px; letter-spacing: 0.1em; }
+  .nav-link { font-size: 13px; letter-spacing: 0.1em; }
   .header-cta { display: none; }
 }
 
@@ -1367,7 +1375,7 @@ img { max-width: 100%; }
   .header-inner { padding: 0 20px; gap: 16px; }
   .header-logo { font-size: 15px; }
   .header-nav { gap: 14px; }
-  .nav-link { font-size: 11px; letter-spacing: 0.06em; }
+  .nav-link { font-size: 12px; letter-spacing: 0.06em; }
   .header-cta { padding: 8px 12px; font-size: 11px; }
   .hero { padding-top: 64px; }
   .hero-crosshair { display: none; }

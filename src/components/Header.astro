@@ -11,7 +11,7 @@ const links = [
 ---
 <header class="site-header">
   <div class="header-inner">
-    <a href="/" class="header-logo" aria-label="Davy Woodward, home">
+    <a href="/" class="header-logo" aria-label="Davy Woodward, home" data-magnet="0.3" data-magnet-reach="60" data-magnet-scale="1.12">
       <span class="logo-bold">{settings.logoBold}</span>
       <span class="logo-light">{settings.logoLight}</span>
     </a>
@@ -20,7 +20,7 @@ const links = [
         <a href={l.href} class:list={['nav-link', { 'is-active': l.id === active }]} data-nav={l.id}>{l.label}</a>
       ))}
     </nav>
-    <a href="/#contact" class="header-cta">{settings.headerCta}</a>
+    <a href="/#contact" class="header-cta" data-magnet="0.35" data-magnet-reach="70"><span class="header-cta-label" data-magnet-inner="0.25">{settings.headerCta}</span></a>
   </div>
 </header>
 

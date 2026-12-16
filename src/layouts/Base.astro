@@ -59,6 +59,67 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <div class="cursor-dot" aria-hidden="true"></div>
     <Header active={active} />
     <slot />
+    <script is:inline>
+      // Magnetic elements ([data-magnet="pull"]): within reach of the pointer
+      // they lean towards it on a soft spring and, with data-magnet-scale,
+      // swell a little; a [data-magnet-inner] child leans a bit further.
+      // Fine pointers only; reduced motion keeps them still.
+      document.addEventListener('DOMContentLoaded', function () {
+        var els = [].slice.call(document.querySelectorAll('[data-magnet]'));
+        if (!els.length) return;
+        if (!matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+        if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        var items = els.map(function (el) {
+          return {
+            el: el, inner: el.querySelector('[data-magnet-inner]'),
+            pull: parseFloat(el.getAttribute('data-magnet')) || 0.35,
+            reach: parseFloat(el.getAttribute('data-magnet-reach')) || 80,
+            scale: parseFloat(el.getAttribute('data-magnet-scale')) || 1,
+            innerPull: 0,
+            tx: 0, ty: 0, ts: 1, x: 0, y: 0, s: 1, vx: 0, vy: 0, vs: 0
+          };
+        });
+        items.forEach(function (it) { if (it.inner) it.innerPull = parseFloat(it.inner.getAttribute('data-magnet-inner')) || 0.2; });
+        var running = false, last = 0, px = -1e4, py = -1e4;
+        function aim() {
+          items.forEach(function (it) {
+            var r = it.el.getBoundingClientRect();
+            // Resting box: take out the current offset and the scale about the transform origin.
+            var o = getComputedStyle(it.el).transformOrigin.split(' ');
+            var ox = parseFloat(o[0]) || 0, oy = parseFloat(o[1]) || 0;
+            var w = r.width / it.s, h = r.height / it.s;
+            var cx = r.left - it.x - ox * (1 - it.s) + w / 2, cy = r.top - it.y - oy * (1 - it.s) + h / 2;
+            // Distance from the element's edge, so wide text reacts along its length.
+            var ex = Math.max(0, Math.abs(px - cx) - w / 2), ey = Math.max(0, Math.abs(py - cy) - h / 2);
+            var d = Math.hypot(ex, ey);
+            if (d < it.reach) {
+              var f = 1 - d / it.reach, ease = f * f * (3 - 2 * f);
+              it.tx = (px - cx) * it.pull * (0.55 + 0.45 * ease);
+              it.ty = (py - cy) * it.pull * (0.55 + 0.45 * ease);
+              it.ts = 1 + (it.scale - 1) * ease;
+              it.el.classList.add('is-near');
+            } else { it.tx = 0; it.ty = 0; it.ts = 1; it.el.classList.remove('is-near'); }
+          });
+        }
+        function kick() { if (!running) { running = true; last = performance.now(); requestAnimationFrame(step); } }
+        function step(now) {
+          var dt = Math.min(0.05, (now - last) / 1000); last = now;
+          var k = 170, c = 2 * Math.sqrt(k) * 0.62, busy = false;
+          items.forEach(function (it) {
+            it.vx += (k * (it.tx - it.x) - c * it.vx) * dt; it.x += it.vx * dt;
+            it.vy += (k * (it.ty - it.y) - c * it.vy) * dt; it.y += it.vy * dt;
+            it.vs += (k * (it.ts - it.s) - c * it.vs) * dt; it.s += it.vs * dt;
+            it.el.style.transform = 'translate3d(' + it.x.toFixed(2) + 'px,' + it.y.toFixed(2) + 'px,0) scale(' + it.s.toFixed(4) + ')';
+            if (it.inner) it.inner.style.transform = 'translate3d(' + (it.x * it.innerPull).toFixed(2) + 'px,' + (it.y * it.innerPull).toFixed(2) + 'px,0)';
+            if (Math.abs(it.tx - it.x) + Math.abs(it.ty - it.y) + Math.abs(it.vx) + Math.abs(it.vy) > 0.1 || Math.abs(it.ts - it.s) + Math.abs(it.vs) > 0.0005) busy = true;
+          });
+          if (busy) requestAnimationFrame(step); else running = false;
+        }
+        window.addEventListener('pointermove', function (e) { px = e.clientX; py = e.clientY; aim(); kick(); }, { passive: true });
+        document.addEventListener('pointerleave', function () { px = py = -1e4; aim(); kick(); });
+        window.addEventListener('scroll', function () { if (px > -1e4) { aim(); kick(); } }, { passive: true });
+      });
+    </script>
   </body>
 </html>
 <script>
