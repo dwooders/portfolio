@@ -39,7 +39,7 @@ const tel = c.phone ? 'tel:+1' + c.phone.replace(/\D/g, '') : '';
     </div>
     <div class="ct-footer">
       <span>{settings.footer.left} · {new Date().getFullYear()}</span>
-      <span class="hide-sm">{settings.footer.center}</span>
+      {settings.footer.center && <span class="hide-sm">{settings.footer.center}</span>}
       <span>{settings.footer.right}</span>
     </div>
   </div>

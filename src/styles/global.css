@@ -486,7 +486,7 @@ p { margin: 0; }
 }
 .hero-intro-row {
   display: grid;
-  grid-template-columns: 200px auto 1fr; /* photo, scroll badge, text */
+  grid-template-columns: 200px auto minmax(0, 560px) auto; /* photo, scroll badge, text, Reach Out */
   column-gap: 48px;
   row-gap: 60px;
   margin-top: clamp(24px, 3.5vw, 48px);
@@ -585,6 +585,50 @@ p { margin: 0; }
   gap: 32px;
   padding-top: 8px;
   max-width: 560px;
+}
+/* "Reach Out": a black, magnetic disc to the right of the bio. */
+.reach-wrap {
+  padding-top: 8px;
+  padding-left: clamp(0px, 2vw, 32px);
+  opacity: calc(0.28 + 0.72 * var(--ink, 1));
+  transform: translateY(calc((1 - var(--fly, 1)) * 75px));
+}
+.magnet-btn {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 136px;
+  height: 136px;
+  border-radius: 50%;
+  background: #262626;
+  color: #fff;
+  overflow: hidden;
+  text-decoration: none;
+  font-family: var(--font);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  will-change: transform;
+  isolation: isolate;
+}
+.magnet-label { position: relative; z-index: 1; white-space: nowrap; will-change: transform; }
+/* Hover: the site blue wells up from the bottom of the disc. */
+.magnet-fill {
+  position: absolute;
+  left: -10%; right: -10%; top: 0; bottom: 0;
+  background: var(--accent);
+  border-radius: 50% 50% 0 0 / 40% 40% 0 0;
+  transform: translateY(101%);
+  transition: transform 520ms cubic-bezier(0.77, 0, 0.18, 1), border-radius 520ms cubic-bezier(0.77, 0, 0.18, 1);
+}
+.magnet-btn:hover .magnet-fill,
+.magnet-btn:focus-visible .magnet-fill { transform: translateY(0); border-radius: 0; }
+.has-cursor:has(.magnet-btn:hover) .cursor-ring { opacity: 0; } /* the button is its own hover state */
+.magnet-btn:focus-visible { outline: 2px solid #262626; outline-offset: 4px; }
+@media (prefers-reduced-motion: reduce) {
+  .reach-wrap { opacity: 1; transform: none; }
+  .magnet-fill { transition: none; }
 }
 .hero-intro-p {
   font-size: clamp(16px, 1.25vw, 18px);
@@ -1306,6 +1350,8 @@ img { max-width: 100%; }
   .ct-h2 { font-size: 18vw; }
   .ct-grid { grid-template-columns: 1fr 1fr; }
   .case-h1 { font-size: 96px; }
+  .hero-intro-row { grid-template-columns: 200px auto minmax(0, 1fr); }
+  .reach-wrap { grid-column: 3; padding: 0; margin-top: -32px; }
 }
 
 /* ---- Narrow tablet: tighter nav; the Contact link stands in for the CTA ---- */
@@ -1330,6 +1376,8 @@ img { max-width: 100%; }
   .hide-sm { display: none; }
   .hero-intro-row { grid-template-columns: 1fr; row-gap: 28px; }
   .scroll-badge { display: none; }
+  .reach-wrap { grid-column: auto; padding: 0; margin-top: 0; }
+  .magnet-btn { width: 112px; height: 112px; font-size: 11px; }
   .headshot-frame { max-width: 220px; }
   .hero-stats { grid-template-columns: 1fr 1fr; }
   .marquee-tok, .marquee-x { font-size: 16px; }

@@ -122,6 +122,12 @@ const intervalMs = Math.max(1, Number(h.rotateSeconds) || 4) * 1000;
         )}
         {h.reelUrl && <a class="cs-index-link hero-reel" href={h.reelUrl} target="_blank" rel="noopener">Watch reel ↗</a>}
       </div>
+      <div class="reach-wrap">
+        <a class="magnet-btn" href="#contact" data-magnet>
+          <span class="magnet-fill" aria-hidden="true"></span>
+          <span class="magnet-label">Reach Out</span>
+        </a>
+      </div>
       {h.secondary && (
         <div class="hero-secondary">
           <h2 class="hero-h2">{h.secondary}</h2>
@@ -130,6 +136,43 @@ const intervalMs = Math.max(1, Number(h.rotateSeconds) || 4) * 1000;
     </div>
   </div>
 </section>
+
+<script is:inline>
+  // Magnetic "Reach Out" button: within reach of the pointer it leans towards
+  // it (the label leans a little further), and springs back when the pointer
+  // leaves. Fine pointers only; reduced motion keeps it still.
+  document.addEventListener('DOMContentLoaded', function () {
+    var btn = document.querySelector('[data-magnet]');
+    if (!btn) return;
+    if (!matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var label = btn.querySelector('.magnet-label');
+    var REACH = 90, PULL = 0.38, LABEL = 0.22;
+    var tx = 0, ty = 0, x = 0, y = 0, vx = 0, vy = 0, running = false, last = 0;
+    function onMove(e) {
+      var r = btn.getBoundingClientRect();
+      var cx = r.left + r.width / 2 - x, cy = r.top + r.height / 2 - y; // resting centre
+      var dx = e.clientX - cx, dy = e.clientY - cy;
+      var reach = Math.max(r.width, r.height) / 2 + REACH;
+      var d = Math.hypot(dx, dy);
+      if (d < reach) { var f = 1 - Math.pow(d / reach, 2) * 0.35; tx = dx * PULL * f; ty = dy * PULL * f; btn.classList.add('is-near'); }
+      else { tx = 0; ty = 0; btn.classList.remove('is-near'); }
+      if (!running) { running = true; last = performance.now(); requestAnimationFrame(step); }
+    }
+    function step(now) {
+      var dt = Math.min(0.05, (now - last) / 1000); last = now;
+      var k = 180, c = 2 * Math.sqrt(k) * 0.62; // a touch springy on the way back
+      vx += (k * (tx - x) - c * vx) * dt; vy += (k * (ty - y) - c * vy) * dt;
+      x += vx * dt; y += vy * dt;
+      btn.style.transform = 'translate3d(' + x.toFixed(2) + 'px,' + y.toFixed(2) + 'px,0)';
+      label.style.transform = 'translate3d(' + (x * LABEL).toFixed(2) + 'px,' + (y * LABEL).toFixed(2) + 'px,0)';
+      if (Math.abs(tx - x) < 0.05 && Math.abs(ty - y) < 0.05 && Math.abs(vx) < 0.05 && Math.abs(vy) < 0.05) { running = false; return; }
+      requestAnimationFrame(step);
+    }
+    window.addEventListener('pointermove', onMove, { passive: true });
+    document.addEventListener('pointerleave', function () { tx = 0; ty = 0; btn.classList.remove('is-near'); if (!running) { running = true; last = performance.now(); requestAnimationFrame(step); } });
+  });
+</script>
 
 <script>
   // Cycle the hero's second word. Every word sits in the same grid cell, so the

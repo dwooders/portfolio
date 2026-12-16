@@ -30,8 +30,8 @@
   },
   "footer": {
     "left": "© Davy Woodward",
-    "center": "Designed in New York City",
-    "right": "Built with Astro"
+    "center": "",
+    "right": "DESIGNED IN NEW YORK"
   },
   "clients": [
     {
