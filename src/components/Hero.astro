@@ -123,6 +123,7 @@ const intervalMs = Math.max(1, Number(h.rotateSeconds) || 4) * 1000;
         {h.reelUrl && <a class="cs-index-link hero-reel" href={h.reelUrl} target="_blank" rel="noopener">Watch reel ↗</a>}
       </div>
       <div class="reach-wrap">
+        <span class="bubbles" aria-hidden="true"></span>
         <a class="magnet-btn" href="#contact" data-magnet="0.38" data-magnet-reach="90">
           <span class="magnet-fill" aria-hidden="true"></span>
           <span class="magnet-label" data-magnet-inner="0.22">Reach Out</span>
@@ -136,6 +137,69 @@ const intervalMs = Math.max(1, Number(h.rotateSeconds) || 4) * 1000;
     </div>
   </div>
 </section>
+
+<script is:inline>
+  // Reach Out bubbles: while the button is hovered, small blue and black
+  // circles pop in around it, drift gently upward with a slight sway, and pop
+  // out again. About 40 in a hover, from tiny to half the button's size.
+  // Mouse/trackpad only; reduced motion skips it.
+  document.addEventListener('DOMContentLoaded', function () {
+    var wrap = document.querySelector('.reach-wrap');
+    var btn = wrap && wrap.querySelector('.magnet-btn');
+    var layer = wrap && wrap.querySelector('.bubbles');
+    if (!btn || !layer || !layer.animate) return;
+    if (!matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var COLORS = ['#1c69d4', '#262626', '#1c69d4', '#4d8ae0', '#262626'];
+    var MAX_LIVE = 40, live = 0, timer = 0, hovering = false;
+    function rand(a, b) { return a + Math.random() * (b - a); }
+    function spawn() {
+      if (live >= MAX_LIVE) return;
+      var w = btn.offsetWidth, br = btn.getBoundingClientRect(), wr = wrap.getBoundingClientRect();
+      var cx = br.left - wr.left + br.width / 2, cy = br.top - wr.top + br.height / 2;
+      // Mostly tiny, a few larger: never more than half the button.
+      var r = Math.random();
+      var size = r < 0.55 ? rand(4, 12) : r < 0.88 ? rand(12, 26) : rand(26, w * 0.5);
+      // Start just around the rim, weighted to the sides and top.
+      var a = rand(-Math.PI * 1.05, Math.PI * 0.05);
+      var rad = w / 2 + rand(-size * 0.3, size * 0.6);
+      var x = cx + Math.cos(a) * rad, y = cy + Math.sin(a) * rad * 0.9;
+      var b = document.createElement('span');
+      var ring = Math.random() < 0.4;
+      var col = COLORS[(Math.random() * COLORS.length) | 0];
+      b.className = 'bubble';
+      b.style.width = b.style.height = size.toFixed(1) + 'px';
+      b.style.left = (x - size / 2).toFixed(1) + 'px';
+      b.style.top = (y - size / 2).toFixed(1) + 'px';
+      if (ring) { b.style.border = Math.max(1, size / 14).toFixed(1) + 'px solid ' + col; }
+      else { b.style.background = col; }
+      layer.appendChild(b); live++;
+      var rise = rand(26, 70) + size * 0.6, sway = rand(-10, 10), dur = rand(900, 1500);
+      var peak = rand(0.55, 0.9);
+      var anim = b.animate([
+        { transform: 'translate(0,0) scale(0)', opacity: 0 },
+        { transform: 'translate(' + (sway * 0.2).toFixed(1) + 'px,' + (-rise * 0.12).toFixed(1) + 'px) scale(1.12)', opacity: peak, offset: 0.14 },
+        { transform: 'translate(' + (sway * 0.45).toFixed(1) + 'px,' + (-rise * 0.3).toFixed(1) + 'px) scale(1)', opacity: peak, offset: 0.26 },
+        { transform: 'translate(' + sway.toFixed(1) + 'px,' + (-rise * 0.86).toFixed(1) + 'px) scale(1)', opacity: peak * 0.9, offset: 0.84 },
+        // The pop: a quick swell as it vanishes.
+        { transform: 'translate(' + (sway * 1.05).toFixed(1) + 'px,' + (-rise).toFixed(1) + 'px) scale(1.45)', opacity: 0 }
+      ], { duration: dur, easing: 'cubic-bezier(0.22, 0.61, 0.36, 1)', fill: 'forwards' });
+      anim.onfinish = function () { b.remove(); live--; };
+    }
+    function loop() {
+      if (!hovering) return;
+      spawn();
+      timer = setTimeout(loop, rand(45, 110));
+    }
+    btn.addEventListener('pointerenter', function (e) {
+      if (e.pointerType !== 'mouse') return;
+      hovering = true;
+      for (var i = 0; i < 8; i++) setTimeout(spawn, i * 35);
+      clearTimeout(timer); timer = setTimeout(loop, 280);
+    });
+    btn.addEventListener('pointerleave', function () { hovering = false; clearTimeout(timer); });
+  });
+</script>
 
 <script>
   // Cycle the hero's second word. Every word sits in the same grid cell, so the
