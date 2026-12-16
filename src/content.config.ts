@@ -17,7 +17,8 @@ const work = defineCollection({
     thumbnail: z.string().optional(),         // Card image (without one, the card shows the title as type)
     cover: z.string().optional(),             // Wide hero image on the case-study page
     featured: z.boolean().default(false),     // Show on the home page
-    order: z.number().default(100),           // Lower numbers come first
+    order: z.number().default(100),           // All Work order (follows the Notion Projects database); lower first
+    featuredOrder: z.number().default(100),   // Home page Featured Work order; lower first
     liveUrl: z.string().optional(),
     videos: z
       .array(z.object({ title: z.string().optional(), url: z.string() }))

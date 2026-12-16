@@ -10,7 +10,8 @@ tags:
 thumbnail: https://cdn.prod.website-files.com/60e0cd74c44479cb68b7d657/61882c5292aafe5c701f86e6_800x650_vogue.png
 cover: https://cdn.prod.website-files.com/60e0cd74c44479cb68b7d657/618874b9ed4bc6e775e8f7bf_work_hero_vogue.jpg
 featured: true
-order: 2
+order: 6
+featuredOrder: 2
 videos:
   - title: "The design challenge"
     url: https://player.vimeo.com/video/329622057

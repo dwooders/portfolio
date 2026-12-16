@@ -10,7 +10,8 @@ tags:
 thumbnail: https://cdn.prod.website-files.com/60e0cd74c44479cb68b7d657/612ec79ad38dcc79eef92756_800x650_discover.png
 cover: https://cdn.prod.website-files.com/60e0cd74c44479cb68b7d657/614bb11c8651762589d6e617_work_hero_discover.jpg
 featured: true
-order: 6
+order: 41
+featuredOrder: 6
 videos:
   - title: "Website overview"
     url: https://player.vimeo.com/video/317704566

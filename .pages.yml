@@ -46,7 +46,8 @@ content:
       - { name: thumbnail, label: Card image, type: image, description: 'Shown on the home page and the work index. Landscape, about 800 × 650. Leave empty to show the project name as type.' }
       - { name: cover, label: Cover image, type: image, description: 'Wide image at the top of the project page.' }
       - { name: featured, label: Show on home page, type: boolean, default: false }
-      - { name: order, label: Sort order, type: number, default: 100, description: 'Lower numbers come first.' }
+      - { name: order, label: Sort order, type: number, default: 100, description: 'All Work order. Lower numbers come first.' }
+      - { name: featuredOrder, label: Featured order, type: number, default: 100, description: 'Home page order for featured projects. Lower numbers come first.' }
       - { name: liveUrl, label: Live site URL, type: string }
       - name: videos
         label: Videos

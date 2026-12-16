@@ -9,7 +9,7 @@ tags:
   - "Motion"
   - "Campaign"
 featured: false
-order: 15
+order: 10
 videos:
   - url: https://player.vimeo.com/video/317694761
   - url: https://player.vimeo.com/video/317695014
