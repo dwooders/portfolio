@@ -1,6 +1,8 @@
 ---
 // "Confluence" page loader (first visits only; Base.astro adds html.is-gathering).
-// Two branching woods lines grow in, one from each side, sprouting branches.
+// Two clean waterlines grow in, one from each side, like a horizon closing.
+// They start straight, ripple as loading nears 100% (small waves running
+// towards the middle), and settle back to one straight line as they meet.
 // Their length follows real loading progress
 // (document, fonts, above-the-fold images). When everything has loaded they meet
 // in the middle, send out one ripple, fade, and the page opens from that point.
@@ -13,8 +15,6 @@
   <svg class="cf-svg" width="100%" height="100%" fill="none">
     <path class="cf-line cf-river" />
     <path class="cf-line cf-woods" />
-    <path class="cf-line cf-branches cf-branches-l" />
-    <path class="cf-line cf-branches cf-branches-r" />
     <circle class="cf-ripple" r="0" />
   </svg>
   <p class="cf-caption">gathering…</p>
@@ -31,12 +31,10 @@
   var svg = el.querySelector('.cf-svg');
   var river = el.querySelector('.cf-river');
   var woods = el.querySelector('.cf-woods');
-  var twigsL = el.querySelector('.cf-branches-l');
-  var twigsR = el.querySelector('.cf-branches-r');
   var ripple = el.querySelector('.cf-ripple');
   var caption = el.querySelector('.cf-caption');
 
-  var MIN_MS = 600;     // never flash
+  var MIN_MS = 900;     // never flash, and leave the ripples a moment
   var MAX_MS = 12000;   // a stalled request shouldn't hold the page hostage
   var t0 = performance.now();
 
@@ -116,37 +114,15 @@
   var easeSite = bez(0.77, 0, 0.18, 1);
   var easeOut = bez(0.22, 1, 0.36, 1);
 
-  // Small seeded random, so the woods grow the same way each visit.
-  var seed = 7;
-  function rnd() { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; }
 
-  var W = 0, H = 0, vert = false, half = 0, amp = 0, branchesL = [], branchesR = [];
-  // Branches along a line, every 40-75px, alternating sides with the odd
-  // repeat; some fork into a twig. Each line gets its own seed.
-  function grow(sd) {
-    seed = sd; var out = [];
-    var s = 34 + rnd() * 30, side = 1;
-    while (s < half - 40) {
-      if (rnd() > 0.25) side = -side;
-      out.push({
-        s: s, side: side,
-        len: 9 + rnd() * 16,
-        ang: (28 + rnd() * 30) * Math.PI / 180,
-        bend: (rnd() - 0.5) * 0.5,
-        fork: rnd() > 0.45 ? { at: 0.45 + rnd() * 0.25, len: 0.35 + rnd() * 0.25, ang: (22 + rnd() * 25) * Math.PI / 180 } : null
-      });
-      s += 40 + rnd() * 35;
-    }
-    return out;
-  }
+  var W = 0, H = 0, vert = false, half = 0, amp = 0;
   function layout() {
     W = window.innerWidth; H = window.innerHeight;
     vert = W < 700 && H > W;
     half = (vert ? H : W) / 2;
-    amp = Math.max(6, Math.min(14, (vert ? W : H) * 0.018));
+    amp = Math.max(5, Math.min(11, (vert ? W : H) * 0.013));
     svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
     ripple.setAttribute('cx', W / 2); ripple.setAttribute('cy', H / 2);
-    branchesL = grow(23); branchesR = grow(7);
   }
   layout();
   window.addEventListener('resize', layout);
@@ -155,20 +131,27 @@
   // middle, so the two lines meet cleanly.
   function env(s) { var u = Math.min(1, s / half); return Math.pow(Math.sin(Math.PI * u), 0.85); }
   var TAU = Math.PI * 2;
-  // The left line now grows like the right one (slow, knotty, branching),
-  // just with its own phases so the two aren't mirror images.
-  function riverOff(s, t) {
-    return amp * 0.95 * env(s) * (
-      0.55 * Math.sin(s * TAU / 320 + 2.6 + Math.sin(t * 0.2 + 1.1) * 0.6) +
-      0.30 * Math.sin(s * TAU / 103 + 0.7 + t * 0.16) +
-      0.15 * Math.sin(s * TAU / 41 + 1.9));
+  // Ripple strength over progress: none until ~55%, swells, then dies away to
+  // exactly zero at 100%, so the line resolves straight.
+  function swell(p) {
+    var u = (p - 0.55) / 0.45;
+    if (u <= 0 || u >= 1) return 0;
+    return Math.pow(Math.sin(Math.PI * u), 1.4);
   }
-  function woodsOff(s, t) {
-    return amp * 0.95 * env(s) * (
-      0.55 * Math.sin(s * TAU / 340 + 0.8 + Math.sin(t * 0.22) * 0.6) +
-      0.30 * Math.sin(s * TAU / 97 + 2.1 + t * 0.18) +
-      0.15 * Math.sin(s * TAU / 37 + 0.4));
+  var waveA = 0, waveLen = 0; // set each frame
+  // Small waves that run along each line towards the middle, strongest just
+  // behind the advancing tip (like a wake) and fading back towards the edge.
+  function waveOff(phase) {
+    return function (s, t) {
+      if (waveA <= 0) return 0;
+      var behind = Math.max(0, waveLen - s);
+      var wake = Math.exp(-behind / (half * 0.42)) * Math.min(1, behind / 28) + 0.18 * env(s);
+      return amp * waveA * wake * (
+        0.62 * Math.sin(s * TAU / 74 - t * 7.5 + phase) +
+        0.38 * Math.sin(s * TAU / 31 - t * 11 + phase * 1.7));
+    };
   }
+  var riverOff = waveOff(0.0), woodsOff = waveOff(2.1);
   // Point at distance s from a line's starting edge (river: left/top,
   // woods: right/bottom), shifted off the centre line by off.
   function pt(fromEnd, s, off) {
@@ -184,35 +167,6 @@
     }
     return d;
   }
-  function branchPaths(branches, fromEnd, offFn, len, t) {
-    var d = '';
-    for (var i = 0; i < branches.length; i++) {
-      var b = branches[i];
-      var g = easeOut(Math.max(0, Math.min(1, (len - b.s) / 46)));
-      if (g <= 0) continue;
-      var base = pt(fromEnd, b.s, offFn(b.s, t));
-      // Grow forward (towards the middle) and out to one side, with a slow sway.
-      var sway = Math.sin(t * 0.6 + b.s * 0.05) * 0.06;
-      var a = b.ang + sway;
-      var fwd = fromEnd ? (vert ? [0, -1] : [-1, 0]) : (vert ? [0, 1] : [1, 0]);
-      var perp = vert ? [1, 0] : [0, 1];
-      var dir = [fwd[0] * Math.cos(a) + perp[0] * b.side * Math.sin(a), fwd[1] * Math.cos(a) + perp[1] * b.side * Math.sin(a)];
-      var L = b.len * g;
-      var tip = [base[0] + dir[0] * L, base[1] + dir[1] * L];
-      var ctrl = [base[0] + dir[0] * L * 0.5 + perp[0] * b.bend * L, base[1] + dir[1] * L * 0.5 + perp[1] * b.bend * L];
-      d += 'M' + base[0].toFixed(1) + ' ' + base[1].toFixed(1) + 'Q' + ctrl[0].toFixed(1) + ' ' + ctrl[1].toFixed(1) + ' ' + tip[0].toFixed(1) + ' ' + tip[1].toFixed(1);
-      if (b.fork && g > b.fork.at) {
-        var fg = easeOut((g - b.fork.at) / (1 - b.fork.at));
-        var fb = [base[0] + dir[0] * L * b.fork.at, base[1] + dir[1] * L * b.fork.at];
-        var fa = a + b.fork.ang;
-        var fdir = [fwd[0] * Math.cos(fa) + perp[0] * b.side * Math.sin(fa), fwd[1] * Math.cos(fa) + perp[1] * b.side * Math.sin(fa)];
-        var fl = b.len * b.fork.len * fg;
-        d += 'M' + fb[0].toFixed(1) + ' ' + fb[1].toFixed(1) + 'L' + (fb[0] + fdir[0] * fl).toFixed(1) + ' ' + (fb[1] + fdir[1] * fl).toFixed(1);
-      }
-    }
-    return d;
-  }
-
   // Shown progress follows the real one on a soft spring (slow start,
   // gentle settle), and can't run ahead of the minimum display time.
   var shown = 0, vel = 0, last = t0, metAt = 0;
@@ -232,10 +186,9 @@
       if (target >= 1 && goal >= 1 && shown > 0.994) { shown = 1; metAt = now; caption.classList.remove('is-on'); }
     }
     var len = shown * half;
+    waveA = swell(shown); waveLen = len;
     river.setAttribute('d', pathOf(false, len, riverOff, t));
     woods.setAttribute('d', pathOf(true, len, woodsOff, t));
-    twigsL.setAttribute('d', branchPaths(branchesL, false, riverOff, len, t));
-    twigsR.setAttribute('d', branchPaths(branchesR, true, woodsOff, len, t));
 
     if (metAt) {
       var e = now - metAt;
@@ -281,8 +234,7 @@
     stroke-linejoin: round;
     opacity: var(--cf-lines, 1);
   }
-  .cf-river, .cf-woods { stroke-width: 1.35; }
-  .cf-branches { stroke-width: 1; }
+  .cf-river, .cf-woods { stroke-width: 1.25; }
   .cf-ripple { fill: none; stroke: #262626; stroke-width: 1.1; opacity: 0; }
   .cf-caption {
     position: absolute;

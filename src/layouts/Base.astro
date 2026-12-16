@@ -49,11 +49,17 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
         html.classList.add('is-revealing', 'is-loading', quick ? 'is-quick' : 'is-gathering');
       })();
     </script>
+    <style is:inline>
+      /* Until the page's own stylesheet has painted the taupe panel, keep the
+         window taupe, so moving between pages never flashes the page colour. */
+      html.is-loading { background: #ada49b; }
+      html.is-quick body > .page-reveal { display: block; position: fixed; inset: 0; z-index: 100; background: #ada49b; pointer-events: none; }
+    </style>
     <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,300;0,400;0,700;0,900;1,300;1,400;1,700;1,900&family=Unbounded:wght@200;300&family=Cormorant+Garamond:ital,wght@0,500;1,500&display=swap" rel="stylesheet" />
   </head>
   <body>
-    <Loader />
     <div class="page-reveal" aria-hidden="true"></div>
+    <Loader />
     <div class="page-cover" aria-hidden="true"></div>
     <div class="cursor-ring" aria-hidden="true"></div>
     <div class="cursor-dot" aria-hidden="true"></div>
