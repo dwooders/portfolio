@@ -1,13 +1,13 @@
 ---
-title: "NHL"
-discipline: "Being Stanley (animated series)"
+title: "NHL: Being Stanley (animated series)"
+discipline: "NHL"
 tagline: "Sports & Entertainment"
 summary: "Aired on NHL.com during the playoffs; won an Emmy for online entertainment."
-category: Video
 tags:
   - "Video"
-  - "Motion"
+  - "Motion Graphics"
   - "Campaign"
+category: Video
 featured: true
 order: 48
 featuredOrder: 48
@@ -20,12 +20,15 @@ videos:
 ---
 
 ### The challenge
+
 Give casual and die-hard hockey fans a reason to engage with the Cup beyond the games.
 
-### The approach
-Invent an origin myth: a five-episode comedic animated series on how the Stanley Cup became an icon, turning a trophy into a character with a backstory. Emotional, bingeable, and ownable.
+### The strategy
+
+Invent an origin myth — a five-episode comedic animated series on how the Stanley Cup became an icon — turning a trophy into a character with a backstory. Emotional, bingeable, and ownable.
 
 ### The outcome
-Aired on NHL.com during the playoffs; won an Emmy for online entertainment.
+
+Aired on [NHL.com](http://NHL.com) during the playoffs; won an Emmy for online entertainment.
 
 **Role:** Creative Director

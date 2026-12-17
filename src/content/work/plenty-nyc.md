@@ -1,14 +1,11 @@
 ---
-title: "Plenty NYC"
-discipline: "Digital marketing agency"
+title: "Plenty NYC: Digital Marketing Agency"
+discipline: "Plenty NYC"
 tagline: "Agency"
 summary: "A decade-plus agency with a blue-chip roster."
-category: Branding
 tags:
   - "Agency"
-  - "UX/UI"
-  - "Video"
-  - "Motion"
+category: Branding
 featured: true
 order: 5
 featuredOrder: 5
@@ -17,12 +14,15 @@ videos:
 ---
 
 ### The challenge
+
 Build and run an independent agency that could hold blue-chip clients across disciplines.
 
-### The approach
-Co-founded and led Plenty NYC for 10+ years across digital strategy, UX/UI, video, and motion. Clients included Vogue, Samsung, AT&T, Deloitte, NHL, and Nine West.
+### The strategy
+
+Co-founded and led for 10+ years across digital strategy, UX/UI, video, and motion — the operator foundation beneath the whole portfolio. Clients included Vogue, Samsung, AT&T, Deloitte, NHL, and Nine West. This is the proof that Davy sets strategy and runs teams, not just executes.
 
 ### The outcome
+
 A decade-plus agency with a blue-chip roster.
 
 **Role:** Co-founder & Creative Director

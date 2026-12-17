@@ -1,12 +1,12 @@
 ---
-title: "Discover"
-discipline: "Explainer videos"
-tagline: "Breaking it down"
-summary: "A motion graphics package explaining Discover's online customer initiatives."
-category: Video
+title: "Discover: Explainer Videos"
+discipline: "Discover"
+tagline: "Finance"
+summary: "Three-video series across customer and employee initiatives."
 tags:
   - "Video"
-  - "Motion"
+  - "Motion Graphics"
+category: Video
 thumbnail: https://cdn.prod.website-files.com/60e0cd74c44479cb68b7d657/612ec79ad38dcc79eef92756_800x650_discover.png
 cover: https://cdn.prod.website-files.com/60e0cd74c44479cb68b7d657/614bb11c8651762589d6e617_work_hero_discover.jpg
 featured: false
@@ -20,13 +20,16 @@ videos:
     url: https://player.vimeo.com/video/480542596
 ---
 
-This motion graphic package I created for Discover depicts various customer engagements with the brand. As creative director, I oversaw design, scripts and post-production for this series of videos describing Discover's online customer initiatives.
+### The challenge
 
-### Website overview
-The customer journey unfolds in this content-rich motion graphics video we created for the brand.
+Make Discover's online initiatives legible across a varied customer journey.
 
-### Discover and PayPal
-It's now possible to pay virtually anyone using a Discover card app, and with animation and project demos, we showed how Money Messenger is used on a mobile device.
+### The strategy
 
-### Engage 365
-This video touts Engage 365, new ideas from Discover that aim to keep employees satisfied, focused and excited with the work they're doing.
+A motion-graphics system spanning the journey — website overview, Discover & PayPal (Money Messenger), and Engage 365 — one visual language, three touchpoints.
+
+### The outcome
+
+Three-video series across customer and employee initiatives.
+
+**Role:** Creative Director — design, scripts, post

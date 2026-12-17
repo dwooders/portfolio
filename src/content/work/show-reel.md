@@ -1,11 +1,11 @@
 ---
 title: "Show Reel"
-discipline: "Directed and edited"
+discipline: "Davy Woodward"
 tagline: "Agency"
-summary: "A fast look at the range of the work."
-category: Video
+summary: "The portfolio's front door and fastest proof of range."
 tags:
   - "Video"
+category: Video
 featured: false
 order: 49
 videos:
@@ -13,12 +13,15 @@ videos:
 ---
 
 ### The challenge
+
 Compress a wide, multi-industry body of work into one piece that proves range in seconds.
 
-### The approach
-Lead with motion and contrast: cut from enterprise explainer to fashion film early, so a viewer grasps the span before reading a word.
+### The strategy
+
+Lead with motion and contrast — cut from enterprise explainer to fashion film early, so a viewer grasps the span before reading a word. The reel sells breadth; the archive sells depth.
 
 ### The outcome
-A fast look at the range of the work.
+
+The portfolio's front door and fastest proof of range.
 
 **Role:** Director & editor

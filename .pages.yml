@@ -32,10 +32,10 @@ content:
       search: [title, discipline, tags]
       default: { sort: order, order: asc }
     fields:
-      - { name: title, label: Client / project, type: string, required: true }
-      - { name: discipline, label: Discipline, type: string, required: true, description: 'Shown under the title, e.g. "Marketing website".' }
-      - { name: tagline, label: Tagline, type: string, description: 'Short line above the title on the project page.' }
-      - { name: summary, label: Summary, type: text, description: 'One or two sentences for search engines and link previews.' }
+      - { name: title, label: Project title, type: string, required: true, description: 'The project Name from Notion, e.g. "Vogue x Lexus: The Fashion Workshop".' }
+      - { name: discipline, label: Client, type: string, required: true, description: 'The Client from Notion, shown under the title.' }
+      - { name: tagline, label: Sector, type: string, description: 'The Sector from Notion, shown above the title.' }
+      - { name: summary, label: Summary, type: text, description: 'The Outcome from Notion, for search engines and link previews.' }
       - name: category
         label: Category
         type: select

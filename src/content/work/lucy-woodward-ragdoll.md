@@ -1,12 +1,12 @@
 ---
-title: "Lucy Woodward"
-discipline: "“Ragdoll” music video"
+title: "Lucy Woodward: “Ragdoll”"
+discipline: "Lucy Woodward"
 tagline: "Music"
 summary: "Directed music video + BTS promo."
-category: Video
 tags:
   - "Music Video"
   - "Video"
+category: Video
 featured: false
 order: 34
 videos:
@@ -15,12 +15,15 @@ videos:
 ---
 
 ### The challenge
+
 Give a track from the album Hooked! (Verve Records) a performance-driven visual identity.
 
-### The approach
-A theatrical world of performance and romantic imagination, plus a behind-the-scenes promo pairing Ragdoll and He Got Away: one shoot, two assets, extending the content's reach.
+### The strategy
+
+A theatrical world of performance and romantic imagination, plus a behind-the-scenes promo pairing Ragdoll and He Got Away — one shoot, two assets, extending the content's reach.
 
 ### The outcome
+
 Directed music video + BTS promo.
 
-**Role:** Director: concept to execution
+**Role:** Director — concept to execution

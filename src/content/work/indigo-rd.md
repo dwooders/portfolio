@@ -1,12 +1,13 @@
 ---
-title: "indigo rd."
-discipline: "Website and campaign video"
-tagline: "The journey is the destination"
-summary: "A website and lookbook campaign video for an Americana-inspired clothing line."
-category: Website
+title: "indigo rd.: Website & Campaign Video"
+discipline: "indigo rd."
+tagline: "Fashion & Luxury"
+summary: "Launched at indigord.com with campaign video."
 tags:
-  - "UX/UI"
+  - "Website"
   - "Video"
+  - "Campaign"
+category: Website
 thumbnail: https://cdn.prod.website-files.com/60e0cd74c44479cb68b7d657/618827119578c49479bc5045_800x650_indigo_rd.png
 cover: https://cdn.prod.website-files.com/60e0cd74c44479cb68b7d657/61897bb1b552d4b8ab4bd5e6_work_hero_indigord.jpg
 featured: false
@@ -19,7 +20,16 @@ gallery:
   - image: https://cdn.prod.website-files.com/60e0cd74c44479cb68b7d657/6290ece72d3e0de9c215dbe8_1920x1080_indigo_rd2.png
 ---
 
-For a clothing line inspired by Americana and the open road, indigo rd.'s online presence needed a modern user experience with an organic look and feel. With handwritten fonts, whimsical illustrations and photos from an exhilarating, bohemian road trip, we proved that the journey is indeed the true destination.
+### The challenge
 
-### An aesthetic that's boho bliss
-The brand's online launch meant not just a new website, but a video campaign for the company's exciting new lookbook.
+Launch an Americana/open-road clothing line online with a modern but organic feel.
+
+### The strategy
+
+Pair a modern UX with handwritten type, whimsical illustration, and bohemian road-trip photography; launch the site alongside a lookbook campaign video so brand world and storefront arrive together.
+
+### The outcome
+
+Launched at [indigord.com](http://indigord.com) with campaign video.
+
+**Role:** Creative Director & Designer

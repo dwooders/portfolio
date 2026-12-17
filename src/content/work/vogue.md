@@ -1,12 +1,12 @@
 ---
-title: "Vogue"
-discipline: "Video series"
-tagline: "The design challenge"
-summary: "A four-episode Vogue TV series in which young designers turned parts of a dismantled Lexus into wearable fashion."
-category: Video
+title: "Vogue x Lexus: The Fashion Workshop"
+discipline: "Vogue"
+tagline: "Fashion & Luxury"
+summary: "Four-episode series (John Patrick, Alejandro Ingelmo, Eddie Borgo, Moss Lipow) on Vogue TV."
 tags:
   - "Video"
-  - "Scriptwriting"
+  - "Campaign"
+category: Video
 thumbnail: https://cdn.prod.website-files.com/60e0cd74c44479cb68b7d657/61882c5292aafe5c701f86e6_800x650_vogue.png
 cover: https://cdn.prod.website-files.com/60e0cd74c44479cb68b7d657/618874b9ed4bc6e775e8f7bf_work_hero_vogue.jpg
 featured: true
@@ -25,6 +25,16 @@ videos:
     url: https://player.vimeo.com/video/370870178
 ---
 
-Can a car be a fashion object? When it's a Lexus, yes. Can a fashion designer make car parts wearable? Well, that requires Vogue. I produced a series of videos documenting four accomplished young designers who were asked to choose car parts from a dismantled Lexus and rework them into wearable items.
+### The challenge
 
-The final series of four episodes aired on Vogue TV.
+Fuse an automotive brand and a fashion audience into content worthy of Vogue.
+
+### The strategy
+
+One provocation — dismantle a Lexus, hand the parts to four designers, film each turning hardware into wearable fashion. A single concept generating four distinct episodes, aired on Vogue TV: luxury credibility plus a repeatable series structure.
+
+### The outcome
+
+Four-episode series (John Patrick, Alejandro Ingelmo, Eddie Borgo, Moss Lipow) on Vogue TV.
+
+**Role:** Director of Video Production

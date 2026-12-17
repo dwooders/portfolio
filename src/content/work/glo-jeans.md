@@ -1,11 +1,12 @@
 ---
-title: "Glo Jeans"
-discipline: "Brand website"
-tagline: "An urban aesthetic"
-summary: "A new marketing website for Nine West Holdings' Glo Jeans brand."
-category: Website
+title: "Glo Jeans: Brand Website"
+discipline: "Glo Jeans (Nine West Holdings)"
+tagline: "Fashion & Luxury"
+summary: "Brand marketing website."
 tags:
+  - "Website"
   - "UX/UI"
+category: Website
 thumbnail: https://cdn.prod.website-files.com/60e0cd74c44479cb68b7d657/612ed0f5f1c2c0b59783eee0_800x650_glo_jeans.png
 cover: https://cdn.prod.website-files.com/60e0cd74c44479cb68b7d657/614cddfa76218e2ae2f64e8c_work_hero_glo_jeans.jpg
 featured: false
@@ -15,4 +16,16 @@ gallery:
   - image: https://cdn.prod.website-files.com/60e0cd74c44479cb68b7d657/62911a7ada1b1d4f744c8e09_1920x1080_glo_jeans2.png
 ---
 
-The Glo Jeans brand is marketed by Nine West Holdings and sold nationally and around the world. I led the team as creative director in the development of a new marketing website, overseeing the user experience and visual design phases of the project.
+### The challenge
+
+Give a nationally/internationally sold denim brand an urban, aspirational storefront.
+
+### The strategy
+
+Lead UX and visual design around an urban aesthetic with a practical fit guide — pair brand mood with a genuinely useful shopping tool.
+
+### The outcome
+
+Brand marketing website.
+
+**Role:** Creative Director — UX & visual design

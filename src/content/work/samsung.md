@@ -1,12 +1,12 @@
 ---
-title: "Samsung"
-discipline: "Explainer video"
+title: "Samsung: Explainer Video"
+discipline: "Samsung"
 tagline: "Tech & Consulting"
 summary: "Customer-journey explainer for a marquee client."
-category: Video
 tags:
   - "Video"
-  - "Motion"
+  - "Motion Graphics"
+category: Video
 featured: false
 order: 33
 videos:
@@ -14,12 +14,15 @@ videos:
 ---
 
 ### The challenge
+
 Make Samsung's online initiatives legible as a single customer journey.
 
-### The approach
-A comprehensive motion-graphics walk of the customer journey for a blue-chip consumer-tech brand.
+### The strategy
+
+A comprehensive motion-graphics walk of the customer journey — apply the explainer-legibility craft to a blue-chip consumer-tech brand.
 
 ### The outcome
+
 Customer-journey explainer for a marquee client.
 
-**Role:** Creative Director: design & motion graphics
+**Role:** Creative Director — design & motion graphics

@@ -1,12 +1,12 @@
 ---
-title: "AT&T"
-discipline: "Media Lab installation"
+title: "AT&T: Media Lab Installation"
+discipline: "AT&T"
 tagline: "Telecom"
 summary: "Installed interactive experience in the AdWorks Lab."
-category: Website
 tags:
   - "Interactive"
-  - "Motion"
+  - "Motion Graphics"
+category: Website
 featured: false
 order: 30
 videos:
@@ -18,12 +18,15 @@ videos:
 ---
 
 ### The challenge
-Add interactivity to AT&T's AdWorks Lab, a physical space, not a screen.
 
-### The approach
-Four animated sequences spanning multiple screens that respond to visitors via avatars: a responsive environment, not a video.
+Add interactivity to AT&T's AdWorks Lab — a physical space, not a screen.
+
+### The strategy
+
+Four animated sequences spanning multiple screens that respond to visitors via avatars — design a responsive environment, not a video. Proof of range beyond linear film into spatial/interactive work.
 
 ### The outcome
+
 Installed interactive experience in the AdWorks Lab.
 
 **Role:** Creative Director & Designer (with dev partner SuperTouch)

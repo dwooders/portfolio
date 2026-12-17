@@ -1,23 +1,26 @@
 ---
-title: "Heineken / Dos Equis"
-discipline: "Sizzle reels"
+title: "Sizzle Reels (Heineken / Dos Equis)"
+discipline: "Heineken / Dos Equis"
 tagline: "Beauty & CPG"
 summary: "Brand sizzle reels."
-category: Video
 tags:
   - "Video"
-  - "Motion"
+  - "Motion Graphics"
+category: Video
 featured: false
 order: 8
 ---
 
 ### The challenge
+
 Turn large volumes of footage into short, high-impact brand reels.
 
-### The approach
-Cut everything non-essential until only the most potent moments remain. The craft is in the subtraction, not the addition.
+### The strategy
+
+Cut everything non-essential until only the most potent moments remain — the craft is in the subtraction, not the addition.
 
 ### The outcome
+
 Brand sizzle reels.
 
 **Role:** Creative Director (Dentsu)

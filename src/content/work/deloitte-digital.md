@@ -1,13 +1,12 @@
 ---
-title: "Deloitte Digital"
-discipline: "Strategic marketing"
+title: "Deloitte Digital: Strategic Marketing"
+discipline: "Deloitte Digital"
 tagline: "Tech & Consulting"
 summary: "Extended the Deloitte relationship into the Digital practice (TMT, Customer Engagement)."
-category: Video
 tags:
   - "Video"
-  - "Motion"
-  - "Scriptwriting"
+  - "Motion Graphics"
+category: Video
 featured: false
 order: 44
 videos:
@@ -20,21 +19,45 @@ videos:
 ---
 
 ### The challenge
+
 Carry the explainer playbook into Deloitte Digital's enterprise-transformation work for a more product- and market-focused audience.
 
-### The approach
-Reuse the proven legibility system but shift the register toward transformation and market strategy: same clarity, higher altitude.
+### The strategy
+
+Reuse the proven legibility system but shift the register toward transformation and market strategy — same clarity, higher altitude.
 
 ### The outcome
+
 Extended the Deloitte relationship into the Digital practice (TMT, Customer Engagement).
 
-**Role:** Creative Director & Designer: design, script, post
+**Role:** Creative Director & Designer — design, script, post
 
-### Customer Engagement
-Retail, online, and customer-care experiences feel fragmented and inconsistent. The film shows one consistent experience moving across every channel: omnichannel coherence as the promise.
+### Deloitte Digital: Customer Engagement
 
-### OnboardWise
-Customer onboarding is exactly where users drop off; the tool had to feel effortless. Live-action ease is intercut with animated desktop/mobile UI to lower the perceived barrier: sell simplicity, not features.
+**The challenge:** Retail, online, and customer-care experiences feel fragmented and inconsistent.
 
-### TMT
-Prove Deloitte's authority across technology, media, and telecom. Real industry case studies serve as evidence, positioning market understanding and prediction as the route to disruption.
+**The strategy:** Show one consistent experience moving across every channel — omnichannel coherence as the promise.
+
+**The outcome:** Part of the Deloitte Digital suite.
+
+**Role:** Creative Director
+
+### Deloitte Digital: OnboardWise
+
+**The challenge:** Customer onboarding is exactly where users drop off; the tool had to feel effortless.
+
+**The strategy:** Intercut live-action ease with animated desktop/mobile UI to lower the perceived barrier — sell simplicity, not features.
+
+**The outcome:** Part of the Deloitte explainer suite.
+
+**Role:** Creative Director & Designer
+
+### Deloitte Digital: TMT
+
+**The challenge:** Prove Deloitte's authority across technology, media, and telecom.
+
+**The strategy:** Use real industry case studies as evidence and position market understanding/prediction as the route to disruption — credibility through specificity.
+
+**The outcome:** Part of the Deloitte Digital suite.
+
+**Role:** Creative Director & Designer

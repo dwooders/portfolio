@@ -1,12 +1,12 @@
 ---
-title: "Hobo Bags"
-discipline: "Motion graphics"
+title: "Hobo Bags: Motion Graphics"
+discipline: "Hobo Bags"
 tagline: "Fashion & Luxury"
 summary: "2017 collection launch piece."
-category: Video
 tags:
-  - "Motion"
+  - "Motion Graphics"
   - "Campaign"
+category: Video
 featured: false
 order: 38
 videos:
@@ -14,12 +14,15 @@ videos:
 ---
 
 ### The challenge
+
 Launch the 2017 collection and connect an American-hobo heritage to present-day wanderlust.
 
-### The approach
-Lean into the wander: motion that evokes movement and open road, tying brand heritage to a contemporary travel mood.
+### The strategy
+
+Lean into the wander — motion that evokes movement and open road, tying brand heritage to a contemporary travel mood.
 
 ### The outcome
+
 2017 collection launch piece.
 
 **Role:** Creative Director

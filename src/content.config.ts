@@ -7,9 +7,9 @@ import { z } from 'astro/zod';
 const work = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/work' }),
   schema: z.object({
-    title: z.string(),                        // Client / project name, e.g. "Deloitte"
-    discipline: z.string(),                   // e.g. "Strategic marketing"
-    tagline: z.string().optional(),           // e.g. "Simplifying complex operations"
+    title: z.string(),                        // Project title: the Notion "Name", e.g. "Vogue x Lexus: The Fashion Workshop"
+    discipline: z.string(),                   // Client: the Notion "Client", e.g. "Vogue"
+    tagline: z.string().optional(),           // Sector: the Notion "Sector", e.g. "Fashion & Luxury"
     summary: z.string().optional(),           // One-line description for cards and SEO
     category: z.enum(['Video', 'Website', 'Branding']).default('Website'),
     tags: z.array(z.string()).default([]),    // e.g. ["UX/UI", "Video"]

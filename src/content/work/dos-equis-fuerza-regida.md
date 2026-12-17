@@ -1,15 +1,26 @@
 ---
-title: "Dos Equis"
-discipline: "Dos Equis × Fuerza Regida"
+title: "Dos Equis × Fuerza Regida"
+discipline: "Dos Equis"
 tagline: "Beauty & CPG"
-summary: "Video production and social content for the Dos Equis partnership with Fuerza Regida."
-category: Video
+summary: "Partnership video and social content."
 tags:
   - "Video"
   - "Campaign"
+category: Video
 featured: false
 order: 11
 ---
 
-### The approach
+### The challenge
+
+Bring the Dos Equis partnership with Fuerza Regida to life across video and social.
+
+### The strategy
+
 Video production and social content for the Dos Equis partnership with Fuerza Regida.
+
+### The outcome
+
+Partnership video and social content.
+
+**Role:** Creative Director (Dentsu)

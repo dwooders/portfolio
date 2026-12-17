@@ -1,12 +1,12 @@
 ---
-title: "E*TRADE"
-discipline: "Explainer video"
+title: "E*TRADE: Explainer Video"
+discipline: "E*TRADE"
 tagline: "Finance"
 summary: "Customer-journey explainer."
-category: Video
 tags:
   - "Video"
-  - "Motion"
+  - "Motion Graphics"
+category: Video
 featured: false
 order: 32
 videos:
@@ -14,12 +14,15 @@ videos:
 ---
 
 ### The challenge
+
 Give investors insight into the many initiatives across E*TRADE's site.
 
-### The approach
-An animated walk of the investor customer journey: turn a sprawling feature set into one coherent path.
+### The strategy
+
+An animated walk of the investor customer journey — turn a sprawling feature set into one coherent path.
 
 ### The outcome
+
 Customer-journey explainer.
 
 **Role:** Creative Director

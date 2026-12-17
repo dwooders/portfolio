@@ -24,7 +24,7 @@ function embedUrl(url: string) {
   return url;
 }
 ---
-<Base title={`${d.title}: ${d.discipline}`} description={d.summary} image={d.cover ?? d.thumbnail} active="work">
+<Base title={d.title} description={d.summary} image={d.cover ?? d.thumbnail} active="work">
   <article class="case page-top">
     <div class="case-inner">
       <div class="hero-meta-row">
@@ -33,7 +33,7 @@ function embedUrl(url: string) {
         <span>{d.year ?? d.category}</span>
       </div>
       <div class="section-kicker">{d.tagline}</div>
-      <h1 class="case-h1">{d.title}</h1>
+      <h1 class:list={['case-h1', { 'is-long': d.title.length > 20 && d.title.length <= 40, 'is-xlong': d.title.length > 40 }]}>{d.title}</h1>
       <p class="case-discipline">{d.discipline}</p>
     </div>
     {d.cover && (

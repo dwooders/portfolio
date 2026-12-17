@@ -1338,6 +1338,8 @@ img { max-width: 100%; }
   font-size: 128px; font-weight: 900; line-height: 0.92;
   letter-spacing: -0.04em; text-transform: uppercase; margin: 0;
 }
+.case-h1.is-long { font-size: 88px; }
+.case-h1.is-xlong { font-size: 64px; line-height: 0.98; }
 .case-discipline {
   font-size: 28px; font-weight: 300; text-transform: uppercase;
   letter-spacing: -0.01em; color: #757575; margin: 16px 0 56px;
@@ -1380,6 +1382,8 @@ img { max-width: 100%; }
   .ct-h2 { font-size: 18vw; }
   .ct-grid { grid-template-columns: 1fr 1fr; }
   .case-h1 { font-size: 96px; }
+  .case-h1.is-long { font-size: 72px; }
+  .case-h1.is-xlong { font-size: 52px; }
   .hero-intro-row { grid-template-columns: 200px auto minmax(0, 1fr); }
   .reach-wrap { grid-column: 3; padding: 0; margin-top: -32px; }
 }
@@ -1438,23 +1442,81 @@ img { max-width: 100%; }
   .ct-footer { gap: 12px; }
   .page-top { padding-top: 112px; }
   .case-h1 { font-size: 56px; }
+  .case-h1.is-long { font-size: 40px; }
+  .case-h1.is-xlong { font-size: 30px; }
   .case-discipline { font-size: 20px; margin-bottom: 32px; }
   .case-cover { margin-bottom: 40px; }
   .case-text p { font-size: 16px; }
   .case-pager { flex-direction: column; }
 }
 
-/* ---- Small phones: keep logo and CTA on one line ---- */
-/* ---- Phones: the nav drops to its own row under the logo ---- */
-@media (max-width: 560px) {
-  .site-header { height: auto; }
-  .header-inner { flex-wrap: wrap; row-gap: 10px; padding-top: 14px; padding-bottom: 12px; }
-  .header-nav { width: 100%; justify-content: space-between; gap: 8px; }
-  .hero { padding-top: 92px; }
+/* ============================================================
+   MOBILE MENU (≤760px): hamburger + full-screen black panel
+   that slides in from the left, links following in a stagger.
+   ============================================================ */
+.menu-toggle, .mobile-menu { display: none; }
+@media (max-width: 760px) {
+  .header-nav, .header-cta { display: none; }
+  .menu-toggle {
+    display: inline-flex; flex-direction: column; justify-content: center; gap: 6px;
+    width: 44px; height: 44px; margin-right: -10px; padding: 0 10px;
+    background: none; border: 0; cursor: pointer; color: #fff;
+  }
+  .menu-toggle-bar {
+    display: block; height: 2px; width: 24px; background: currentColor; border-radius: 2px;
+    transform-origin: 50% 50%;
+    transition: transform 520ms cubic-bezier(0.76, 0, 0.24, 1), opacity 260ms ease, width 520ms cubic-bezier(0.76, 0, 0.24, 1);
+  }
+  .menu-toggle-bar:nth-child(2) { width: 16px; }
+  .menu-open .menu-toggle-bar:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+  .menu-open .menu-toggle-bar:nth-child(2) { opacity: 0; transform: translateX(-8px); }
+  .menu-open .menu-toggle-bar:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+
+  .mobile-menu {
+    display: flex; flex-direction: column; justify-content: center;
+    position: fixed; inset: 0; z-index: 49; /* just under the header, so the X stays on top */
+    padding: 96px 28px 40px;
+    background: #0a0a0a; color: #fff;
+    transform: translateX(-100%);
+    visibility: hidden;
+    transition: transform 760ms cubic-bezier(0.76, 0, 0.24, 1), visibility 0s linear 760ms;
+  }
+  .menu-open .mobile-menu {
+    transform: translateX(0); visibility: visible;
+    transition: transform 760ms cubic-bezier(0.76, 0, 0.24, 1), visibility 0s;
+  }
+  .menu-open, .menu-open body { overflow: hidden; }
+  .menu-open .site-header { transform: none; }
+
+  .mobile-menu-nav { display: flex; flex-direction: column; gap: 6px; }
+  .mobile-menu-link, .mobile-menu-cta {
+    opacity: 0; transform: translateX(-48px);
+    transition: opacity 300ms ease, transform 300ms ease, color 200ms ease;
+  }
+  .menu-open .mobile-menu-link, .menu-open .mobile-menu-cta {
+    opacity: 1; transform: none;
+    transition: opacity 600ms ease calc(280ms + var(--i) * 70ms),
+                transform 800ms cubic-bezier(0.16, 1, 0.3, 1) calc(280ms + var(--i) * 70ms),
+                color 200ms ease;
+  }
+  .mobile-menu-link {
+    display: flex; align-items: baseline; gap: 14px;
+    font-size: clamp(34px, 11vw, 56px); font-weight: 900; line-height: 1.12;
+    letter-spacing: -0.01em; text-transform: uppercase; color: #fff;
+  }
+  .mobile-menu-num { font-size: 12px; font-weight: 700; letter-spacing: 0.12em; color: #757575; }
+  .mobile-menu-link.is-active { color: var(--accent); }
+  .mobile-menu-link:hover, .mobile-menu-link:focus-visible { color: #ff4fa3; }
+  .mobile-menu-cta {
+    align-self: flex-start; margin-top: 40px; padding: 14px 22px;
+    border: 1px solid #fff; font-size: 13px; font-weight: 700; letter-spacing: 0.06em;
+    text-transform: uppercase; color: #fff;
+  }
+  .mobile-menu-cta:hover { background: #fff; color: #0a0a0a; }
 }
-@media (max-width: 400px) {
-  .header-logo { font-size: 15px; letter-spacing: 0.04em; }
-  .header-cta { padding: 7px 9px; font-size: 10px; letter-spacing: 0.02em; }
+@media (max-width: 760px) and (prefers-reduced-motion: reduce) {
+  .mobile-menu, .menu-open .mobile-menu, .mobile-menu-link, .mobile-menu-cta,
+  .menu-open .mobile-menu-link, .menu-open .mobile-menu-cta, .menu-toggle-bar { transition: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -1,12 +1,12 @@
 ---
-title: "Alfred University"
-discipline: "Video campaign"
+title: "Alfred University: Video Campaign"
+discipline: "Alfred University"
 tagline: "Education"
 summary: "Four-part vignette campaign."
-category: Video
 tags:
   - "Video"
   - "Campaign"
+category: Video
 featured: false
 order: 47
 videos:
@@ -17,12 +17,15 @@ videos:
 ---
 
 ### The challenge
+
 Convey the breadth of programs and the depth of student-mentor relationships.
 
-### The approach
-Four intimate vignettes across disciplines (physics, ceramics, glassblowing, costume design) that let specific mentor relationships stand in for the whole institution. Show, don't list.
+### The strategy
+
+Four intimate vignettes across disciplines (physics, ceramics, glassblowing, costume design) — let specific mentor relationships stand in for the whole institution. Show, don't list.
 
 ### The outcome
+
 Four-part vignette campaign.
 
 **Role:** Creative Director

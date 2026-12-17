@@ -1,12 +1,13 @@
 ---
-title: "Jones New York"
-discipline: "Website and online marketing"
-tagline: "Empowering design"
-summary: "Nearly a decade of digital marketing for Jones New York, including the Annie Leibovitz-shot JNY Empowerment Campaign."
-category: Website
+title: "Jones New York: Website & Online Marketing"
+discipline: "Jones New York"
+tagline: "Fashion & Luxury"
+summary: "~A decade of work; flagship Annie Leibovitz campaign."
 tags:
+  - "Website"
+  - "Campaign"
   - "UX/UI"
-  - "Online marketing"
+category: Website
 thumbnail: https://cdn.prod.website-files.com/60e0cd74c44479cb68b7d657/61882b8491f90ce4866a2dae_800x650_jny.png
 cover: https://cdn.prod.website-files.com/60e0cd74c44479cb68b7d657/61e6e01409a1737b7b93cbc3_work_hero_jny.jpg
 featured: false
@@ -18,4 +19,16 @@ gallery:
   - image: https://cdn.prod.website-files.com/60e0cd74c44479cb68b7d657/6189cc0c91715e8081a59802_1920x1080_jny_empowerment.png
 ---
 
-For almost a decade I've created online digital marketing initiatives for the Jones New York brand. One of the most prominent of these was the JNY Empowerment Campaign, shot by Annie Leibovitz in NYC's Grand Central Station. With her sleek photographs of modern working women, the website exudes empowerment and sophistication.
+### The challenge
+
+Carry a major fashion brand's online presence and marketing over nearly a decade.
+
+### The strategy
+
+Anchor the brand on empowerment — the JNY Empowerment Campaign, shot by Annie Leibovitz in Grand Central, casting modern working women as the brand's center of gravity. A nearly decade-long relationship built on a clear, ownable idea.
+
+### The outcome
+
+~A decade of work; flagship Annie Leibovitz campaign.
+
+**Role:** Creative Director & Designer

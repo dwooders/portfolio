@@ -1,12 +1,13 @@
 ---
-title: "NTENT"
-discipline: "Branding and online marketing"
-tagline: "Context is everything"
-summary: "Logo, brand guidelines and website for the launch of a semantic search company."
-category: Branding
+title: "NTENT: Branding & Website"
+discipline: "NTENT"
+tagline: "Tech & Consulting"
+summary: "Identity system + launch website."
 tags:
+  - "Branding/Identity"
+  - "Website"
   - "UX/UI"
-  - "Branding"
+category: Branding
 thumbnail: https://cdn.prod.website-files.com/60e0cd74c44479cb68b7d657/612ec4abd24cf96e4824e901_800x650_ntent.png
 cover: https://cdn.prod.website-files.com/60e0cd74c44479cb68b7d657/614ba7d9c9859eadc09b307b_work_hero_ntent.jpg
 featured: false
@@ -18,7 +19,16 @@ gallery:
   - image: https://cdn.prod.website-files.com/60e0cd74c44479cb68b7d657/6124f20b7ff633470371aa72_1240_ntent2.jpg
 ---
 
-NTENT is the new standard for search. With software powered by natural-language processing and machine learning, customers get a trusted view before they click.
+### The challenge
 
-### Launching a brand
-In creating the brand identity, we created a logo, brand guidelines, and a new and comprehensive website showcasing the breadth of the company's offerings.
+Launch a search company (NLP + machine learning) with a credible identity.
+
+### The strategy
+
+A full launch kit — logo, brand guidelines, and a website covering the whole offering — establishing a technical company as a trustworthy brand from day one.
+
+### The outcome
+
+Identity system + launch website.
+
+**Role:** Creative Director & Designer

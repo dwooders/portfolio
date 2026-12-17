@@ -1,11 +1,12 @@
 ---
-title: "Collectrium"
-discipline: "Online marketing"
-tagline: "Securing art collections"
-summary: "Modernizing the online positioning of Christie's art-collection management platform."
-category: Website
+title: "Collectrium: Online Marketing (a Christie's company)"
+discipline: "Collectrium"
+tagline: "Tech & Consulting"
+summary: "Website + marketing platform."
 tags:
+  - "Website"
   - "UX/UI"
+category: Website
 thumbnail: https://cdn.prod.website-files.com/60e0cd74c44479cb68b7d657/6188687d9578c44921bdd8a6_800x650_collectrium.png
 cover: https://cdn.prod.website-files.com/60e0cd74c44479cb68b7d657/614cd6ac2ef6655a1b364ce1_work_hero_collectrium.jpg
 featured: false
@@ -16,4 +17,16 @@ gallery:
   - image: https://cdn.prod.website-files.com/60e0cd74c44479cb68b7d657/6140bed429149646bd578761_1280_collectrium1.png
 ---
 
-If you ever wanted to oversee your art collection remotely, Christie's company Collectrium brings the art world into the digital age with a management tool that services the entire range of industry activities. As creative director, I oversaw the modernization of the brand's online positioning by creating a website and marketing platform that even the Old Masters could appreciate.
+### The challenge
+
+Bring art-collection management — and the art world — into the digital age.
+
+### The strategy
+
+A website and management platform for remotely overseeing art collections, modernizing a Christie's company's online positioning — enterprise software made to feel worthy of the art world it serves.
+
+### The outcome
+
+Website + marketing platform.
+
+**Role:** Creative Director

@@ -1,13 +1,13 @@
 ---
-title: "Vertical Search Works"
-discipline: "Video and product"
+title: "Vertical Search Works: Video + Product"
+discipline: "Vertical Search Works (VSW)"
 tagline: "Tech & Consulting"
 summary: "Brand-building video + UX work; three-video set."
-category: Video
 tags:
   - "Video"
   - "UX/UI"
-  - "Motion"
+  - "Motion Graphics"
+category: Video
 featured: false
 order: 43
 videos:
@@ -17,12 +17,15 @@ videos:
 ---
 
 ### The challenge
+
 Build a brand and explain semantic-search products for targeted industries.
 
-### The approach
-Lead with use-cases: a company overview, FeatureLink (products placed beside relevant content), and a Nike concept app, showing the search tech through tangible applications rather than theory.
+### The strategy
+
+Lead with use-cases: a company overview, FeatureLink (products placed beside relevant content), and a Nike concept app — showing the search tech through tangible applications rather than theory.
 
 ### The outcome
+
 Brand-building video + UX work; three-video set.
 
-**Role:** Creative Director: directed/animated overview; scripted + designed FeatureLink
+**Role:** Creative Director — directed/animated overview; scripted + designed FeatureLink

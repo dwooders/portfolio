@@ -15,7 +15,7 @@ const all = (await getCollection('work', ({ data }) => !data.draft)).sort((a, b)
         </div>
         <div class="cs-right">
           <p class="cs-desc">Websites, video, motion, and brand work for clients large and small.</p>
-          <span class="cs-index-link">{String(all.length).padStart(2, '0')} projects</span>
+          <span class="cs-index-link cs-all-link">{String(all.length).padStart(2, '0')} projects</span>
         </div>
       </div>
       <div class="cs-grid">

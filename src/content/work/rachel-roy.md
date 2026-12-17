@@ -1,13 +1,13 @@
 ---
-title: "Rachel Roy"
-discipline: "Branding and online marketing"
+title: "Rachel Roy: Branding & Online Marketing"
+discipline: "Rachel Roy"
 tagline: "Fashion & Luxury"
 summary: "Brand + social + lookbook/showroom films."
-category: Branding
 tags:
-  - "Branding"
+  - "Branding/Identity"
   - "Video"
   - "Campaign"
+category: Branding
 featured: false
 order: 27
 videos:
@@ -16,12 +16,15 @@ videos:
 ---
 
 ### The challenge
+
 Shape a fashion brand's online experience from its inception.
 
-### The approach
-Brand, social, and lookbook content from the start, including a 2010 spring-collection lookbook film and documentation of the Bryant Park showroom build-out. Define the brand voice early and keep feeding it.
+### The strategy
+
+Brand, social, and lookbook content from the start — including a 2010 spring-collection lookbook film and documentation of the Bryant Park showroom build-out. Define the brand voice early and keep feeding it.
 
 ### The outcome
+
 Brand + social + lookbook/showroom films.
 
 **Role:** Creative Director & Designer
