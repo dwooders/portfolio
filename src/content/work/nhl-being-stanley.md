@@ -1,5 +1,5 @@
 ---
-title: "NHL: Being Stanley (animated series)"
+title: "Animated Series"
 discipline: "NHL"
 tagline: "Sports & Entertainment"
 summary: "Aired on NHL.com during the playoffs; won an Emmy for online entertainment."
@@ -8,15 +8,15 @@ tags:
   - "Motion Graphics"
   - "Campaign"
 category: Video
-featured: true
-order: 48
-featuredOrder: 48
 videos:
   - url: https://player.vimeo.com/video/317694761
   - url: https://player.vimeo.com/video/317695014
   - url: https://player.vimeo.com/video/317695342
   - url: https://player.vimeo.com/video/317695445
   - url: https://player.vimeo.com/video/317695523
+featured: true
+order: 7
+featuredOrder: 7
 ---
 
 ### The challenge

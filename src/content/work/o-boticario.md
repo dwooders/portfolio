@@ -7,10 +7,10 @@ tags:
   - "Motion Graphics"
   - "Campaign"
 category: Video
-featured: false
-order: 45
 videos:
   - url: https://player.vimeo.com/video/135491843
+featured: false
+order: 46
 ---
 
 ### The challenge

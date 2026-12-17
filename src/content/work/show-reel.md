@@ -6,10 +6,10 @@ summary: "The portfolio's front door and fastest proof of range."
 tags:
   - "Video"
 category: Video
-featured: false
-order: 49
 videos:
   - url: https://player.vimeo.com/video/676882436
+featured: false
+order: 49
 ---
 
 ### The challenge

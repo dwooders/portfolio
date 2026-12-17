@@ -8,9 +8,9 @@ tags:
   - "Website"
   - "UX/UI"
 category: Branding
-featured: false
-order: 25
 liveUrl: https://digitalcontentnext.org
+featured: false
+order: 27
 ---
 
 ### The challenge

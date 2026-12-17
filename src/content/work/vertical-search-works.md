@@ -8,12 +8,12 @@ tags:
   - "UX/UI"
   - "Motion Graphics"
 category: Video
-featured: false
-order: 43
 videos:
   - url: https://player.vimeo.com/video/510395549
   - url: https://player.vimeo.com/video/510391734
   - url: https://player.vimeo.com/video/510395846
+featured: false
+order: 44
 ---
 
 ### The challenge

@@ -7,11 +7,11 @@ tags:
   - "Music Video"
   - "Video"
 category: Video
-featured: false
-order: 34
 videos:
   - url: https://www.youtube.com/embed/801sv9HgcfQ
   - url: https://player.vimeo.com/video/317733552
+featured: false
+order: 36
 ---
 
 ### The challenge

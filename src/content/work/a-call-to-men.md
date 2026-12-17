@@ -8,12 +8,12 @@ tags:
   - "Campaign"
   - "Branding/Identity"
 category: Video
-featured: false
-order: 29
 videos:
   - url: https://player.vimeo.com/video/317700049
   - url: https://player.vimeo.com/video/480057954
   - url: https://player.vimeo.com/video/317700592
+featured: false
+order: 31
 ---
 
 ### The challenge

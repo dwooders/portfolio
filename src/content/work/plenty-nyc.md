@@ -6,11 +6,11 @@ summary: "A decade-plus agency with a blue-chip roster."
 tags:
   - "Agency"
 category: Branding
+videos:
+  - url: https://player.vimeo.com/video/512645452
 featured: true
 order: 5
 featuredOrder: 5
-videos:
-  - url: https://player.vimeo.com/video/512645452
 ---
 
 ### The challenge

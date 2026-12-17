@@ -8,9 +8,8 @@ tags:
   - "Interactive"
   - "Campaign"
 category: Website
-featured: true
-featuredOrder: 18
-order: 18
+featured: false
+order: 20
 ---
 
 ### The challenge

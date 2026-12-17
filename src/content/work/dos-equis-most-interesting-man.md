@@ -7,9 +7,8 @@ tags:
   - "Campaign"
   - "Website"
 category: Website
-featured: true
-order: 6
-featuredOrder: 6
+featured: false
+order: 8
 ---
 
 ### The challenge

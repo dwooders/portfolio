@@ -1,5 +1,5 @@
 ---
-title: "Heineken D&T"
+title: "Bar Finder"
 discipline: "Heineken USA"
 tagline: "Beauty & CPG"
 summary: "Bar Finder locator app plus a set of explainer videos for Heineken USA's digital products."
@@ -10,7 +10,7 @@ tags:
   - "Motion Graphics"
 category: Website
 featured: false
-order: 12
+order: 14
 ---
 
 ### The challenge

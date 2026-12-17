@@ -1,5 +1,5 @@
 ---
-title: "Deloitte: Strategic Marketing (explainer suite)"
+title: "Strategic Marketing"
 discipline: "Deloitte"
 tagline: "Tech & Consulting"
 summary: "A multi-year relationship and a library of 15+ films across Deloitte's product suite."
@@ -9,9 +9,6 @@ tags:
 category: Video
 thumbnail: https://cdn.prod.website-files.com/60e0cd74c44479cb68b7d657/61635b1321df9cbaa1059667_800x650_deloitte.png
 cover: https://cdn.prod.website-files.com/60e0cd74c44479cb68b7d657/6182a7154ec9f310a66b6dd5_work_hero_deloitte.jpg
-featured: true
-order: 42
-featuredOrder: 42
 videos:
   - title: "Deloitte Analytics Objects"
     url: https://player.vimeo.com/video/480082136
@@ -35,6 +32,9 @@ videos:
     url: https://player.vimeo.com/video/317701603
   - title: "CompareEdge"
     url: https://player.vimeo.com/video/480074964
+featured: true
+order: 6
+featuredOrder: 6
 ---
 
 ### The challenge

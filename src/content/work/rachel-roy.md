@@ -8,11 +8,11 @@ tags:
   - "Video"
   - "Campaign"
 category: Branding
-featured: false
-order: 27
 videos:
   - url: https://player.vimeo.com/video/155579387
   - url: https://player.vimeo.com/video/161244242
+featured: false
+order: 29
 ---
 
 ### The challenge

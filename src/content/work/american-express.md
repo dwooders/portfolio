@@ -8,7 +8,7 @@ tags:
   - "Branding/Identity"
 category: Branding
 featured: false
-order: 20
+order: 22
 ---
 
 ### The challenge

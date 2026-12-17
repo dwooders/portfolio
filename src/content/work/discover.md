@@ -9,8 +9,6 @@ tags:
 category: Video
 thumbnail: https://cdn.prod.website-files.com/60e0cd74c44479cb68b7d657/612ec79ad38dcc79eef92756_800x650_discover.png
 cover: https://cdn.prod.website-files.com/60e0cd74c44479cb68b7d657/614bb11c8651762589d6e617_work_hero_discover.jpg
-featured: false
-order: 39
 videos:
   - title: "Website overview"
     url: https://player.vimeo.com/video/317704566
@@ -18,6 +16,8 @@ videos:
     url: https://player.vimeo.com/video/317704491
   - title: "Engage 365"
     url: https://player.vimeo.com/video/480542596
+featured: false
+order: 41
 ---
 
 ### The challenge

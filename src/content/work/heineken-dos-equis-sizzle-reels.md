@@ -8,7 +8,7 @@ tags:
   - "Motion Graphics"
 category: Video
 featured: false
-order: 8
+order: 10
 ---
 
 ### The challenge

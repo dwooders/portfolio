@@ -7,10 +7,10 @@ tags:
   - "Video"
   - "Motion Graphics"
 category: Video
-featured: false
-order: 32
 videos:
   - url: https://player.vimeo.com/video/317708512
+featured: false
+order: 34
 ---
 
 ### The challenge

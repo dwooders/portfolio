@@ -7,8 +7,6 @@ tags:
   - "Video"
   - "Motion Graphics"
 category: Video
-featured: false
-order: 44
 videos:
   - title: "Customer Engagement"
     url: https://player.vimeo.com/video/500120234
@@ -16,6 +14,8 @@ videos:
     url: https://player.vimeo.com/video/480076847
   - title: "TMT"
     url: https://player.vimeo.com/video/500120421
+featured: false
+order: 45
 ---
 
 ### The challenge

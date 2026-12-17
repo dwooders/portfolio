@@ -7,13 +7,13 @@ tags:
   - "Video"
   - "Campaign"
 category: Video
-featured: false
-order: 47
 videos:
   - url: https://player.vimeo.com/video/491820176
   - url: https://player.vimeo.com/video/317698928
   - url: https://player.vimeo.com/video/317699077
   - url: https://player.vimeo.com/video/491821493
+featured: false
+order: 48
 ---
 
 ### The challenge

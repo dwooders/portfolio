@@ -8,10 +8,10 @@ tags:
   - "Website"
   - "Video"
 category: Website
-featured: false
-order: 22
 videos:
   - url: https://player.vimeo.com/video/317729942
+featured: false
+order: 24
 ---
 
 ### The challenge

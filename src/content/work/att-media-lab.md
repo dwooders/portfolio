@@ -7,14 +7,14 @@ tags:
   - "Interactive"
   - "Motion Graphics"
 category: Website
-featured: false
-order: 30
 videos:
   - url: https://player.vimeo.com/video/89712955
   - url: https://player.vimeo.com/video/317704848
   - url: https://player.vimeo.com/video/317705326
   - url: https://player.vimeo.com/video/317705393
   - url: https://player.vimeo.com/video/317705463
+featured: false
+order: 32
 ---
 
 ### The challenge

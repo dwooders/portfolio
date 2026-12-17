@@ -10,14 +10,14 @@ tags:
 category: Website
 thumbnail: https://cdn.prod.website-files.com/60e0cd74c44479cb68b7d657/618827119578c49479bc5045_800x650_indigo_rd.png
 cover: https://cdn.prod.website-files.com/60e0cd74c44479cb68b7d657/61897bb1b552d4b8ab4bd5e6_work_hero_indigord.jpg
-featured: false
-order: 36
 videos:
   - title: "Lookbook campaign"
     url: https://player.vimeo.com/video/317704153
 gallery:
   - image: https://cdn.prod.website-files.com/60e0cd74c44479cb68b7d657/6290ecd5f3a20bbe4b2edcb9_1920x1080_indigo_rd1.png
   - image: https://cdn.prod.website-files.com/60e0cd74c44479cb68b7d657/6290ece72d3e0de9c215dbe8_1920x1080_indigo_rd2.png
+featured: false
+order: 38
 ---
 
 ### The challenge
