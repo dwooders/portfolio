@@ -33,8 +33,8 @@ videos:
   - title: "CompareEdge"
     url: https://player.vimeo.com/video/480074964
 featured: true
-order: 6
-featuredOrder: 6
+order: 5
+featuredOrder: 5
 ---
 
 ### The challenge

@@ -15,8 +15,8 @@ videos:
   - url: https://player.vimeo.com/video/317695445
   - url: https://player.vimeo.com/video/317695523
 featured: true
-order: 7
-featuredOrder: 7
+order: 6
+featuredOrder: 6
 ---
 
 ### The challenge

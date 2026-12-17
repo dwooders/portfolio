@@ -8,9 +8,9 @@ tags:
 category: Branding
 videos:
   - url: https://player.vimeo.com/video/512645452
-featured: true
-order: 5
-featuredOrder: 5
+featured: false
+order: 7
+featuredOrder: 7
 ---
 
 ### The challenge
