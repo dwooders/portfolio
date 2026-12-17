@@ -9,7 +9,7 @@ tags:
   - "UX/UI"
   - "Campaign"
 featured: false
-order: 12
+order: 10
 ---
 
 Ongoing small-business work for local restaurants: Webflow websites with full menu catalogs in the CMS, plus social posts.

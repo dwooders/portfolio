@@ -9,7 +9,7 @@ tags:
   - "Video"
   - "Interactive"
 featured: false
-order: 26
+order: 24
 videos:
   - url: https://player.vimeo.com/video/317697745
 ---

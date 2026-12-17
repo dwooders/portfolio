@@ -9,8 +9,9 @@ tags:
   - "Motion"
   - "E-commerce"
   - "UX/UI"
-featured: false
-order: 16
+featured: true
+order: 3
+featuredOrder: 3
 ---
 
 ### The challenge

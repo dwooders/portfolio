@@ -8,8 +8,8 @@ tags:
   - "Campaign"
   - "Website"
 featured: true
-order: 7
-featuredOrder: 4
+order: 6
+featuredOrder: 6
 ---
 
 ### The approach

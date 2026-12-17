@@ -8,8 +8,9 @@ tags:
   - "Video"
   - "Motion"
   - "Campaign"
-featured: false
-order: 10
+featured: true
+order: 48
+featuredOrder: 48
 videos:
   - url: https://player.vimeo.com/video/317694761
   - url: https://player.vimeo.com/video/317695014

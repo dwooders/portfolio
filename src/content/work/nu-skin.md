@@ -10,9 +10,8 @@ tags:
   - "Scriptwriting"
 thumbnail: https://cdn.prod.website-files.com/60e0cd74c44479cb68b7d657/618826da05f7db3115011b79_800x650_nu_skin.png
 cover: https://cdn.prod.website-files.com/60e0cd74c44479cb68b7d657/6189879d83cb65b9ce4db8ba_work_hero_nuskin.jpg
-featured: true
-order: 43
-featuredOrder: 6
+featured: false
+order: 41
 videos:
   - title: "Conference film"
     url: https://player.vimeo.com/video/496614741

@@ -9,8 +9,9 @@ tags:
   - "UX/UI"
   - "Video"
   - "Motion"
-featured: false
-order: 18
+featured: true
+order: 5
+featuredOrder: 5
 videos:
   - url: https://player.vimeo.com/video/512645452
 ---

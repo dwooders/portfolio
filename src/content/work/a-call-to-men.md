@@ -9,7 +9,7 @@ tags:
   - "Campaign"
   - "Branding"
 featured: false
-order: 31
+order: 29
 videos:
   - url: https://player.vimeo.com/video/317700049
   - url: https://player.vimeo.com/video/480057954

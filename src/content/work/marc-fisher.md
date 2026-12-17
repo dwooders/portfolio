@@ -9,7 +9,7 @@ tags:
   - "E-commerce"
   - "UX/UI"
 featured: false
-order: 33
+order: 31
 ---
 
 ### The challenge

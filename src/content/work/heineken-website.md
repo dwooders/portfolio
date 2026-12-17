@@ -8,7 +8,7 @@ tags:
   - "Website"
   - "UX/UI"
 featured: false
-order: 2
+order: 7
 ---
 
 ### The challenge

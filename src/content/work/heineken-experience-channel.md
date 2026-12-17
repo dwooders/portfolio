@@ -10,7 +10,7 @@ tags:
   - "Interactive"
 featured: true
 order: 4
-featuredOrder: 3
+featuredOrder: 4
 ---
 
 ### The challenge

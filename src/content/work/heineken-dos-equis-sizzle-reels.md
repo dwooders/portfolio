@@ -8,7 +8,7 @@ tags:
   - "Video"
   - "Motion"
 featured: false
-order: 9
+order: 8
 ---
 
 ### The challenge

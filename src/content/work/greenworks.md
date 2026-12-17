@@ -10,8 +10,9 @@ tags:
   - "E-commerce"
   - "Video"
   - "Website"
-featured: false
+featured: true
 order: 1
+featuredOrder: 1
 ---
 
 ### The challenge

@@ -8,7 +8,7 @@ tags:
   - "UX/UI"
   - "Branding"
 featured: false
-order: 22
+order: 20
 ---
 
 ### The challenge
