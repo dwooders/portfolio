@@ -1,6 +1,6 @@
 ---
-title: "Sizzle Reels (Heineken / Dos Equis)"
-discipline: "Heineken / Dos Equis"
+title: "Sizzle Reels"
+discipline: "Heineken USA"
 tagline: "Beauty & CPG"
 summary: "Brand sizzle reels."
 tags:

@@ -1,5 +1,5 @@
 ---
-title: "Dos Equis: Most Interesting Man"
+title: "Most Interesting Man"
 discipline: "Dos Equis"
 tagline: "Beauty & CPG"
 summary: "Campaign creative integrated into the Dos Equis landing page."

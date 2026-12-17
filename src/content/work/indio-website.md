@@ -1,5 +1,5 @@
 ---
-title: "Indio: Website Redesign"
+title: "Website Redesign"
 discipline: "Indio"
 tagline: "Beauty & CPG"
 summary: "Full website redesign."

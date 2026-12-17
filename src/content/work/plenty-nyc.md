@@ -1,5 +1,5 @@
 ---
-title: "Plenty NYC: Digital Marketing Agency"
+title: "Digital Marketing Agency"
 discipline: "Plenty NYC"
 tagline: "Agency"
 summary: "A decade-plus agency with a blue-chip roster."

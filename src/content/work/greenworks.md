@@ -1,6 +1,6 @@
 ---
 title: "Greenwrks"
-discipline: "Heineken USA"
+discipline: "Dentsu"
 tagline: "Beauty & CPG"
 summary: "Revision rounds halved, from four to two, by capturing client notes iteratively in Figma. Video grew from nothing to owning all video production for the Green Network — Heineken USA's annual distributor conference in Las Vegas — around eight videos in the most recent year, all running on simultaneous timelines: steering parallel storyboards and client revision rounds across every one at once. Five years of sustained leadership; streamlined production and client collaboration across the account."
 tags:

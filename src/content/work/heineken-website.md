@@ -1,5 +1,5 @@
 ---
-title: "Website / Homepage Restructure"
+title: "Website Redesign"
 discipline: "Heineken"
 tagline: "Beauty & CPG"
 summary: "Homepage restructure surfacing products to the front end."
