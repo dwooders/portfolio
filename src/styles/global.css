@@ -889,9 +889,11 @@ p { margin: 0; }
   color: #262626;
 }
 .cs-meta {
-  font-size: 13px;
-  color: #757575;
-  letter-spacing: 0.02em;
+  margin-top: 6px;
+  font-size: 17px;
+  font-weight: 700;
+  color: #262626;
+  letter-spacing: 0.01em;
 }
 .cs-view {
   font-size: 11px;
