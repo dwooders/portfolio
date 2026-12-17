@@ -47,7 +47,7 @@ const loopSecs = Math.round(run.reduce((n, t) => n + t.name.length + 4, 0) * 0.4
 </div></div>
 
 <script>
-  // As the band scrolls into view it fades in, and its words appear one by one from left to
+  // As the band scrolls into view it fades in as a thin line, opens vertically, and its words appear one by one from left to
   // right; scrolling back up hides them again. The band keeps drifting, so
   // each word's place on screen decides when it shows.
   const band = document.querySelector<HTMLElement>('.marquee-band');
@@ -64,8 +64,14 @@ const loopSecs = Math.round(run.reduce((n, t) => n + t.name.length + 4, 0) * 0.4
       // 0 until the band is 20% of the way up the window, 1 by the time
       // it's 65% of the way up.
       const p = Math.min(1, Math.max(0, (vh * 0.8 - top) / (vh * 0.45)));
-      // The band itself fades in over the first half of that range.
-      band.style.opacity = Math.min(1, p * 2).toFixed(3);
+      // The band fades in as a 1px black line, then quickly opens vertically
+      // to its full height (clip from the middle outwards).
+      band.style.opacity = Math.min(1, p * 6).toFixed(3);
+      const o = Math.min(1, Math.max(0, (p - 0.08) / 0.3));
+      const eo = 1 - Math.pow(1 - o, 3);
+      const half = Math.max(0, band.offsetHeight / 2 - 0.5);
+      const cut = (half * (1 - eo)).toFixed(2);
+      band.style.clipPath = eo >= 1 ? '' : `inset(${cut}px -1px ${cut}px -1px)`;
       const edge = p * 1.08 * vw;
       for (const b of bits) {
         const x = b.getBoundingClientRect().left;
