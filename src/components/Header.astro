@@ -29,7 +29,7 @@ const links = [
   </div>
 </header>
 
-<!-- Phones and small tablets: full-screen menu that slides in from the left. -->
+<!-- Phones and tablets: full-screen menu that slides in from the left. -->
 <div class="mobile-menu" id="mobile-menu" aria-hidden="true" inert>
   <nav class="mobile-menu-nav" aria-label="Main">
     {links.map((l, i) => (
@@ -63,7 +63,7 @@ const links = [
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape' && root.classList.contains('menu-open')) { set(false); btn.focus(); }
     });
-    window.matchMedia('(min-width: 761px)').addEventListener('change', function (m) { if (m.matches) set(false); });
+    window.matchMedia('(min-width: 1025px)').addEventListener('change', function (m) { if (m.matches) set(false); });
   });
 </script>
 

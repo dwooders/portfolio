@@ -1453,11 +1453,11 @@ img { max-width: 100%; }
 }
 
 /* ============================================================
-   MOBILE MENU (≤760px): hamburger + full-screen black panel
+   MOBILE + TABLET MENU (≤1024px): hamburger + full-screen black panel
    that slides in from the left, links following in a stagger.
    ============================================================ */
 .menu-toggle, .mobile-menu { display: none; }
-@media (max-width: 760px) {
+@media (max-width: 1024px) {
   .header-nav, .header-cta { display: none; }
   .menu-toggle {
     display: inline-flex; flex-direction: column; justify-content: center; gap: 6px;
@@ -1477,7 +1477,7 @@ img { max-width: 100%; }
   .mobile-menu {
     display: flex; flex-direction: column; justify-content: center;
     position: fixed; inset: 0; z-index: 49; /* just under the header, so the X stays on top */
-    padding: 96px 28px 40px;
+    padding: 112px clamp(20px, 6vw, 64px) 48px;
     background: #0a0a0a; color: #fff;
     transform: translateX(-100%);
     visibility: hidden;
@@ -1516,7 +1516,7 @@ img { max-width: 100%; }
   }
   .mobile-menu-cta:hover { background: #fff; color: #0a0a0a; }
 }
-@media (max-width: 760px) and (prefers-reduced-motion: reduce) {
+@media (max-width: 1024px) and (prefers-reduced-motion: reduce) {
   .mobile-menu, .menu-open .mobile-menu, .mobile-menu-link, .mobile-menu-cta,
   .menu-open .mobile-menu-link, .menu-open .mobile-menu-cta, .menu-toggle-bar { transition: none; }
 }
