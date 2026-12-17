@@ -5,7 +5,8 @@
 // towards the middle), and settle back to one straight line as they meet.
 // Their length follows real loading progress
 // (document, fonts, above-the-fold images). When everything has loaded they meet
-// in the middle, send out one ripple, fade, and the page opens from that point.
+// in the middle, burst into a quick ring of concentric circles, fade, and the
+// page opens from that point.
 // On narrow portrait screens the lines run from the top and the bottom instead.
 //
 // window.dwLoader.setProgress(0-1) can feed it from elsewhere; progress only
@@ -15,7 +16,7 @@
   <svg class="cf-svg" width="100%" height="100%" fill="none">
     <path class="cf-line cf-river" />
     <path class="cf-line cf-woods" />
-    <circle class="cf-ripple" r="0" />
+    <g class="cf-burst"></g>
   </svg>
   <p class="cf-caption">gathering…</p>
 </div>
@@ -31,7 +32,18 @@
   var svg = el.querySelector('.cf-svg');
   var river = el.querySelector('.cf-river');
   var woods = el.querySelector('.cf-woods');
-  var ripple = el.querySelector('.cf-ripple');
+  // Burst: concentric rings that radiate out from where the lines meet, plus a dot.
+  var burst = el.querySelector('.cf-burst');
+  var NS = 'http://www.w3.org/2000/svg', RINGS = 5, RING_GAP = 65, RING_MS = 620;
+  var rings = [];
+  for (var ri = 0; ri < RINGS; ri++) {
+    var c = document.createElementNS(NS, 'circle');
+    c.setAttribute('class', 'cf-ring'); c.setAttribute('r', '0');
+    burst.appendChild(c); rings.push(c);
+  }
+  var dot = document.createElementNS(NS, 'circle');
+  dot.setAttribute('class', 'cf-dot'); dot.setAttribute('r', '0');
+  burst.appendChild(dot);
   var caption = el.querySelector('.cf-caption');
 
   var MIN_MS = 900;     // never flash, and leave the ripples a moment
@@ -122,7 +134,7 @@
     half = (vert ? H : W) / 2;
     amp = Math.max(5, Math.min(11, (vert ? W : H) * 0.013));
     svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
-    ripple.setAttribute('cx', W / 2); ripple.setAttribute('cy', H / 2);
+    rings.concat([dot]).forEach(function (c) { c.setAttribute('cx', W / 2); c.setAttribute('cy', H / 2); });
   }
   layout();
   window.addEventListener('resize', layout);
@@ -170,7 +182,7 @@
   // Shown progress follows the real one on a soft spring (slow start,
   // gentle settle), and can't run ahead of the minimum display time.
   var shown = 0, vel = 0, last = t0, metAt = 0;
-  var RIPPLE_MS = 1150, FADE_AT = 120, FADE_MS = 520, OPEN_AT = 260, OPEN_MS = 950;
+  var RIPPLE_MS = RING_GAP * (RINGS - 1) + RING_MS, FADE_AT = 120, FADE_MS = 520, OPEN_AT = 260, OPEN_MS = 950;
 
   function frame(now) {
     var dt = Math.min(0.25, (now - last) / 1000); last = now;
@@ -192,10 +204,19 @@
 
     if (metAt) {
       var e = now - metAt;
-      // One ripple out from the meeting point.
+      // A quick burst of concentric rings from the meeting point, each a beat
+      // behind the last and reaching a little further; a dot pops at the centre.
       var rp = Math.min(1, e / RIPPLE_MS);
-      ripple.setAttribute('r', (easeOut(rp) * Math.max(W, H) * 0.16).toFixed(1));
-      ripple.style.opacity = (rp < 0.08 ? rp / 0.08 : 1 - easeOut((rp - 0.08) / 0.92)).toFixed(3);
+      var reach = Math.min(W, H) * 0.2 + 40;
+      for (var q = 0; q < RINGS; q++) {
+        var u = Math.max(0, Math.min(1, (e - q * RING_GAP) / RING_MS));
+        var ring = rings[q];
+        ring.setAttribute('r', (easeOut(u) * reach * (0.45 + 0.14 * q)).toFixed(1));
+        ring.style.opacity = (u <= 0 || u >= 1 ? 0 : (u < 0.12 ? u / 0.12 : 1 - (u - 0.12) / 0.88) * (1 - q * 0.12)).toFixed(3);
+        ring.style.strokeWidth = (1.8 - 1.2 * u).toFixed(2);
+      }
+      var du = Math.min(1, e / 360);
+      dot.setAttribute('r', (Math.sin(Math.PI * du) * 4.5).toFixed(2));
       // The lines fade.
       var lf = Math.max(0, Math.min(1, (e - FADE_AT) / FADE_MS));
       svg.style.setProperty('--cf-lines', (1 - lf).toFixed(3));
@@ -235,7 +256,8 @@
     opacity: var(--cf-lines, 1);
   }
   .cf-river, .cf-woods { stroke-width: 1.25; }
-  .cf-ripple { fill: none; stroke: #262626; stroke-width: 1.1; opacity: 0; }
+  .cf-ring { fill: none; stroke: #262626; stroke-width: 1.8; opacity: 0; }
+  .cf-dot { fill: #262626; }
   .cf-caption {
     position: absolute;
     left: 50%;
