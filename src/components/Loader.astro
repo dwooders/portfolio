@@ -5,7 +5,7 @@
 // towards the middle), and settle back to one straight line as they meet.
 // Their length follows real loading progress
 // (document, fonts, above-the-fold images). When everything has loaded they meet
-// in the middle, burst into a quick ring of concentric circles, fade, and the
+// in the middle, burst into a few small rings that turn wavy as they spread, fade, and the
 // page opens from that point.
 // On narrow portrait screens the lines run from the top and the bottom instead.
 //
@@ -34,12 +34,23 @@
   var woods = el.querySelector('.cf-woods');
   // Burst: concentric rings that radiate out from where the lines meet, plus a dot.
   var burst = el.querySelector('.cf-burst');
-  var NS = 'http://www.w3.org/2000/svg', RINGS = 5, RING_GAP = 65, RING_MS = 620;
+  var NS = 'http://www.w3.org/2000/svg', RINGS = 3, RING_GAP = 90, RING_MS = 720;
   var rings = [];
   for (var ri = 0; ri < RINGS; ri++) {
-    var c = document.createElementNS(NS, 'circle');
-    c.setAttribute('class', 'cf-ring'); c.setAttribute('r', '0');
+    var c = document.createElementNS(NS, 'path');
+    c.setAttribute('class', 'cf-ring');
     burst.appendChild(c); rings.push(c);
+  }
+  // A ring of radius r around the centre. Near the centre it is a true circle;
+  // the further out it travels, the more its edge wobbles into a wave.
+  function ringPath(r, wav, phase) {
+    var cx = W / 2, cy = H / 2, N = 72, d = '';
+    for (var i = 0; i <= N; i++) {
+      var a = (i / N) * Math.PI * 2;
+      var rr = r + wav * (Math.sin(a * 6 + phase) * 0.7 + Math.sin(a * 9 - phase * 1.3) * 0.3);
+      d += (i ? 'L' : 'M') + (cx + Math.cos(a) * rr).toFixed(1) + ' ' + (cy + Math.sin(a) * rr).toFixed(1);
+    }
+    return d + 'Z';
   }
   var dot = document.createElementNS(NS, 'circle');
   dot.setAttribute('class', 'cf-dot'); dot.setAttribute('r', '0');
@@ -134,7 +145,7 @@
     half = (vert ? H : W) / 2;
     amp = Math.max(5, Math.min(11, (vert ? W : H) * 0.013));
     svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
-    rings.concat([dot]).forEach(function (c) { c.setAttribute('cx', W / 2); c.setAttribute('cy', H / 2); });
+    dot.setAttribute('cx', W / 2); dot.setAttribute('cy', H / 2);
   }
   layout();
   window.addEventListener('resize', layout);
@@ -207,16 +218,20 @@
       // A quick burst of concentric rings from the meeting point, each a beat
       // behind the last and reaching a little further; a dot pops at the centre.
       var rp = Math.min(1, e / RIPPLE_MS);
-      var reach = Math.min(W, H) * 0.2 + 40;
+      var reach = Math.min(W, H) * 0.06 + 34;
       for (var q = 0; q < RINGS; q++) {
         var u = Math.max(0, Math.min(1, (e - q * RING_GAP) / RING_MS));
         var ring = rings[q];
-        ring.setAttribute('r', (easeOut(u) * reach * (0.45 + 0.14 * q)).toFixed(1));
-        ring.style.opacity = (u <= 0 || u >= 1 ? 0 : (u < 0.12 ? u / 0.12 : 1 - (u - 0.12) / 0.88) * (1 - q * 0.12)).toFixed(3);
-        ring.style.strokeWidth = (1.8 - 1.2 * u).toFixed(2);
+        var r = easeOut(u) * reach * (0.7 + 0.2 * q);
+        // Waviness grows with distance from the centre.
+        var f = r / reach;
+        ring.setAttribute('d', u > 0 && u < 1 ? ringPath(r, f * f * 5.5, e / 140 + q * 1.7) : '');
+        var peak = 0.5 - q * 0.12;
+        ring.style.opacity = (u <= 0 || u >= 1 ? 0 : (u < 0.1 ? u / 0.1 : Math.pow(1 - (u - 0.1) / 0.9, 1.4)) * peak).toFixed(3);
+        ring.style.strokeWidth = (1 - 0.55 * u).toFixed(2);
       }
       var du = Math.min(1, e / 360);
-      dot.setAttribute('r', (Math.sin(Math.PI * du) * 4.5).toFixed(2));
+      dot.setAttribute('r', (Math.sin(Math.PI * du) * 2.5).toFixed(2));
       // The lines fade.
       var lf = Math.max(0, Math.min(1, (e - FADE_AT) / FADE_MS));
       svg.style.setProperty('--cf-lines', (1 - lf).toFixed(3));
@@ -256,7 +271,7 @@
     opacity: var(--cf-lines, 1);
   }
   .cf-river, .cf-woods { stroke-width: 1.25; }
-  .cf-ring { fill: none; stroke: #262626; stroke-width: 1.8; opacity: 0; }
+  .cf-ring { fill: none; stroke: #262626; stroke-width: 1; stroke-linejoin: round; opacity: 0; }
   .cf-dot { fill: #262626; }
   .cf-caption {
     position: absolute;
