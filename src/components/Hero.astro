@@ -269,7 +269,7 @@ const intervalMs = Math.max(1, Number(h.rotateSeconds) || 4) * 1000;
     const startAfter = (from: number, rv: number) =>
       window.setTimeout(start, Math.max(0, from + rv + (Number(rot.dataset.rotIn) || 0) + 900 - performance.now()));
     if (rootCl.contains('is-gathering')) document.addEventListener('dw:revealed', () => startAfter(performance.now(), 350), { once: true });
-    else startAfter(0, rootCl.contains('is-quick') ? 500 : 0);
+    else startAfter(0, rootCl.contains('is-quick') ? 900 : 0);
     reduce.addEventListener?.('change', start);
     document.addEventListener('visibilitychange', () => (document.hidden ? window.clearInterval(timer) : start()));
 

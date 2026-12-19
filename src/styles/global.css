@@ -73,6 +73,7 @@ p { margin: 0; }
    window. Its bottom edge curves up in the middle (corners trail).
    ============================================================ */
 .page-reveal { display: none; }
+.pr-burst { position: absolute; inset: 0; display: block; overflow: visible; pointer-events: none; }
 .is-quick .page-reveal {
   display: block;
   position: fixed;
@@ -111,9 +112,9 @@ p { margin: 0; }
    taupe panel down over the page (its bottom edge leads in the middle),
    then the next page opens covered and runs the same lift, much quicker
    and without the loader. */
-.is-revealing.is-quick { --rv: 500ms; }
-.is-revealing.is-quick .page-reveal { animation: page-reveal 800ms cubic-bezier(0.77, 0, 0.18, 1) 120ms both; }
-.is-revealing.is-quick .page-reveal::after { animation: page-reveal-flatten 800ms cubic-bezier(0.77, 0, 0.18, 1) 120ms both; }
+.is-revealing.is-quick { --rv: 900ms; }
+.is-revealing.is-quick .page-reveal { animation: page-reveal 800ms cubic-bezier(0.77, 0, 0.18, 1) 560ms both; }
+.is-revealing.is-quick .page-reveal::after { animation: page-reveal-flatten 800ms cubic-bezier(0.77, 0, 0.18, 1) 560ms both; }
 .page-cover {
   position: fixed;
   inset: 0;

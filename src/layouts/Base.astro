@@ -63,6 +63,53 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
   </head>
   <body>
     <div class="page-reveal" aria-hidden="true"></div>
+    <script is:inline>
+      // Moving between pages: the same burst as the first-visit loader
+      // (Loader.astro) plays in the middle of the taupe panel, then the panel lifts.
+      (function () {
+        var html = document.documentElement;
+        var panel = document.querySelector('.page-reveal');
+        if (!panel || !html.classList.contains('is-quick')) return;
+        var NS = 'http://www.w3.org/2000/svg', RINGS = 3, GAP = 90, MS = 720;
+        var svg = document.createElementNS(NS, 'svg');
+        svg.setAttribute('class', 'pr-burst'); svg.setAttribute('aria-hidden', 'true');
+        svg.setAttribute('width', '100%'); svg.setAttribute('height', '100%');
+        var rings = [];
+        for (var i = 0; i < RINGS; i++) {
+          var c = document.createElementNS(NS, 'path');
+          c.setAttribute('fill', 'none'); c.setAttribute('stroke', '#262626'); c.setAttribute('stroke-linejoin', 'round');
+          c.style.opacity = '0'; svg.appendChild(c); rings.push(c);
+        }
+        var dot = document.createElementNS(NS, 'circle');
+        dot.setAttribute('fill', '#262626'); dot.setAttribute('r', '0'); svg.appendChild(dot);
+        panel.appendChild(svg);
+        function ease(x) { return 1 - Math.pow(1 - x, 3); }
+        function ringPath(cx, cy, r, wav, ph) {
+          for (var i = 0, d = ''; i <= 72; i++) {
+            var a = (i / 72) * Math.PI * 2;
+            var rr = r + wav * (Math.sin(a * 6 + ph) * 0.7 + Math.sin(a * 9 - ph * 1.3) * 0.3);
+            d += (i ? 'L' : 'M') + (cx + Math.cos(a) * rr).toFixed(1) + ' ' + (cy + Math.sin(a) * rr).toFixed(1);
+          }
+          return d + 'Z';
+        }
+        var t0 = 0, END = GAP * (RINGS - 1) + MS;
+        function frame(now) {
+          if (!t0) t0 = now;
+          var e = now - t0, W = innerWidth, H = innerHeight, cx = W / 2, cy = H / 2;
+          var reach = Math.min(W, H) * 0.06 + 34;
+          for (var q = 0; q < RINGS; q++) {
+            var u = Math.max(0, Math.min(1, (e - q * GAP) / MS));
+            var r = ease(u) * reach * (0.7 + 0.2 * q), f = r / reach;
+            rings[q].setAttribute('d', u > 0 && u < 1 ? ringPath(cx, cy, r, f * f * 5.5, e / 140 + q * 1.7) : '');
+            rings[q].style.opacity = (u <= 0 || u >= 1 ? 0 : (u < 0.1 ? u / 0.1 : Math.pow(1 - (u - 0.1) / 0.9, 1.4)) * (0.5 - q * 0.12)).toFixed(3);
+            rings[q].style.strokeWidth = (1 - 0.55 * u).toFixed(2);
+          }
+          dot.setAttribute('r', (Math.sin(Math.PI * Math.min(1, e / 360)) * 2.5).toFixed(2));
+          if (e < END) requestAnimationFrame(frame); else svg.remove();
+        }
+        requestAnimationFrame(frame);
+      })();
+    </script>
     <Loader />
     <div class="page-cover" aria-hidden="true"></div>
     <div class="cursor-ring" aria-hidden="true"></div>
