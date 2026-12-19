@@ -1,0 +1,16 @@
+{
+  "kicker": "(05) — About",
+  "headlineLine1": "A practice",
+  "headlineBold": "built on",
+  "headlineOutline": "craft.",
+  "paragraphs": [
+    "Davy Woodward is a creative director and designer based in New York and available worldwide. He works with brands to provide strategic user experience, motion graphics and identity design.",
+    "Over 15+ years he has created websites and videos for top-tier brands and startups, including Deloitte, Vogue, Samsung, American Express, Discover, Nu Skin, Jones New York and the NHL."
+  ],
+  "stats": [
+    { "number": "15+", "label": "Years practicing" },
+    { "number": "50+", "label": "Archived projects" },
+    { "number": "30+", "label": "Brands served" },
+    { "number": "03", "label": "Disciplines" }
+  ]
+}
