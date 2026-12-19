@@ -1392,7 +1392,14 @@ img { max-width: 100%; }
   overflow-wrap: anywhere;
 }
 .hero-reel { align-self: flex-start; }
-.ct-btn-link { display: inline-block; text-align: center; }
+.ct-btn-link {
+  display: inline-block; text-align: center;
+  will-change: transform;
+  transition: background 120ms var(--ease), color 120ms var(--ease);
+}
+/* Magnetic, like the nav CTA: fills white on hover. */
+.ct-btn-link:hover, .ct-btn-link:focus-visible { background: #fff; color: #0a0a0a; }
+.ct-btn-label { display: inline-block; will-change: transform; }
 .page-top { padding-top: 160px; }
 
 .case { background: var(--page-bg); border-bottom: 1px solid var(--line); padding-bottom: 80px; }
