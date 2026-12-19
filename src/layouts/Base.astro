@@ -83,6 +83,13 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
         var dot = document.createElementNS(NS, 'circle');
         dot.setAttribute('fill', '#262626'); dot.setAttribute('r', '0'); svg.appendChild(dot);
         panel.appendChild(svg);
+        // Random streak lengths and spacing for the lift (see .page-reveal::before).
+        for (var sz = [], ps = [], k = 0; k < 22; k++) {
+          sz.push('1px ' + Math.round(5 + Math.random() * Math.random() * 70) + 'vh');
+          ps.push((2 + (k * 96) / 21 + (Math.random() - 0.5) * 3.5).toFixed(1) + '% 100%');
+        }
+        panel.style.setProperty('--streak-size', sz.join(', '));
+        panel.style.setProperty('--streak-pos', ps.join(', '));
         function ease(x) { return 1 - Math.pow(1 - x, 3); }
         function ringPath(cx, cy, r, wav, ph) {
           for (var i = 0, d = ''; i <= 72; i++) {

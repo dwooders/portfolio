@@ -154,7 +154,8 @@ p { margin: 0; }
    to underline the downward motion. Base.astro gives them random lengths
    and spacing on each click (--streak-size / --streak-pos); these are the
    fallbacks. They fade as it lands. */
-.page-cover::before {
+.page-cover::before,
+.is-quick .page-reveal::before {
   content: "";
   position: absolute;
   inset: 0;
@@ -167,6 +168,8 @@ p { margin: 0; }
   transform-origin: 50% 100%;
 }
 .is-leaving .page-cover::before { animation: page-cover-streaks 650ms cubic-bezier(0.77, 0, 0.18, 1) both; }
+/* The same streaks on the next page's panel as it lifts away. */
+.is-revealing.is-quick .page-reveal::before { animation: page-cover-streaks 800ms cubic-bezier(0.77, 0, 0.18, 1) 560ms both; }
 @keyframes page-cover-streaks {
   0% { opacity: 0; transform: scaleY(0.6); }
   30% { opacity: 0.85; transform: scaleY(1.25); }
