@@ -245,6 +245,17 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
       e.preventDefault();
       if (html.classList.contains('is-leaving')) return;
       html.classList.add('is-leaving');
+      // Random streak lengths and spacing for this drop (see .page-cover::before).
+      const cover = document.querySelector<HTMLElement>('.page-cover');
+      if (cover) {
+        const n = 22, size: string[] = [], pos: string[] = [];
+        for (let i = 0; i < n; i++) {
+          size.push(`1px ${Math.round(5 + Math.random() * Math.random() * 70)}vh`);
+          pos.push(`${(2 + (i * 96) / (n - 1) + (Math.random() - 0.5) * 3.5).toFixed(1)}% 100%`);
+        }
+        cover.style.setProperty('--streak-size', size.join(', '));
+        cover.style.setProperty('--streak-pos', pos.join(', '));
+      }
       try { sessionStorage.setItem('dw-nav', '1'); } catch {}
       setTimeout(() => { location.href = url.href; }, 680);
     });
