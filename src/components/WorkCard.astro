@@ -3,14 +3,13 @@ import type { CollectionEntry } from 'astro:content';
 interface Props { entry: CollectionEntry<'work'>; index: number }
 const { entry, index } = Astro.props;
 const d = entry.data;
-const fig = String(index + 1).padStart(2, '0');
 ---
 <a href={`/work/${entry.id}/`} class="cs-card" data-tilt>
   <div class="cs-card-head">
     <div>
-      <div class="cs-fig">FIG. {fig}</div>
-      <h3 class="cs-title">{d.title}</h3>
-      <div class="cs-meta">{d.discipline}</div>
+      <div class="cs-fig">{d.tags.join(' · ') || d.category}</div>
+      <h3 class="cs-title">{d.discipline}</h3>
+      <div class="cs-meta">{d.title}</div>
     </div>
     <span class="cs-view">View case study</span>
   </div>
