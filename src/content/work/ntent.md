@@ -1,0 +1,34 @@
+---
+title: "Branding & Website"
+discipline: "NTENT"
+tagline: "Tech & Consulting"
+summary: "Identity system + launch website."
+tags:
+  - "Branding/Identity"
+  - "Website"
+  - "UX/UI"
+category: Branding
+thumbnail: https://cdn.prod.website-files.com/60e0cd74c44479cb68b7d657/612ec4abd24cf96e4824e901_800x650_ntent.png
+cover: https://cdn.prod.website-files.com/60e0cd74c44479cb68b7d657/614ba7d9c9859eadc09b307b_work_hero_ntent.jpg
+gallery:
+  - image: https://cdn.prod.website-files.com/60e0cd74c44479cb68b7d657/62bc3dc62ce68c892df3e1ef_ntent.jpg
+  - image: https://cdn.prod.website-files.com/60e0cd74c44479cb68b7d657/620259f5a593fc6768e0bea5_1920x1080_ntent2.png
+  - image: https://cdn.prod.website-files.com/60e0cd74c44479cb68b7d657/6124f20e14a91fee31cb6881_1240_ntent3.jpg
+  - image: https://cdn.prod.website-files.com/60e0cd74c44479cb68b7d657/6124f20b7ff633470371aa72_1240_ntent2.jpg
+featured: false
+order: 18
+---
+
+### The challenge
+
+Launch a search company (NLP + machine learning) with a credible identity.
+
+### The strategy
+
+A full launch kit — logo, brand guidelines, and a website covering the whole offering — establishing a technical company as a trustworthy brand from day one.
+
+### The outcome
+
+Identity system + launch website.
+
+**Role:** Creative Director & Designer

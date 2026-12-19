@@ -1,0 +1,298 @@
+---
+// "Confluence" page loader (first visits only; Base.astro adds html.is-gathering).
+// Two clean waterlines grow in, one from each side, like a horizon closing.
+// They start straight, ripple as loading nears 100% (small waves running
+// towards the middle), and settle back to one straight line as they meet.
+// Their length follows real loading progress
+// (document, fonts, above-the-fold images). When everything has loaded they meet
+// in the middle, burst into a few small rings that turn wavy as they spread, fade, and the
+// page opens from that point.
+// On narrow portrait screens the lines run from the top and the bottom instead.
+//
+// window.dwLoader.setProgress(0-1) can feed it from elsewhere; progress only
+// ever moves forward. Reduced motion: a plain crossfade once loaded.
+---
+<div class="cf" aria-hidden="true">
+  <svg class="cf-svg" width="100%" height="100%" fill="none">
+    <path class="cf-line cf-river" />
+    <path class="cf-line cf-woods" />
+    <g class="cf-burst"></g>
+  </svg>
+  <p class="cf-caption">gathering…</p>
+</div>
+<script is:inline>
+(function () {
+  var html = document.documentElement;
+  var el = document.querySelector('.cf');
+  if (!el) return;
+  if (!html.classList.contains('is-gathering')) { el.remove(); return; }
+  el.classList.add('cf-live');
+
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var svg = el.querySelector('.cf-svg');
+  var river = el.querySelector('.cf-river');
+  var woods = el.querySelector('.cf-woods');
+  // Burst: concentric rings that radiate out from where the lines meet, plus a dot.
+  var burst = el.querySelector('.cf-burst');
+  var NS = 'http://www.w3.org/2000/svg', RINGS = 3, RING_GAP = 90, RING_MS = 720;
+  var rings = [];
+  for (var ri = 0; ri < RINGS; ri++) {
+    var c = document.createElementNS(NS, 'path');
+    c.setAttribute('class', 'cf-ring');
+    burst.appendChild(c); rings.push(c);
+  }
+  // A ring of radius r around the centre. Near the centre it is a true circle;
+  // the further out it travels, the more its edge wobbles into a wave.
+  function ringPath(r, wav, phase) {
+    var cx = W / 2, cy = H / 2, N = 72, d = '';
+    for (var i = 0; i <= N; i++) {
+      var a = (i / N) * Math.PI * 2;
+      var rr = r + wav * (Math.sin(a * 6 + phase) * 0.7 + Math.sin(a * 9 - phase * 1.3) * 0.3);
+      d += (i ? 'L' : 'M') + (cx + Math.cos(a) * rr).toFixed(1) + ' ' + (cy + Math.sin(a) * rr).toFixed(1);
+    }
+    return d + 'Z';
+  }
+  var dot = document.createElementNS(NS, 'circle');
+  dot.setAttribute('class', 'cf-dot'); dot.setAttribute('r', '0');
+  burst.appendChild(dot);
+  var caption = el.querySelector('.cf-caption');
+
+  var MIN_MS = 900;     // never flash, and leave the ripples a moment
+  var MAX_MS = 12000;   // a stalled request shouldn't hold the page hostage
+  var t0 = performance.now();
+
+  // ---- Real progress ------------------------------------------------------
+  var target = 0;
+  var parts = { dom: 0, fonts: 0, imgs: 0 };
+  function setProgress(p) {
+    p = Math.max(0, Math.min(1, +p || 0));
+    if (p > target) target = p;
+  }
+  function recompute() {
+    if (document.readyState === 'complete') return setProgress(1);
+    setProgress(0.1 + 0.25 * parts.dom + 0.25 * parts.fonts + 0.4 * parts.imgs);
+  }
+  window.dwLoader = { setProgress: setProgress, get progress() { return target; } };
+
+  function watchImages() {
+    // Eager images only: lazy ones wait for scrolling and would never finish.
+    var imgs = [].filter.call(document.images, function (i) { return i.loading !== 'lazy'; });
+    var total = imgs.length, done = 0;
+    if (!total) { parts.imgs = 1; return recompute(); }
+    function tick() { done++; parts.imgs = done / total; recompute(); }
+    imgs.forEach(function (i) {
+      if (i.complete) tick();
+      else { i.addEventListener('load', tick, { once: true }); i.addEventListener('error', tick, { once: true }); }
+    });
+  }
+  function onReady() { parts.dom = 1; watchImages(); recompute(); }
+  if (document.readyState !== 'loading') onReady();
+  else document.addEventListener('DOMContentLoaded', onReady, { once: true });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { parts.fonts = 1; recompute(); });
+  else parts.fonts = 1;
+  window.addEventListener('load', function () { setProgress(1); }, { once: true });
+  setTimeout(function () { setProgress(1); }, MAX_MS);
+  recompute();
+
+  // ---- Hand-off to the page -------------------------------------------------
+  var released = false;
+  function release() {
+    if (released) return;
+    released = true;
+    html.classList.remove('is-gathering');
+    document.dispatchEvent(new CustomEvent('dw:revealed'));
+  }
+  function finish() { release(); el.remove(); html.classList.remove('is-loading'); delete window.dwLoader; }
+
+  // Caption only shows if loading takes a moment.
+  setTimeout(function () { if (el.isConnected) caption.classList.add('is-on'); }, 350);
+
+  if (reduce) {
+    (function wait() {
+      if (target >= 1 && performance.now() - t0 >= MIN_MS) {
+        el.classList.add('cf-fade');
+        release();
+        setTimeout(finish, 520);
+      } else setTimeout(wait, 50);
+    })();
+    return;
+  }
+
+  // ---- Drawing ----------------------------------------------------------------
+  // The site's easing curve, cubic-bezier(0.77, 0, 0.18, 1): slow start, soft settle.
+  function bez(x1, y1, x2, y2) {
+    return function (x) {
+      if (x <= 0) return 0; if (x >= 1) return 1;
+      var t = x;
+      for (var i = 0; i < 6; i++) {
+        var cx = 3 * x1 * t * (1 - t) * (1 - t) + 3 * x2 * t * t * (1 - t) + t * t * t - x;
+        var d = 3 * x1 * (1 - t) * (1 - 3 * t) + 3 * x2 * t * (2 - 3 * t) + 3 * t * t;
+        if (Math.abs(d) < 1e-6) break;
+        t -= cx / d;
+      }
+      t = Math.max(0, Math.min(1, t));
+      return 3 * y1 * t * (1 - t) * (1 - t) + 3 * y2 * t * t * (1 - t) + t * t * t;
+    };
+  }
+  var easeSite = bez(0.77, 0, 0.18, 1);
+  var easeOut = bez(0.22, 1, 0.36, 1);
+
+
+  var W = 0, H = 0, vert = false, half = 0, amp = 0;
+  function layout() {
+    W = window.innerWidth; H = window.innerHeight;
+    vert = W < 700 && H > W;
+    half = (vert ? H : W) / 2;
+    amp = Math.max(5, Math.min(11, (vert ? W : H) * 0.013));
+    svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+    dot.setAttribute('cx', W / 2); dot.setAttribute('cy', H / 2);
+  }
+  layout();
+  window.addEventListener('resize', layout);
+
+  // Offsets from the centre line. Both fall to zero at the edge and at the
+  // middle, so the two lines meet cleanly.
+  function env(s) { var u = Math.min(1, s / half); return Math.pow(Math.sin(Math.PI * u), 0.85); }
+  var TAU = Math.PI * 2;
+  // Ripple strength over progress: none until ~55%, swells, then dies away to
+  // exactly zero at 100%, so the line resolves straight.
+  function swell(p) {
+    var u = (p - 0.55) / 0.45;
+    if (u <= 0 || u >= 1) return 0;
+    return Math.pow(Math.sin(Math.PI * u), 1.4);
+  }
+  var waveA = 0, waveLen = 0; // set each frame
+  // Small waves that run along each line towards the middle, strongest just
+  // behind the advancing tip (like a wake) and fading back towards the edge.
+  function waveOff(phase) {
+    return function (s, t) {
+      if (waveA <= 0) return 0;
+      var behind = Math.max(0, waveLen - s);
+      var wake = Math.exp(-behind / (half * 0.42)) * Math.min(1, behind / 28) + 0.18 * env(s);
+      return amp * waveA * wake * (
+        0.62 * Math.sin(s * TAU / 74 - t * 7.5 + phase) +
+        0.38 * Math.sin(s * TAU / 31 - t * 11 + phase * 1.7));
+    };
+  }
+  var riverOff = waveOff(0.0), woodsOff = waveOff(2.1);
+  // Point at distance s from a line's starting edge (river: left/top,
+  // woods: right/bottom), shifted off the centre line by off.
+  function pt(fromEnd, s, off) {
+    if (vert) return [W / 2 + off, fromEnd ? H - s : s];
+    return [fromEnd ? W - s : s, H / 2 + off];
+  }
+  function pathOf(fromEnd, len, offFn, t) {
+    if (len < 0.5) return '';
+    var d = '', step = 5;
+    for (var s = 0; s <= len + step - 0.001; s += step) {
+      var ss = Math.min(s, len), p = pt(fromEnd, ss, offFn(ss, t));
+      d += (d ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1);
+    }
+    return d;
+  }
+  // Shown progress follows the real one on a soft spring (slow start,
+  // gentle settle), and can't run ahead of the minimum display time.
+  var shown = 0, vel = 0, last = t0, metAt = 0;
+  var RIPPLE_MS = RING_GAP * (RINGS - 1) + RING_MS, FADE_AT = 120, FADE_MS = 520, OPEN_AT = 260, OPEN_MS = 950;
+
+  function frame(now) {
+    var dt = Math.min(0.25, (now - last) / 1000); last = now;
+    var t = (now - t0) / 1000;
+    if (!metAt) {
+      var goal = Math.min(target, (now - t0) / MIN_MS);
+      var k = 55, c = 2 * Math.sqrt(k);
+      // Small fixed steps keep the spring true to real time on slow frames.
+      for (var n = Math.ceil(dt / 0.008), h = dt / n, j = 0; j < n; j++) {
+        vel += (k * (goal - shown) - c * vel) * h;
+        shown = Math.max(0, Math.min(1, shown + vel * h));
+      }
+      if (target >= 1 && goal >= 1 && shown > 0.994) { shown = 1; metAt = now; caption.classList.remove('is-on'); }
+    }
+    var len = shown * half;
+    waveA = swell(shown); waveLen = len;
+    river.setAttribute('d', pathOf(false, len, riverOff, t));
+    woods.setAttribute('d', pathOf(true, len, woodsOff, t));
+
+    if (metAt) {
+      var e = now - metAt;
+      // A quick burst of concentric rings from the meeting point, each a beat
+      // behind the last and reaching a little further; a dot pops at the centre.
+      var rp = Math.min(1, e / RIPPLE_MS);
+      var reach = Math.min(W, H) * 0.06 + 34;
+      for (var q = 0; q < RINGS; q++) {
+        var u = Math.max(0, Math.min(1, (e - q * RING_GAP) / RING_MS));
+        var ring = rings[q];
+        var r = easeOut(u) * reach * (0.7 + 0.2 * q);
+        // Waviness grows with distance from the centre.
+        var f = r / reach;
+        ring.setAttribute('d', u > 0 && u < 1 ? ringPath(r, f * f * 5.5, e / 140 + q * 1.7) : '');
+        var peak = 0.5 - q * 0.12;
+        ring.style.opacity = (u <= 0 || u >= 1 ? 0 : (u < 0.1 ? u / 0.1 : Math.pow(1 - (u - 0.1) / 0.9, 1.4)) * peak).toFixed(3);
+        ring.style.strokeWidth = (1 - 0.55 * u).toFixed(2);
+      }
+      var du = Math.min(1, e / 360);
+      dot.setAttribute('r', (Math.sin(Math.PI * du) * 2.5).toFixed(2));
+      // The lines fade.
+      var lf = Math.max(0, Math.min(1, (e - FADE_AT) / FADE_MS));
+      svg.style.setProperty('--cf-lines', (1 - lf).toFixed(3));
+      // The page opens from the meeting point.
+      if (e >= OPEN_AT) {
+        release();
+        var op = Math.min(1, (e - OPEN_AT) / OPEN_MS);
+        var R = easeSite(op) * (Math.hypot(W, H) / 2 + 40);
+        var g = 'radial-gradient(circle at 50% 50%, transparent ' + R.toFixed(1) + 'px, #000 ' + (R + 1.5).toFixed(1) + 'px)';
+        el.style.webkitMaskImage = g; el.style.maskImage = g;
+        if (op >= 1 && rp >= 1) return finish();
+      }
+    }
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+</script>
+
+<style is:global>
+  /* Confluence loader: the site's taupe ground, ink hairlines, serif caption. */
+  .cf { display: none; }
+  .cf.cf-live {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    background: #ada49b;
+    pointer-events: none;
+  }
+  .cf-svg { position: absolute; inset: 0; display: block; overflow: visible; }
+  .cf-line {
+    stroke: #262626;
+    stroke-width: 1.25;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    opacity: var(--cf-lines, 1);
+  }
+  .cf-river, .cf-woods { stroke-width: 1.25; }
+  .cf-ring { fill: none; stroke: #262626; stroke-width: 1; stroke-linejoin: round; opacity: 0; }
+  .cf-dot { fill: #262626; }
+  .cf-caption {
+    position: absolute;
+    left: 50%;
+    top: calc(50% + 46px);
+    transform: translateX(-50%);
+    margin: 0;
+    font-family: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+    font-style: italic;
+    font-size: 15px;
+    letter-spacing: 0.04em;
+    color: #262626;
+    opacity: 0;
+    transition: opacity 600ms cubic-bezier(0.2, 0, 0.2, 1);
+  }
+  .cf-caption.is-on { opacity: 0.6; }
+  @media (max-width: 699px) and (orientation: portrait) {
+    .cf-caption { top: 50%; left: calc(50% + 22px); transform: translateY(-50%); }
+  }
+  .cf.cf-fade { opacity: 0; transition: opacity 500ms ease; }
+  /* Hold the page's own load animations until the loader opens. */
+  .is-gathering body > :not(.cf),
+  .is-gathering body > :not(.cf) * { animation-play-state: paused !important; }
+</style>

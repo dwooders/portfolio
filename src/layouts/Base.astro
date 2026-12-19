@@ -1,0 +1,246 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Loader from '../components/Loader.astro';
+import settings from '../data/settings.json';
+
+interface Props {
+  title?: string;
+  description?: string;
+  image?: string;
+  active?: string;
+}
+const { title, description = settings.description, image, active = 'home' } = Astro.props;
+const pageTitle = title ? `${title} — Davy Woodward` : settings.siteTitle;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical} />
+    {image && <meta property="og:image" content={image} />}
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <script is:inline>
+      // First visits: the Confluence loader (Loader.astro) holds the page
+      // until it has loaded. Moving between pages of this site: a quick taupe
+      // panel lift instead (.page-reveal in global.css).
+      (function () {
+        var html = document.documentElement;
+        var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+        var quick = false;
+        try { quick = sessionStorage.getItem('dw-nav') === '1'; sessionStorage.removeItem('dw-nav'); } catch (e) {}
+        if (!quick && document.referrer) {
+          try { quick = new URL(document.referrer).origin === location.origin; } catch (e) {}
+        }
+        // Back/forward to a page of this site counts too.
+        try { if (!quick && performance.getEntriesByType('navigation')[0].type === 'back_forward') quick = true; } catch (e) {}
+        if (quick && reduce) return;
+        html.classList.add('is-revealing', 'is-loading', quick ? 'is-quick' : 'is-gathering');
+      })();
+    </script>
+    <style is:inline>
+      /* Until the page's own stylesheet has painted the taupe panel, keep the
+         window taupe, so moving between pages never flashes the page colour. */
+      html.is-loading { background: #ada49b; }
+      html.is-quick body > .page-reveal { display: block; position: fixed; inset: 0; z-index: 100; background: #ada49b; pointer-events: none; }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,300;0,400;0,700;0,900;1,300;1,400;1,700;1,900&family=Unbounded:wght@200;300&family=Cormorant+Garamond:ital,wght@0,500;1,500&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <div class="page-reveal" aria-hidden="true"></div>
+    <Loader />
+    <div class="page-cover" aria-hidden="true"></div>
+    <div class="cursor-ring" aria-hidden="true"></div>
+    <div class="cursor-dot" aria-hidden="true"></div>
+    <Header active={active} />
+    <slot />
+    <script is:inline>
+      // Magnetic elements ([data-magnet="pull"]): within reach of the pointer
+      // they lean towards it on a soft spring and, with data-magnet-scale,
+      // swell a little; a [data-magnet-inner] child leans a bit further.
+      // Fine pointers only; reduced motion keeps them still.
+      document.addEventListener('DOMContentLoaded', function () {
+        var els = [].slice.call(document.querySelectorAll('[data-magnet]'));
+        if (!els.length) return;
+        if (!matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+        if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        var items = els.map(function (el) {
+          return {
+            el: el, inner: el.querySelector('[data-magnet-inner]'),
+            pull: parseFloat(el.getAttribute('data-magnet')) || 0.35,
+            reach: parseFloat(el.getAttribute('data-magnet-reach')) || 80,
+            scale: parseFloat(el.getAttribute('data-magnet-scale')) || 1,
+            innerPull: 0,
+            tx: 0, ty: 0, ts: 1, x: 0, y: 0, s: 1, vx: 0, vy: 0, vs: 0
+          };
+        });
+        items.forEach(function (it) { if (it.inner) it.innerPull = parseFloat(it.inner.getAttribute('data-magnet-inner')) || 0.2; });
+        var running = false, last = 0, px = -1e4, py = -1e4;
+        function aim() {
+          items.forEach(function (it) {
+            var r = it.el.getBoundingClientRect();
+            // Resting box: take out the current offset and the scale about the transform origin.
+            var o = getComputedStyle(it.el).transformOrigin.split(' ');
+            var ox = parseFloat(o[0]) || 0, oy = parseFloat(o[1]) || 0;
+            var w = r.width / it.s, h = r.height / it.s;
+            var cx = r.left - it.x - ox * (1 - it.s) + w / 2, cy = r.top - it.y - oy * (1 - it.s) + h / 2;
+            // Distance from the element's edge, so wide text reacts along its length.
+            var ex = Math.max(0, Math.abs(px - cx) - w / 2), ey = Math.max(0, Math.abs(py - cy) - h / 2);
+            var d = Math.hypot(ex, ey);
+            if (d < it.reach) {
+              var f = 1 - d / it.reach, ease = f * f * (3 - 2 * f);
+              it.tx = (px - cx) * it.pull * (0.55 + 0.45 * ease);
+              it.ty = (py - cy) * it.pull * (0.55 + 0.45 * ease);
+              it.ts = 1 + (it.scale - 1) * ease;
+              it.el.classList.add('is-near');
+            } else { it.tx = 0; it.ty = 0; it.ts = 1; it.el.classList.remove('is-near'); }
+          });
+        }
+        function kick() { if (!running) { running = true; last = performance.now(); requestAnimationFrame(step); } }
+        function step(now) {
+          var dt = Math.min(0.05, (now - last) / 1000); last = now;
+          var k = 170, c = 2 * Math.sqrt(k) * 0.62, busy = false;
+          items.forEach(function (it) {
+            it.vx += (k * (it.tx - it.x) - c * it.vx) * dt; it.x += it.vx * dt;
+            it.vy += (k * (it.ty - it.y) - c * it.vy) * dt; it.y += it.vy * dt;
+            it.vs += (k * (it.ts - it.s) - c * it.vs) * dt; it.s += it.vs * dt;
+            it.el.style.transform = 'translate3d(' + it.x.toFixed(2) + 'px,' + it.y.toFixed(2) + 'px,0) scale(' + it.s.toFixed(4) + ')';
+            if (it.inner) it.inner.style.transform = 'translate3d(' + (it.x * it.innerPull).toFixed(2) + 'px,' + (it.y * it.innerPull).toFixed(2) + 'px,0)';
+            if (Math.abs(it.tx - it.x) + Math.abs(it.ty - it.y) + Math.abs(it.vx) + Math.abs(it.vy) > 0.1 || Math.abs(it.ts - it.s) + Math.abs(it.vs) > 0.0005) busy = true;
+          });
+          if (busy) requestAnimationFrame(step); else running = false;
+        }
+        window.addEventListener('pointermove', function (e) { px = e.clientX; py = e.clientY; aim(); kick(); }, { passive: true });
+        document.addEventListener('pointerleave', function () { px = py = -1e4; aim(); kick(); });
+        window.addEventListener('scroll', function () { if (px > -1e4) { aim(); kick(); } }, { passive: true });
+      });
+    </script>
+    <script is:inline>
+      // Card tilt ([data-tilt]): on hover the card tips towards the pointer
+      // (up to 7 degrees) on a soft spring, with a faint sheen under the
+      // pointer, and settles flat when the pointer leaves.
+      // Fine pointers only; reduced motion keeps cards flat.
+      document.addEventListener('DOMContentLoaded', function () {
+        if (!matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+        if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        var MAX = 7;
+        [].forEach.call(document.querySelectorAll('[data-tilt]'), function (el) {
+          var t = { rx: 0, ry: 0, g: 0 }, c = { rx: 0, ry: 0, g: 0 }, v = { rx: 0, ry: 0, g: 0 };
+          var gx = 50, gy = 50, running = false, last = 0;
+          function step(now) {
+            var dt = Math.min(0.05, (now - last) / 1000); last = now;
+            var k = 120, d = 2 * Math.sqrt(k) * 0.8, busy = false;
+            for (var key in t) {
+              v[key] += (k * (t[key] - c[key]) - d * v[key]) * dt; c[key] += v[key] * dt;
+              if (Math.abs(t[key] - c[key]) + Math.abs(v[key]) > 0.002) busy = true;
+            }
+            el.style.setProperty('--rx', c.rx.toFixed(3) + 'deg');
+            el.style.setProperty('--ry', c.ry.toFixed(3) + 'deg');
+            el.style.setProperty('--glare', Math.max(0, c.g).toFixed(3));
+            el.style.setProperty('--gx', gx.toFixed(1) + '%');
+            el.style.setProperty('--gy', gy.toFixed(1) + '%');
+            if (busy) requestAnimationFrame(step); else running = false;
+          }
+          function kick() { if (!running) { running = true; last = performance.now(); requestAnimationFrame(step); } }
+          el.addEventListener('pointermove', function (e) {
+            if (e.pointerType !== 'mouse') return;
+            var r = el.getBoundingClientRect();
+            var nx = (e.clientX - r.left) / r.width - 0.5, ny = (e.clientY - r.top) / r.height - 0.5;
+            t.ry = nx * 2 * MAX; t.rx = -ny * 2 * MAX; t.g = 1;
+            gx = (nx + 0.5) * 100; gy = (ny + 0.5) * 100;
+            kick();
+          });
+          el.addEventListener('pointerleave', function () { t.rx = 0; t.ry = 0; t.g = 0; kick(); });
+        });
+      });
+    </script>
+  </body>
+</html>
+<script>
+  // Take the reveal panel out of the page once it has lifted off. (The
+  // is-revealing class stays: it holds the hero's delayed fade timings.)
+  const panel = document.querySelector<HTMLElement>('.page-reveal');
+  // (The loader's own animations bubble up here too, so check which one ended.)
+  panel?.addEventListener('animationend', (e) => {
+    if (e.target === panel && e.animationName === 'page-reveal' && !e.pseudoElement) {
+      panel.remove();
+      document.documentElement.classList.remove('is-loading');
+    }
+  });
+
+  // Leaving for another page on this site: drop the cover over this one
+  // first, then go. (New tabs, downloads, same-page anchors and modified
+  // clicks go straight through.)
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const html = document.documentElement;
+    document.addEventListener('click', (e) => {
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      const a = (e.target as Element).closest?.('a[href]') as HTMLAnchorElement | null;
+      if (!a || (a.target && a.target !== '_self') || a.hasAttribute('download')) return;
+      const url = new URL(a.href, location.href);
+      if (url.origin !== location.origin || !/^https?:|^file:/.test(url.protocol)) return;
+      if (url.pathname === location.pathname && url.search === location.search) return; // anchors on this page
+      e.preventDefault();
+      if (html.classList.contains('is-leaving')) return;
+      html.classList.add('is-leaving');
+      try { sessionStorage.setItem('dw-nav', '1'); } catch {}
+      setTimeout(() => { location.href = url.href; }, 680);
+    });
+    // Coming back with the browser's back button can restore this page as it
+    // was left: lift the cover off again.
+    window.addEventListener('pageshow', (e) => { if (e.persisted) html.classList.remove('is-leaving'); });
+  }
+
+  // Custom cursor (mouse/trackpad only): the dot tracks the pointer exactly,
+  // the ring eases after it and catches up.
+  const dot = document.querySelector<HTMLElement>('.cursor-dot');
+  const ring = document.querySelector<HTMLElement>('.cursor-ring');
+  if (dot && ring && matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    document.documentElement.classList.add('has-cursor');
+    let x = -100, y = -100, rx = -100, ry = -100, vx = 0, vy = 0, raf = 0;
+    const place = (el: HTMLElement, px: number, py: number) => {
+      el.style.transform = `translate3d(${px}px, ${py}px, 0) translate(-50%, -50%)`;
+    };
+    // The ring is on a soft spring: it starts slowly (so it trails a bit
+    // more), picks up speed, then eases gently onto the dot.
+    const STIFF = 0.07, DAMP = 0.58;
+    const follow = () => {
+      if (still) { rx = x; ry = y; vx = vy = 0; }
+      else {
+        vx = (vx + (x - rx) * STIFF) * DAMP;
+        vy = (vy + (y - ry) * STIFF) * DAMP;
+        rx += vx; ry += vy;
+      }
+      place(ring, rx, ry);
+      const busy = Math.abs(x - rx) + Math.abs(y - ry) + Math.abs(vx) + Math.abs(vy) > 0.05;
+      raf = busy ? requestAnimationFrame(follow) : 0;
+    };
+    window.addEventListener('pointermove', (e) => {
+      if (e.pointerType !== 'mouse') return;
+      x = e.clientX; y = e.clientY;
+      if (rx < -50) { rx = x; ry = y; }
+      place(dot, x, y);
+      document.documentElement.classList.add('cursor-on');
+      if (!raf) raf = requestAnimationFrame(follow);
+    }, { passive: true });
+    document.addEventListener('mouseleave', () => document.documentElement.classList.remove('cursor-on'));
+    // Over anything clickable, the ring fills in.
+    const HOVERABLE = 'a, button, [role="button"], label, summary, select, input, textarea, .cs-card';
+    document.addEventListener('pointerover', (e) => {
+      const on = !!(e.target as Element).closest?.(HOVERABLE);
+      document.documentElement.classList.toggle('cursor-hover', on);
+    });
+  }
+</script>

@@ -1,0 +1,90 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import Marquee from '../components/Marquee.astro';
+import CaseStudies from '../components/CaseStudies.astro';
+import Process from '../components/Process.astro';
+import Services from '../components/Services.astro';
+import About from '../components/About.astro';
+import Contact from '../components/Contact.astro';
+import settings from '../data/settings.json';
+---
+<Base image={settings.hero.headshot}>
+  <Hero />
+  <Marquee />
+  <CaseStudies />
+  <Process />
+  <Services />
+  <About />
+  <Contact />
+</Base>
+
+<script>
+  // Accordion: one stage open at a time.
+  document.getElementById('stages-list')?.addEventListener('click', (e) => {
+    const btn = (e.target as HTMLElement).closest('.stage-trigger');
+    if (!btn) return;
+    const row = btn.closest('.stage-row')!;
+    const wasOpen = row.classList.contains('open');
+    document.querySelectorAll('.stage-row.open').forEach((r) => {
+      r.classList.remove('open');
+      r.querySelector('.stage-trigger')?.setAttribute('aria-expanded', 'false');
+    });
+    if (!wasOpen) {
+      row.classList.add('open');
+      btn.setAttribute('aria-expanded', 'true');
+    }
+  });
+
+  // Page colour journey: off-white, easing to taupe as the intro scrolls in, then
+  // back to off-white once the ticker has scrolled past. Fully reversible.
+  {
+    const WHITE = [249, 247, 243]; // #f9f7f3 warm off-white
+    const BLUE = [181, 174, 165]; // #b5aea5 warm taupe
+    const PINK = [249, 247, 243]; // #f9f7f3 back to off-white
+    const intro = document.querySelector<HTMLElement>('.hero-intro-row');
+    const band = document.querySelector<HTMLElement>('.marquee-band');
+    const root = document.documentElement;
+    const clamp = (n: number) => Math.min(1, Math.max(0, n));
+    const mix = (a: number[], b: number[], t: number) => a.map((v, i) => Math.round(v + (b[i] - v) * t));
+    let queued = false;
+    const paint = () => {
+      queued = false;
+      if (!intro || !band) return;
+      const vh = window.innerHeight;
+      // Blue: starts with the first scroll (or once the intro peeks in, if it's
+      // below the fold) and is complete when the intro's top is 35% down the window.
+      const top = intro.getBoundingClientRect().top + window.scrollY;
+      const from = Math.max(0, top - vh);
+      const to = Math.max(from + 200, top - vh * 0.35);
+      const toBlue = clamp((window.scrollY - from) / (to - from));
+      // Pink: as the ticker's bottom edge travels from 60% of the window to the top.
+      const toPink = clamp((vh * 0.6 - band.getBoundingClientRect().bottom) / (vh * 0.6));
+      const c = mix(mix(WHITE, BLUE, toBlue), PINK, toPink);
+      root.style.setProperty('--page-bg', `rgb(${c.join(',')})`);
+      // Keep small grey labels readable on the taupe.
+      const m = mix([117, 117, 117], [74, 69, 64], toBlue * (1 - toPink));
+      root.style.setProperty('--muted', `rgb(${m.join(',')})`);
+    };
+    const kick = () => { if (!queued) { queued = true; requestAnimationFrame(paint); } };
+    window.addEventListener('scroll', kick, { passive: true });
+    window.addEventListener('resize', kick);
+    paint();
+  }
+
+  // Highlight the nav link for the section in view.
+  const navLinks = document.querySelectorAll<HTMLAnchorElement>('.nav-link[data-nav]');
+  const io = new IntersectionObserver(
+    (entries) => {
+      for (const e of entries) {
+        if (!e.isIntersecting) continue;
+        const active = document.querySelector(`.nav-link[data-nav="${e.target.id}"]`);
+        if (!active) continue;
+        navLinks.forEach((l) => l.classList.remove('is-active'));
+        active.classList.add('is-active');
+      }
+    },
+    { rootMargin: '-40% 0px -55% 0px', threshold: 0 },
+  );
+  document.querySelectorAll('section[id]').forEach((s) => io.observe(s));
+</script>

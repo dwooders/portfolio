@@ -1,0 +1,28 @@
+---
+import s from '../data/services.json';
+const left = s.groups.slice(0, 2);
+const right = s.groups.slice(2, 4);
+---
+<section id="services" class="services">
+  <div class="sv-inner">
+    <div class="sv-heading">
+      <span class="section-kicker sv-kicker">{s.kicker}</span>
+      <h2 class="sv-h2">{s.headlineStart} <span class="sv-accent">{s.headlineAccent}</span> {s.headlineEnd}</h2>
+    </div>
+    <div class="sv-grid">
+      {[[s.ledeLeft, left], [s.ledeRight, right]].map(([lede, groups]) => (
+        <div class="sv-col">
+          <p class="sv-lede">{lede as string}</p>
+          <div class="sv-subgrid">
+            {(groups as typeof s.groups).map((g) => (
+              <div>
+                <div class="sv-sub-title">{g.title}</div>
+                <ul class="sv-list">{g.items.map((it) => <li>{it}</li>)}</ul>
+              </div>
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

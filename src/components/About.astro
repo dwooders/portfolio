@@ -1,0 +1,19 @@
+---
+import a from '../data/about.json';
+---
+<section id="about" class="about">
+  <div class="ab-inner">
+    <div>
+      <div class="ab-kicker">{a.kicker}</div>
+      <h2 class="ab-h2">{a.headlineLine1}<br /><span class="ab-bold">{a.headlineBold}</span><br /><span class="ab-outline">{a.headlineOutline}</span></h2>
+    </div>
+    <div class="ab-body">
+      {a.paragraphs.map((p) => <p class="ab-p">{p}</p>)}
+      <div class="ab-stats">
+        {a.stats.map((s) => (
+          <div class="ab-stat"><div class="ab-stat-n">{s.number}</div><div class="ab-stat-l">{s.label}</div></div>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>

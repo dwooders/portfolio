@@ -1,0 +1,121 @@
+---
+import settings from '../data/settings.json';
+const { active = 'home' } = Astro.props;
+const links = [
+  { id: 'home', href: '/#home', label: 'Home' },
+  { id: 'work', href: '/#work', label: 'Case Studies' },
+  { id: 'services', href: '/#services', label: 'Services' },
+  { id: 'about', href: '/#about', label: 'About' },
+  { id: 'contact', href: '/#contact', label: 'Contact' },
+];
+---
+<header class="site-header">
+  <div class="header-inner">
+    <a href="/" class="header-logo" aria-label="Davy Woodward, home" data-magnet="0.3" data-magnet-reach="60" data-magnet-scale="1.12">
+      <span class="logo-bold">{settings.logoBold}</span>
+      <span class="logo-light">{settings.logoLight}</span>
+    </a>
+    <nav class="header-nav" aria-label="Main">
+      {links.map((l) => (
+        <a href={l.href} class:list={['nav-link', { 'is-active': l.id === active }]} data-nav={l.id}>{l.label}</a>
+      ))}
+    </nav>
+    <a href="/#contact" class="header-cta" data-magnet="0.35" data-magnet-reach="70"><span class="header-cta-label" data-magnet-inner="0.25">{settings.headerCta}</span></a>
+    <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+      <span class="menu-toggle-bar"></span>
+      <span class="menu-toggle-bar"></span>
+      <span class="menu-toggle-bar"></span>
+    </button>
+  </div>
+</header>
+
+<!-- Phones and tablets: full-screen menu that slides in from the left. -->
+<div class="mobile-menu" id="mobile-menu" aria-hidden="true" inert>
+  <nav class="mobile-menu-nav" aria-label="Main">
+    {links.map((l, i) => (
+      <a href={l.href} class:list={['mobile-menu-link', { 'is-active': l.id === active }]} style={`--i:${i}`}>
+        <span class="mobile-menu-num">{String(i + 1).padStart(2, '0')}</span>{l.label}
+      </a>
+    ))}
+  </nav>
+  <a href="/#contact" class="mobile-menu-cta" style={`--i:${links.length}`}>{settings.headerCta}</a>
+</div>
+
+<script is:inline>
+  // Mobile menu: hamburger toggles the full-screen panel; Esc, a link tap,
+  // or widening the window past the breakpoint closes it.
+  document.addEventListener('DOMContentLoaded', function () {
+    var btn = document.querySelector('.menu-toggle');
+    var menu = document.getElementById('mobile-menu');
+    if (!btn || !menu) return;
+    var root = document.documentElement;
+    function set(open) {
+      root.classList.toggle('menu-open', open);
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+      menu.setAttribute('aria-hidden', open ? 'false' : 'true');
+      if (open) menu.removeAttribute('inert'); else menu.setAttribute('inert', '');
+      var header = document.querySelector('.site-header');
+      if (open && header) header.classList.remove('is-hidden');
+    }
+    btn.addEventListener('click', function () { set(!root.classList.contains('menu-open')); });
+    menu.addEventListener('click', function (e) { if (e.target.closest('a')) set(false); });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && root.classList.contains('menu-open')) { set(false); btn.focus(); }
+    });
+    window.matchMedia('(min-width: 1025px)').addEventListener('change', function (m) { if (m.matches) set(false); });
+  });
+</script>
+
+<script>
+  // Hide the header while scrolling down, show it again on the slightest scroll up.
+  const header = document.querySelector<HTMLElement>('.site-header');
+  if (header) {
+    let lastY = window.scrollY;
+    let ticking = false;
+    // After a nav click the page scrolls on its own: keep the header pinned
+    // until the visitor scrolls by hand again.
+    let pinned = false;
+    const unpin = () => { pinned = false; };
+    const update = () => {
+      const y = Math.max(0, window.scrollY);
+      const goingDown = y > lastY;
+      // Hide as soon as the page starts moving down; show again at the very top.
+      if (pinned || y <= 0) header.classList.remove('is-hidden');
+      else if (goingDown && y - lastY > 0) header.classList.add('is-hidden');
+      else if (!goingDown && lastY - y > 0) header.classList.remove('is-hidden');
+      lastY = y;
+      ticking = false;
+    };
+    window.addEventListener('scroll', () => {
+      if (!ticking) { ticking = true; requestAnimationFrame(update); }
+    }, { passive: true });
+    header.addEventListener('click', (e) => {
+      if ((e.target as HTMLElement).closest('a')) {
+        pinned = true;
+        header.classList.remove('is-hidden');
+      }
+    });
+    window.addEventListener('wheel', unpin, { passive: true });
+    window.addEventListener('touchmove', unpin, { passive: true });
+    window.addEventListener('keydown', (e) => {
+      if (['ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', ' ', 'Home', 'End'].includes(e.key)) unpin();
+    });
+    // Moving the mouse upward (8px or more in one go) brings it back too.
+    let mouseY: number | null = null;
+    let upTravel = 0;
+    window.addEventListener('pointermove', (e) => {
+      if (e.pointerType !== 'mouse') return;
+      if (mouseY !== null) {
+        const dy = e.clientY - mouseY;
+        if (dy < 0) {
+          upTravel -= dy;
+          if (upTravel >= 8) header.classList.remove('is-hidden');
+        } else if (dy > 0) upTravel = 0;
+      }
+      mouseY = e.clientY;
+    }, { passive: true });
+    // Keyboard users tabbing into the nav should always see it.
+    header.addEventListener('focusin', () => header.classList.remove('is-hidden'));
+  }
+</script>
