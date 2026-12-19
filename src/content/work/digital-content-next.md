@@ -1,5 +1,5 @@
 ---
-title: "Digital Content Next: Rebrand & Website"
+title: "Rebrand & Website"
 discipline: "Digital Content Next"
 tagline: "Tech & Consulting"
 summary: "New identity + site at digitalcontentnext.org."

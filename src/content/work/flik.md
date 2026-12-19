@@ -1,5 +1,5 @@
 ---
-title: "Flik: UX/UI + Video"
+title: "UX/UI + Video"
 discipline: "Flik"
 tagline: "Tech & Consulting"
 summary: "App UX + launch site + promo."

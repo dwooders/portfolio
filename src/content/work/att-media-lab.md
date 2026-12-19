@@ -1,5 +1,5 @@
 ---
-title: "AT&T: Media Lab Installation"
+title: "Media Lab Installation"
 discipline: "AT&T"
 tagline: "Telecom"
 summary: "Installed interactive experience in the AdWorks Lab."

@@ -1,5 +1,5 @@
 ---
-title: "Teawolf: Branding & Website"
+title: "Branding & Website"
 discipline: "Teawolf"
 tagline: "Beauty & CPG"
 summary: "New brand identity + website tied to the acquisition."

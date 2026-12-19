@@ -1,5 +1,5 @@
 ---
-title: "Ash Footwear: Marketing Website"
+title: "Marketing Website"
 discipline: "Ash Footwear"
 tagline: "Fashion & Luxury"
 summary: "Consumer marketing site + collaboration video."

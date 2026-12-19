@@ -27,7 +27,7 @@ Websites for La Catrina of Bantam and La Casa de los Huesos, plus ongoing social
 
 **Role:** Creative Director & Designer — design, Webflow build, social
 
-### La Catrina of Croton: Social Posts
+### Social Posts
 
 **The challenge:** Keep a local restaurant's social channels active with regular, on-brand posts.
 
@@ -37,7 +37,7 @@ Websites for La Catrina of Bantam and La Casa de los Huesos, plus ongoing social
 
 **Role:** Creative Director & Designer — social content
 
-### La Catrina of Bantam: Restaurant Website
+### Restaurant Website
 
 **The challenge:** Give a restaurant a site that shows its entire menu, easy for staff to keep current.
 
@@ -47,7 +47,7 @@ Websites for La Catrina of Bantam and La Casa de los Huesos, plus ongoing social
 
 **Role:** Creative Director & Designer — design and Webflow build
 
-### La Casa de los Huesos: Restaurant Website
+### Restaurant Website
 
 **The challenge:** Give a restaurant a site that shows its entire menu, easy for staff to keep current.
 

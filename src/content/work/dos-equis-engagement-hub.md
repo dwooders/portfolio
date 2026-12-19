@@ -1,5 +1,5 @@
 ---
-title: "Dos Equis: Engagement Hub"
+title: "Engagement Hub"
 discipline: "Dos Equis"
 tagline: "Beauty & CPG"
 summary: "Launched engagement hub."

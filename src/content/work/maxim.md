@@ -1,5 +1,5 @@
 ---
-title: "Maxim: The Game Unleashed"
+title: "The Game Unleashed"
 discipline: "Maxim"
 tagline: "Sports & Entertainment"
 summary: "Launched bracket experience + opening sequence."

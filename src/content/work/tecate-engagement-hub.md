@@ -1,5 +1,5 @@
 ---
-title: "Tecate: Engagement Hub"
+title: "Engagement Hub"
 discipline: "Tecate"
 tagline: "Beauty & CPG"
 summary: "Launched engagement hub."

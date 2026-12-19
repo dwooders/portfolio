@@ -1,5 +1,5 @@
 ---
-title: "Lucy Woodward: “Kiss Me Mr. Histrionics”"
+title: "“Kiss Me Mr. Histrionics”"
 discipline: "Lucy Woodward"
 tagline: "Music"
 summary: "Directed music video."

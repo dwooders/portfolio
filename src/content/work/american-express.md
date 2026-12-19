@@ -1,5 +1,5 @@
 ---
-title: "American Express: Card Center Redesign"
+title: "Card Center Redesign"
 discipline: "American Express"
 tagline: "Finance"
 summary: "Card Center portal + 24+ cards on a shared system."

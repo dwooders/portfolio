@@ -1,5 +1,5 @@
 ---
-title: "Lucy Woodward: “Ragdoll”"
+title: "“Ragdoll” Music Video"
 discipline: "Lucy Woodward"
 tagline: "Music"
 summary: "Directed music video + BTS promo."

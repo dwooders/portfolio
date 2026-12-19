@@ -1,5 +1,5 @@
 ---
-title: "NTENT: Branding & Website"
+title: "Branding & Website"
 discipline: "NTENT"
 tagline: "Tech & Consulting"
 summary: "Identity system + launch website."

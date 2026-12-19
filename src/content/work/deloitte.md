@@ -51,7 +51,7 @@ A multi-year relationship and a library of 15+ films across Deloitte's product s
 
 **Role:** Creative Director & Designer — client coordination, design, script, post
 
-### Deloitte: M&A Growth Accelerator
+### M&A Growth Accelerator
 
 **The challenge:** M&A systems integration is complex, costly, and slow.
 
@@ -61,7 +61,7 @@ A multi-year relationship and a library of 15+ films across Deloitte's product s
 
 **Role:** Creative Director — wrote script, edited, animated
 
-### Deloitte: InsureSense
+### InsureSense
 
 **The challenge:** Reporting and analytics live in disconnected silos.
 

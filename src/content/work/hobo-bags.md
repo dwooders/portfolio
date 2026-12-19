@@ -1,5 +1,5 @@
 ---
-title: "Hobo Bags: Motion Graphics"
+title: "Motion Graphics"
 discipline: "Hobo Bags"
 tagline: "Fashion & Luxury"
 summary: "2017 collection launch piece."

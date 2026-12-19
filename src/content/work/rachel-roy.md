@@ -1,5 +1,5 @@
 ---
-title: "Rachel Roy: Branding & Online Marketing"
+title: "Branding & Online Marketing"
 discipline: "Rachel Roy"
 tagline: "Fashion & Luxury"
 summary: "Brand + social + lookbook/showroom films."

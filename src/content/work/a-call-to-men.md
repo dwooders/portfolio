@@ -1,5 +1,5 @@
 ---
-title: "A Call to Men: The Next Generation of Manhood (Healthy Manhood)"
+title: "The Next Generation of Manhood"
 discipline: "A Call to Men"
 tagline: "Nonprofit"
 summary: "Campaign + synchronized four-screen Times Square takeover."

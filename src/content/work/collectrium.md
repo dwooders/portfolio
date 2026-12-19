@@ -1,5 +1,5 @@
 ---
-title: "Collectrium: Online Marketing (a Christie's company)"
+title: "Online Marketing (a Christie's company)"
 discipline: "Collectrium"
 tagline: "Tech & Consulting"
 summary: "Website + marketing platform."

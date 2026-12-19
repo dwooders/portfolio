@@ -1,5 +1,5 @@
 ---
-title: "Jones New York: Website & Online Marketing"
+title: "Website & Online Marketing"
 discipline: "Jones New York"
 tagline: "Fashion & Luxury"
 summary: "~A decade of work; flagship Annie Leibovitz campaign."

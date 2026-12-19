@@ -1,5 +1,5 @@
 ---
-title: "Samsung: Explainer Video"
+title: "Explainer Video"
 discipline: "Samsung"
 tagline: "Tech & Consulting"
 summary: "Customer-journey explainer for a marquee client."

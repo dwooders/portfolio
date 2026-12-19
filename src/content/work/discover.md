@@ -1,5 +1,5 @@
 ---
-title: "Discover: Explainer Videos"
+title: "Explainer Videos"
 discipline: "Discover"
 tagline: "Finance"
 summary: "Three-video series across customer and employee initiatives."

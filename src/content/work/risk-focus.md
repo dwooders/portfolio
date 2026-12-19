@@ -1,5 +1,5 @@
 ---
-title: "Risk Focus: Digital Marketing & Branding"
+title: "Digital Marketing & Branding"
 discipline: "Risk Focus"
 tagline: "Tech & Consulting"
 summary: "Brand system + website, owned end-to-end."

@@ -34,7 +34,7 @@ Extended the Deloitte relationship into the Digital practice (TMT, Customer Enga
 
 **Role:** Creative Director & Designer — design, script, post
 
-### Deloitte Digital: Customer Engagement
+### Customer Engagement
 
 **The challenge:** Retail, online, and customer-care experiences feel fragmented and inconsistent.
 

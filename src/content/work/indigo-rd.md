@@ -1,5 +1,5 @@
 ---
-title: "indigo rd.: Website & Campaign Video"
+title: "Website & Campaign Video"
 discipline: "indigo rd."
 tagline: "Fashion & Luxury"
 summary: "Launched at indigord.com with campaign video."

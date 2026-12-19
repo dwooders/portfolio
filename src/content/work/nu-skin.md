@@ -1,5 +1,5 @@
 ---
-title: "Nu Skin: CelebrateStars Conference Films"
+title: "CelebrateStars Conference Films"
 discipline: "Nu Skin"
 tagline: "Beauty & CPG"
 summary: "Delivered as a three-film conference package."

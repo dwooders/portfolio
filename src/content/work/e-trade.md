@@ -1,5 +1,5 @@
 ---
-title: "E*TRADE: Explainer Video"
+title: "Explainer Video"
 discipline: "E*TRADE"
 tagline: "Finance"
 summary: "Customer-journey explainer."

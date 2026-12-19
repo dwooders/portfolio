@@ -1,5 +1,5 @@
 ---
-title: "NHL: History vs History (bracket)"
+title: "History vs History (bracket)"
 discipline: "NHL"
 tagline: "Sports & Entertainment"
 summary: "~400K visits in two weeks, 1M+ visitors overall, 1.3M+ videos watched; two Silver W3 awards and a Communication Arts webPick of the Day."

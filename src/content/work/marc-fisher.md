@@ -1,5 +1,5 @@
 ---
-title: "Marc Fisher: E-commerce & Online Marketing"
+title: "E-commerce & Online Marketing"
 discipline: "Marc Fisher"
 tagline: "Fashion & Luxury"
 summary: "First e-commerce site + social + corporate site; multi-year relationship."

@@ -1,5 +1,5 @@
 ---
-title: "Brian Atwood: Collection Website"
+title: "Collection Website"
 discipline: "Brian Atwood"
 tagline: "Fashion & Luxury"
 summary: "Launched collection website."

@@ -1,5 +1,5 @@
 ---
-title: "Digitalent: Marketing Website"
+title: "Marketing Website"
 discipline: "Digitalent"
 tagline: "Tech & Consulting"
 summary: "Launched at digitalentinc.com."
