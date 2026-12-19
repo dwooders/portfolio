@@ -20,12 +20,20 @@ const links = [
         <a href={l.href} class:list={['nav-link', { 'is-active': l.id === active }]} data-nav={l.id}>{l.label}</a>
       ))}
     </nav>
+    <div class="header-actions">
+    <button class="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false" title="Dark mode">
+      <span class="theme-knob" aria-hidden="true">
+        <svg class="ic-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="4.2" fill="currentColor" stroke="none"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.5 1.5M17.2 17.2l1.5 1.5M5.3 18.7l1.5-1.5M17.2 6.8l1.5-1.5"/></svg>
+        <svg class="ic-moon" viewBox="0 0 24 24"><path fill="currentColor" d="M20.5 14.6A8.6 8.6 0 0 1 9.4 3.5a8.6 8.6 0 1 0 11.1 11.1z"/></svg>
+      </span>
+    </button>
     <a href="/#contact" class="header-cta" data-magnet="0.35" data-magnet-reach="70"><span class="header-cta-label" data-magnet-inner="0.25">{settings.headerCta}</span></a>
     <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
       <span class="menu-toggle-bar"></span>
       <span class="menu-toggle-bar"></span>
       <span class="menu-toggle-bar"></span>
     </button>
+    </div>
   </div>
 </header>
 
@@ -42,6 +50,29 @@ const links = [
 </div>
 
 <script is:inline>
+  // Light / dark toggle. Light is the default; the choice is remembered.
+  document.addEventListener('DOMContentLoaded', function () {
+    var t = document.querySelector('.theme-toggle');
+    if (!t) return;
+    var root = document.documentElement;
+    function sync() {
+      var dark = root.classList.contains('theme-dark');
+      t.setAttribute('aria-pressed', dark ? 'true' : 'false');
+      t.setAttribute('title', dark ? 'Light mode' : 'Dark mode');
+    }
+    sync();
+    var tid = 0;
+    t.addEventListener('click', function () {
+      root.classList.add('theme-anim');
+      clearTimeout(tid); tid = setTimeout(function () { root.classList.remove('theme-anim'); }, 480);
+      var dark = !root.classList.contains('theme-dark');
+      root.classList.toggle('theme-dark', dark);
+      try { localStorage.setItem('dw-theme', dark ? 'dark' : 'light'); } catch (e) {}
+      sync();
+      window.dispatchEvent(new Event('dw-theme'));
+    });
+  });
+
   // Mobile menu: hamburger toggles the full-screen panel; Esc, a link tap,
   // or widening the window past the breakpoint closes it.
   document.addEventListener('DOMContentLoaded', function () {

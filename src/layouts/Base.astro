@@ -49,6 +49,10 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
         html.classList.add('is-revealing', 'is-loading', quick ? 'is-quick' : 'is-gathering');
       })();
     </script>
+    <script is:inline>
+      // Apply the saved theme before first paint (light unless dark was chosen).
+      try { if (localStorage.getItem('dw-theme') === 'dark') document.documentElement.classList.add('theme-dark'); } catch (e) {}
+    </script>
     <style is:inline>
       /* Until the page's own stylesheet has painted the taupe panel, keep the
          window taupe, so moving between pages never flashes the page colour. */

@@ -42,6 +42,8 @@ import settings from '../data/settings.json';
     const WHITE = [249, 247, 243]; // #f9f7f3 warm off-white
     const BLUE = [181, 174, 165]; // #b5aea5 warm taupe
     const PINK = [249, 247, 243]; // #f9f7f3 back to off-white
+    const DARK = [20, 20, 20]; // dark mode: near-black
+    const DARK_MID = [46, 42, 38]; // dark mode: deep warm taupe
     const intro = document.querySelector<HTMLElement>('.hero-intro-row');
     const band = document.querySelector<HTMLElement>('.marquee-band');
     const root = document.documentElement;
@@ -60,15 +62,21 @@ import settings from '../data/settings.json';
       const toBlue = clamp((window.scrollY - from) / (to - from));
       // Pink: as the ticker's bottom edge travels from 60% of the window to the top.
       const toPink = clamp((vh * 0.6 - band.getBoundingClientRect().bottom) / (vh * 0.6));
-      const c = mix(mix(WHITE, BLUE, toBlue), PINK, toPink);
+      const dark = root.classList.contains('theme-dark');
+      const c = dark
+        ? mix(mix(DARK, DARK_MID, toBlue), DARK, toPink)
+        : mix(mix(WHITE, BLUE, toBlue), PINK, toPink);
       root.style.setProperty('--page-bg', `rgb(${c.join(',')})`);
       // Keep small grey labels readable on the taupe.
-      const m = mix([117, 117, 117], [74, 69, 64], toBlue * (1 - toPink));
+      const m = dark
+        ? mix([154, 149, 142], [184, 176, 166], toBlue * (1 - toPink))
+        : mix([117, 117, 117], [74, 69, 64], toBlue * (1 - toPink));
       root.style.setProperty('--muted', `rgb(${m.join(',')})`);
     };
     const kick = () => { if (!queued) { queued = true; requestAnimationFrame(paint); } };
     window.addEventListener('scroll', kick, { passive: true });
     window.addEventListener('resize', kick);
+    window.addEventListener('dw-theme', paint);
     paint();
   }
 
