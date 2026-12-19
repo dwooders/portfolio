@@ -1,6 +1,6 @@
 ---
-title: "The Fashion Workshop"
-discipline: "Vogue & Lexus"
+title: "Vogue x Lexus: The Fashion Workshop"
+discipline: "Vogue"
 tagline: "Fashion & Luxury"
 summary: "Four-episode series (John Patrick, Alejandro Ingelmo, Eddie Borgo, Moss Lipow) on Vogue TV."
 tags:

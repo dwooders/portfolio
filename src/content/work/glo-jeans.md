@@ -1,6 +1,6 @@
 ---
-title: "Brand Website"
-discipline: "Glo Jeans (Nine West Holdings)"
+title: "Brand Website for Nine West"
+discipline: "Glo Jeans"
 tagline: "Fashion & Luxury"
 summary: "Brand marketing website."
 tags:

@@ -1,5 +1,5 @@
 ---
-title: "Animated Series"
+title: "Being Stanley Animated Series"
 discipline: "NHL"
 tagline: "Sports & Entertainment"
 summary: "Aired on NHL.com during the playoffs; won an Emmy for online entertainment."

@@ -1,6 +1,6 @@
 ---
 title: "Video + Product"
-discipline: "Vertical Search Works (VSW)"
+discipline: "Vertical Search Works"
 tagline: "Tech & Consulting"
 summary: "Brand-building video + UX work; three-video set."
 tags:

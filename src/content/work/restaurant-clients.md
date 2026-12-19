@@ -1,6 +1,6 @@
 ---
-title: "Restaurant Clients"
-discipline: "Small business — restaurants"
+title: "Small Business Websites"
+discipline: "Restaurants"
 summary: "Websites for La Catrina of Bantam and La Casa de los Huesos, plus ongoing social for La Catrina of Croton."
 tags:
   - "Website"

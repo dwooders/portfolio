@@ -1,6 +1,6 @@
 ---
 title: "Ecomm at Scale"
-discipline: "Heineken, Dos Equis, Tecate, Amstel, Indio"
+discipline: "Heineken USA"
 tagline: "Beauty & CPG"
 summary: "Thousands of responsive ecommerce ad units across five brands."
 tags:
