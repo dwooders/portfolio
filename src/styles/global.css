@@ -1449,6 +1449,8 @@ img { max-width: 100%; }
    canvas can't draw them: video players always, anything else as a fallback. */
 .warp-s { transform: skewY(var(--warp-skew, 0deg)) scaleY(var(--warp-sy, 1)); }
 .warp-s.gl-ready { transform: none; }
+/* Home page text (warp-t, tagged by Base.astro): a quarter-strength skew (max 1deg) and half the stretch, only while scrolling. */
+.tw-on .warp-t { transform: skewY(calc(var(--warp-skew, 0deg) * 0.25)) scaleY(calc(1 + (var(--warp-sy, 1) - 1) * 0.5)); }
 /* Card without an image yet: the project name set as type on black. */
 .cs-type {
   position: absolute; inset: 0;

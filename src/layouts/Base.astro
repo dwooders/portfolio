@@ -230,8 +230,15 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
       // when scrolling stops. Plain CSS transforms driven by scroll velocity.
       document.addEventListener('DOMContentLoaded', function () {
         if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-        var grids = document.querySelectorAll('.cs-grid, .case, .stages');
+        // Home page text blocks (warp-t) get a gentler version of the same warp
+        // (a quarter of the skew, see global.css), switched on only while scrolling.
+        if (document.querySelector('.hero')) {
+          document.querySelectorAll('.hero-meta-row, .hero-title, .hero-intro-p, .hero-stats, .hero-reel, .hero-h2, .marquee-band, .cs-top > *, .sv-heading, .sv-col, .ab-kicker, .ab-h2, .ab-p, .ab-stat, .ct-kicker, .ct-h2, .ct-col-title, .ct-list, .ct-note, .ct-big-cta, .ct-footer')
+            .forEach(function (el) { el.classList.add('warp-t'); });
+        }
+        var grids = document.querySelectorAll('.cs-grid, .case, .stages, .warp-t');
         if (!grids.length) return;
+        var root = document.documentElement;
         var last = window.scrollY, v = 0, running = false;
         function set(k, val) { for (var i = 0; i < grids.length; i++) grids[i].style.setProperty(k, val); }
         function tick() {
@@ -243,10 +250,10 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
           set('--warp-img', (1 + Math.min(0.16, a * 0.0045)).toFixed(4));
           set('--warp-o', v > 0 ? '100%' : '0%');
           if (a > 0.03 || d !== 0) requestAnimationFrame(tick);
-          else { running = false; set('--warp-skew', '0deg'); set('--warp-sy', '1'); set('--warp-img', '1'); }
+          else { running = false; set('--warp-skew', '0deg'); set('--warp-sy', '1'); set('--warp-img', '1'); root.classList.remove('tw-on'); }
         }
         window.addEventListener('scroll', function () {
-          if (!running) { running = true; requestAnimationFrame(tick); }
+          if (!running) { running = true; root.classList.add('tw-on'); requestAnimationFrame(tick); }
         }, { passive: true });
       });
     </script>
