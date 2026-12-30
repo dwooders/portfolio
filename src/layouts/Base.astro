@@ -50,14 +50,20 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
       })();
     </script>
     <script is:inline>
-      // Apply the saved theme before first paint (light unless dark was chosen).
-      try { if (localStorage.getItem('dw-theme') === 'dark') document.documentElement.classList.add('theme-dark'); } catch (e) {}
+      // Apply the theme before first paint: dark unless light was chosen.
+      (function () {
+        var t = null;
+        try { t = localStorage.getItem('dw-theme'); } catch (e) {}
+        if (t !== 'light') document.documentElement.classList.add('theme-dark');
+      })();
     </script>
     <style is:inline>
       /* Until the page's own stylesheet has painted the taupe panel, keep the
          window taupe, so moving between pages never flashes the page colour. */
       html.is-loading { background: #ada49b; }
+      html.theme-dark.is-loading { background: #2e2a26; }
       html.is-quick body > .page-reveal { display: block; position: fixed; inset: 0; z-index: 100; background: #ada49b; pointer-events: none; }
+      html.theme-dark.is-quick body > .page-reveal { background: #2e2a26; }
     </style>
     <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,300;0,400;0,700;0,900;1,300;1,400;1,700;1,900&family=Unbounded:wght@200;300&family=Cormorant+Garamond:ital,wght@0,500;1,500&display=swap" rel="stylesheet" />
   </head>
@@ -71,17 +77,18 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
         var panel = document.querySelector('.page-reveal');
         if (!panel || !html.classList.contains('is-quick')) return;
         var NS = 'http://www.w3.org/2000/svg', RINGS = 3, GAP = 90, MS = 720;
+        var INK = html.classList.contains('theme-dark') ? '#ece8e1' : '#262626';
         var svg = document.createElementNS(NS, 'svg');
         svg.setAttribute('class', 'pr-burst'); svg.setAttribute('aria-hidden', 'true');
         svg.setAttribute('width', '100%'); svg.setAttribute('height', '100%');
         var rings = [];
         for (var i = 0; i < RINGS; i++) {
           var c = document.createElementNS(NS, 'path');
-          c.setAttribute('fill', 'none'); c.setAttribute('stroke', '#262626'); c.setAttribute('stroke-linejoin', 'round');
+          c.setAttribute('fill', 'none'); c.setAttribute('stroke', INK); c.setAttribute('stroke-linejoin', 'round');
           c.style.opacity = '0'; svg.appendChild(c); rings.push(c);
         }
         var dot = document.createElementNS(NS, 'circle');
-        dot.setAttribute('fill', '#262626'); dot.setAttribute('r', '0'); svg.appendChild(dot);
+        dot.setAttribute('fill', INK); dot.setAttribute('r', '0'); svg.appendChild(dot);
         panel.appendChild(svg);
         function ease(x) { return 1 - Math.pow(1 - x, 3); }
         function ringPath(cx, cy, r, wav, ph) {
