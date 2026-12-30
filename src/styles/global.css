@@ -1419,7 +1419,11 @@ img { max-width: 100%; }
    Cards it draws drop the CSS warp; any it can't draw keep it. */
 .card-warp-gl { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 40; pointer-events: none; }
 .cs-card.gl-ready { --warp-skew: 0deg; --warp-sy: 1; --warp-img: 1; }
-.gl-warping .cs-card.gl-ready { opacity: 0; }
+.gl-warping .gl-ready { opacity: 0; }
+/* Project page blocks (warp-s, set by card-warp.js) get the CSS warp when the
+   canvas can't draw them: video players always, anything else as a fallback. */
+.warp-s { transform: skewY(var(--warp-skew, 0deg)) scaleY(var(--warp-sy, 1)); }
+.warp-s.gl-ready { transform: none; }
 /* Card without an image yet: the project name set as type on black. */
 .cs-type {
   position: absolute; inset: 0;

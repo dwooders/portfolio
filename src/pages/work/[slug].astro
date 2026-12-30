@@ -46,7 +46,7 @@ function embedUrl(url: string) {
     {d.videos.length > 0 && (
       <div class="case-inner case-media">
         {d.videos.map((v) => (
-          <figure>
+          <figure class="is-video warp-s">
             <div class="case-video">
               <iframe src={embedUrl(v.url)} title={v.title ?? d.title} loading="lazy" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
             </div>
@@ -71,5 +71,6 @@ function embedUrl(url: string) {
       <a href={`/work/${next.id}/`}>{next.data.title} ►</a>
     </nav>
   </article>
+  <script is:inline src="/js/card-warp.js" defer></script>
   <Contact />
 </Base>

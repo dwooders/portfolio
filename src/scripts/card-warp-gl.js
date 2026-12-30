@@ -22,7 +22,16 @@ import { WebGLRenderer, Scene, OrthographicCamera, PlaneGeometry, ShaderMaterial
 
 (function () {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  // What warps: the project cards, and on a project page its blocks (the
+  // header lines, title, cover, each paragraph, each picture with its caption,
+  // and the pager). Video players are iframes, which WebGL can't draw, so they
+  // keep the CSS warp (class warp-s), and so does anything else this can't draw.
+  var CASE = '.case .hero-meta-row, .case .section-kicker, .case-h1, .case-discipline, .case-cover img, ' +
+             '.case-text > *, .case-body > p, .case-media figure:not(.is-video), .case-pager';
   var cards = [].slice.call(document.querySelectorAll('.cs-grid .cs-card'));
+  var blocks = [].slice.call(document.querySelectorAll(CASE));
+  blocks.forEach(function (el) { el.classList.add('warp-s'); });
+  cards = cards.concat(blocks);
   if (!cards.length) return;
 
   var renderer;
@@ -74,7 +83,7 @@ import { WebGLRenderer, Scene, OrthographicCamera, PlaneGeometry, ShaderMaterial
     'uniform sampler2D uFace;',  // backgrounds and text, card-sized
     'uniform sampler2D uPic;',   // the picture (an <img>, or the type panel)
     'uniform sampler2D uTop;',   // the hover overlay, card-sized
-    'uniform vec3 uBg;',
+    'uniform vec4 uBg;',
     'uniform vec4 uPicRect;',    // picture box in card uv: x0, y0, x1, y1 (y up)
     'uniform vec2 uCover;',
     'uniform float uStretch;',
@@ -83,27 +92,29 @@ import { WebGLRenderer, Scene, OrthographicCamera, PlaneGeometry, ShaderMaterial
     'uniform vec3 uGlare;',      // x, y (card uv, y up), opacity
     'uniform vec2 uSize;',
     'varying vec2 vUv;',
+    // Straight-alpha "over": blocks without a background stay see-through.
+    'vec4 over(vec4 s, vec4 d) {',
+    '  float a = s.a + d.a * (1.0 - s.a);',
+    '  return a > 0.0 ? vec4((s.rgb * s.a + d.rgb * d.a * (1.0 - s.a)) / a, a) : vec4(0.0);',
+    '}',
     'void main() {',
-    '  vec3 col = uBg;',
-    '  vec4 f = texture2D(uFace, vUv);',
-    '  col = mix(col, f.rgb, f.a);',
+    '  vec4 col = over(texture2D(uFace, vUv), uBg);',
     '  if (vUv.x >= uPicRect.x && vUv.x <= uPicRect.z && vUv.y >= uPicRect.y && vUv.y <= uPicRect.w) {',
     '    vec2 lp = (vUv - uPicRect.xy) / (uPicRect.zw - uPicRect.xy);',
     '    vec2 uv = (lp - 0.5) * uCover / uZoom;',
     '    uv.y /= 1.0 + uStretch;',
-    '    vec4 p = texture2D(uPic, uv + 0.5);',
-    '    col = mix(col, p.rgb, p.a);',
+    '    col = over(texture2D(uPic, uv + 0.5), col);',
     '    vec4 t = texture2D(uTop, vUv);',
-    '    col = mix(col, t.rgb, t.a * uTopA);',
+    '    col = over(vec4(t.rgb, t.a * uTopA), col);',
     '  }',
     // The sheen: radial-gradient(circle at gx gy, rgba(255,255,255,.22), transparent 55%).
     '  if (uGlare.z > 0.001) {',
     '    vec2 px = vUv * uSize, g = uGlare.xy * uSize;',
     '    float far = length(max(g, uSize - g));',
     '    float a = 0.22 * clamp(1.0 - length(px - g) / (0.55 * far), 0.0, 1.0) * uGlare.z;',
-    '    col = mix(col, vec3(1.0), a);',
+    '    col = over(vec4(1.0, 1.0, 1.0, a), col);',
     '  }',
-    '  gl_FragColor = vec4(col, 1.0);',
+    '  gl_FragColor = col;',
     '}'
   ].join('\n');
 
@@ -129,6 +140,29 @@ import { WebGLRenderer, Scene, OrthographicCamera, PlaneGeometry, ShaderMaterial
     return (metrics[font] = a ? a / (a + d) : 0.8);
   }
   var range = document.createRange();
+  // One element's own background (not the block's own: that is uBg), the
+  // overlay's gradient, and its borders.
+  function box(ctx, node, cs, r, ox, oy, root, skipped) {
+    if (!r.width || !r.height) return;
+    var bg = rgba(cs.backgroundColor);
+    if (bg[3] > 0 && node !== root) { ctx.fillStyle = cs.backgroundColor; ctx.fillRect(r.left - ox, r.top - oy, r.width, r.height); }
+    if (!skipped && node.classList.contains('cs-image-overlay')) {
+      // Mirrors the CSS: linear-gradient(180deg, transparent 50%, rgba(0,0,0,.55) 100%).
+      var g = ctx.createLinearGradient(0, r.top - oy, 0, r.top + r.height - oy);
+      g.addColorStop(0.5, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(0,0,0,0.55)');
+      ctx.fillStyle = g; ctx.fillRect(r.left - ox, r.top - oy, r.width, r.height);
+    }
+    [['Top', 0], ['Bottom', 1], ['Left', 2], ['Right', 3]].forEach(function (s) {
+      var w = parseFloat(cs['border' + s[0] + 'Width']);
+      if (!w || cs['border' + s[0] + 'Style'] === 'none') return;
+      ctx.fillStyle = cs['border' + s[0] + 'Color'];
+      var x = r.left - ox, y = r.top - oy;
+      if (s[1] === 0) ctx.fillRect(x, y, r.width, w);
+      else if (s[1] === 1) ctx.fillRect(x, y + r.height - w, r.width, w);
+      else if (s[1] === 2) ctx.fillRect(x, y, w, r.height);
+      else ctx.fillRect(x + r.width - w, y, w, r.height);
+    });
+  }
   // Draws the backgrounds, borders and text of `root` and its descendants
   // (leaving out any that `skip` matches) at their laid-out positions, relative
   // to (ox, oy). With `force`, elements are drawn even if they are invisible now
@@ -143,30 +177,14 @@ import { WebGLRenderer, Scene, OrthographicCamera, PlaneGeometry, ShaderMaterial
         if (hidden.some(function (h) { return h.contains(p); })) continue;
         texts.push(node); continue;
       }
-      if (node !== root && skip && node.matches(skip)) { hidden.push(node); continue; }
       if (hidden.some(function (h) { return h.contains(node); })) continue;
+      var skipped = node !== root && skip && node.matches(skip);
+      if (skipped) hidden.push(node);
       var cs = getComputedStyle(node);
-      if (!force && node !== root && !seen(cs)) { hidden.push(node); continue; }
-      var r = node.getBoundingClientRect();
-      if (!r.width || !r.height) continue;
-      var bg = rgba(cs.backgroundColor);
-      if (bg[3] > 0 && !(node === root && node.classList.contains('cs-card'))) { ctx.fillStyle = cs.backgroundColor; ctx.fillRect(r.left - ox, r.top - oy, r.width, r.height); }
-      if (node.classList.contains('cs-image-overlay')) {
-        // Mirrors the CSS: linear-gradient(180deg, transparent 50%, rgba(0,0,0,.55) 100%).
-        var g = ctx.createLinearGradient(0, r.top - oy, 0, r.bottom - oy);
-        g.addColorStop(0.5, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(0,0,0,0.55)');
-        ctx.fillStyle = g; ctx.fillRect(r.left - ox, r.top - oy, r.width, r.height);
-      }
-      [['Top', 0], ['Bottom', 1], ['Left', 2], ['Right', 3]].forEach(function (s) {
-        var w = parseFloat(cs['border' + s[0] + 'Width']);
-        if (!w || cs['border' + s[0] + 'Style'] === 'none') return;
-        ctx.fillStyle = cs['border' + s[0] + 'Color'];
-        var x = r.left - ox, y = r.top - oy;
-        if (s[1] === 0) ctx.fillRect(x, y, r.width, w);
-        else if (s[1] === 1) ctx.fillRect(x, y + r.height - w, r.width, w);
-        else if (s[1] === 2) ctx.fillRect(x, y, w, r.height);
-        else ctx.fillRect(x + r.width - w, y, w, r.height);
-      });
+      if (!force && node !== root && !seen(cs)) { if (!skipped) hidden.push(node); continue; }
+      // Inline elements (links) can wrap: draw each line box.
+      var rects = cs.display === 'inline' ? [].slice.call(node.getClientRects()) : [node.getBoundingClientRect()];
+      rects.forEach(function (r) { box(ctx, node, cs, r, ox, oy, root, skipped); });
     }
     texts.forEach(function (t) {
       var cs = getComputedStyle(t.parentElement);
@@ -211,24 +229,29 @@ import { WebGLRenderer, Scene, OrthographicCamera, PlaneGeometry, ShaderMaterial
 
   // ---- the cards -----------------------------------------------------
   var items = cards.map(function (card) {
-    var box = card.querySelector('.cs-image');
+    var isCard = card.classList.contains('cs-card');
+    var box = isCard ? card.querySelector('.cs-image') : card.tagName === 'IMG' ? card : card.querySelector('img');
     var mat = new ShaderMaterial({
       uniforms: {
         uFace: { value: null }, uPic: { value: null }, uTop: { value: null },
-        uBg: { value: [0, 0, 0] }, uPicRect: { value: [0, 0, 0, 0] }, uCover: { value: [1, 1] },
+        uBg: { value: [0, 0, 0, 0] }, uPicRect: { value: [0, 0, 0, 0] }, uCover: { value: [1, 1] },
         uBend: { value: 0 }, uStretch: { value: 0 }, uZoom: { value: 1 }, uTopA: { value: 0 },
         uGlare: { value: [0.5, 0.5, 0] }, uTilt: { value: [0, 0] }, uSize: { value: [1, 1] }
       },
-      vertexShader: vertex, fragmentShader: fragment
+      vertexShader: vertex, fragmentShader: fragment,
+      transparent: true, depthTest: false, depthWrite: false
     });
     var mesh = new Mesh(geometry, mat);
     mesh.frustumCulled = false;  // the plane is sized in the shader
     mesh.visible = false;
     scene.add(mesh);
+    var img = box && (box.tagName === 'IMG' ? box : box.querySelector('img'));
+    var type = isCard && box ? box.querySelector('.cs-type') : null;
     return {
-      card: card, grid: card.closest('.cs-grid'), box: box,
-      img: box && box.querySelector('img'), type: box && box.querySelector('.cs-type'),
-      overlay: box && box.querySelector('.cs-image-overlay'),
+      card: card, isCard: isCard, grid: card.closest('.cs-grid') || card.closest('.case') || document.body, box: box,
+      img: img, type: type, needsPic: !!(img || type),
+      skip: isCard ? '.cs-image > *' : card.tagName === 'IMG' ? null : 'img',
+      overlay: isCard && box ? box.querySelector('.cs-image-overlay') : null,
       mat: mat, mesh: mesh, pic: null, iw: 1, ih: 1, asked: false,
       built: false, dirty: true, x: 0, y: 0, w: 0, h: 0
     };
@@ -239,6 +262,8 @@ import { WebGLRenderer, Scene, OrthographicCamera, PlaneGeometry, ShaderMaterial
   // type panel. All within one task, so nothing of this ever reaches the screen.
   function build(it) {
     var card = it.card, inner = [it.img, it.type].filter(Boolean);
+    // A picture that hasn't loaded yet has no height: wait for it.
+    if (it.img && !(it.img.complete && it.img.naturalWidth)) { it.dirty = true; return; }
     card.style.transform = 'none';
     inner.forEach(function (el) { el.style.transition = 'none'; el.style.scale = 'none'; el.style.transform = 'none'; });
     var r0 = card.getBoundingClientRect(), gr = it.grid.getBoundingClientRect();
@@ -250,14 +275,21 @@ import { WebGLRenderer, Scene, OrthographicCamera, PlaneGeometry, ShaderMaterial
     it.x = r0.left - gr.left; it.y = r0.top - gr.top; it.w = cr.width; it.h = cr.height;
     var u = it.mat.uniforms;
     u.uSize.value = [cr.width, cr.height];
-    var b0 = it.box ? it.box.getBoundingClientRect() : { left: sl, top: st, width: 0, height: 0 };
-    var bl = snap(b0.left), bt = snap(b0.top), bR = bl + b0.width, bB = bt + b0.height;
-    var br = { left: bl, top: bt, right: bR, bottom: bB, width: bR - bl, height: bB - bt };
-    u.uPicRect.value = [(br.left - cr.left) / cr.width, 1 - (br.bottom - cr.top) / cr.height,
-                        (br.right - cr.left) / cr.width, 1 - (br.top - cr.top) / cr.height];
+    var br = { left: sl, top: st, right: sl, bottom: st, width: 0, height: 0 };
+    if (it.box) {
+      // The picture fills the box inside its border.
+      var b0 = it.box.getBoundingClientRect(), bs = getComputedStyle(it.box);
+      var bwl = parseFloat(bs.borderLeftWidth) || 0, bwr = parseFloat(bs.borderRightWidth) || 0;
+      var bwt = parseFloat(bs.borderTopWidth) || 0, bwb = parseFloat(bs.borderBottomWidth) || 0;
+      var bl = snap(b0.left + bwl), bt = snap(b0.top + bwt);
+      var bR = bl + b0.width - bwl - bwr, bB = bt + b0.height - bwt - bwb;
+      br = { left: bl, top: bt, right: bR, bottom: bB, width: bR - bl, height: bB - bt };
+      u.uPicRect.value = [(br.left - cr.left) / cr.width, 1 - (br.bottom - cr.top) / cr.height,
+                          (br.right - cr.left) / cr.width, 1 - (br.top - cr.top) / cr.height];
+    } else u.uPicRect.value = [2, 2, 2, 2];  // none
 
     var face = canvas2d(cr.width, cr.height);
-    paint(face, card, cr.left, cr.top, '.cs-image > *', false);
+    paint(face, card, cr.left, cr.top, it.skip, false);
     var top = canvas2d(cr.width, cr.height);
     if (it.overlay) paint(top, it.overlay, cr.left, cr.top, null, true);
     if (it.type) {
@@ -284,7 +316,7 @@ import { WebGLRenderer, Scene, OrthographicCamera, PlaneGeometry, ShaderMaterial
     it.iw = w || 1; it.ih = h || 1; it.pic = src;
   }
   function ready(it) {
-    if (it.built && it.pic) { it.card.classList.add('gl-ready'); return true; }
+    if (it.built && (!it.needsPic || (it.pic && it.pic !== true))) { it.card.classList.add('gl-ready'); return true; }
     return false;
   }
   function loadPic(it) {
@@ -352,6 +384,8 @@ import { WebGLRenderer, Scene, OrthographicCamera, PlaneGeometry, ShaderMaterial
     grids.forEach(function (g) { ro.observe(g); });
   }
   items.forEach(function (it) {
+    if (it.img) it.img.addEventListener('load', function () { stale([it], 0); });
+    if (!it.isCard) return;
     it.card.addEventListener('pointerenter', function () { stale([it], 300); });
     it.card.addEventListener('pointerleave', function () { stale([it], 300); });
   });
@@ -363,7 +397,7 @@ import { WebGLRenderer, Scene, OrthographicCamera, PlaneGeometry, ShaderMaterial
     var gridTops = new Map();
     for (var i = 0; i < items.length; i++) {
       var it = items[i];
-      if (!it.built || !it.pic || it.pic === true) { it.mesh.visible = false; continue; }
+      if (!it.built || (it.needsPic && (!it.pic || it.pic === true))) { it.mesh.visible = false; continue; }
       var g = gridTops.get(it.grid);
       if (!g) { g = it.grid.getBoundingClientRect(); gridTops.set(it.grid, g); }
       var left = snap(g.left + it.x), top = snap(g.top + it.y);
@@ -381,7 +415,7 @@ import { WebGLRenderer, Scene, OrthographicCamera, PlaneGeometry, ShaderMaterial
       // Live values, mid-transition included, so the hand-over doesn't jump.
       var cs = getComputedStyle(it.card);
       var bg = rgba(cs.backgroundColor);
-      u.uBg.value = [bg[0], bg[1], bg[2]];
+      u.uBg.value = bg;
       var picEl = it.img || it.type;
       var sc = picEl ? parseFloat(getComputedStyle(picEl).scale) : 1;
       u.uZoom.value = sc > 0 ? sc : 1;

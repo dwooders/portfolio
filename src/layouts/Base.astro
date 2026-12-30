@@ -224,13 +224,13 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
       });
     </script>
     <script is:inline>
-      // Scroll warp on the project cards: while the page scrolls, the cards
+      // Scroll warp on the project cards (and project page blocks): while the page scrolls, the cards
       // skew and stretch a little in proportion to the scroll speed, and the
       // pictures inside stretch a little more, then everything eases back flat
       // when scrolling stops. Plain CSS transforms driven by scroll velocity.
       document.addEventListener('DOMContentLoaded', function () {
         if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-        var grids = document.querySelectorAll('.cs-grid');
+        var grids = document.querySelectorAll('.cs-grid, .case');
         if (!grids.length) return;
         var last = window.scrollY, v = 0, running = false;
         function set(k, val) { for (var i = 0; i < grids.length; i++) grids[i].style.setProperty(k, val); }
