@@ -1415,12 +1415,11 @@ img { max-width: 100%; }
 }
 .cs-card:hover .cs-image img { scale: 1.02; }
 /* Three.js scroll warp (public/js/card-warp.js): a canvas over the page draws
-   the pictures bending while it scrolls; the real <img> shows again at rest.
+   the whole cards bending while it scrolls; the real cards show again at rest.
    Cards it draws drop the CSS warp; any it can't draw keep it. */
 .card-warp-gl { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 40; pointer-events: none; }
 .cs-card.gl-ready { --warp-skew: 0deg; --warp-sy: 1; --warp-img: 1; }
-.gl-warping .cs-image.gl-ready img { visibility: hidden; }
-.gl-warping .cs-image.gl-ready .cs-image-overlay { opacity: 0; }
+.gl-warping .cs-card.gl-ready { opacity: 0; }
 /* Card without an image yet: the project name set as type on black. */
 .cs-type {
   position: absolute; inset: 0;
