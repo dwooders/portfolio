@@ -6,15 +6,10 @@ const featured = all.filter((e) => e.data.featured).sort((a, b) => a.data.featur
 ---
 <section id="work" class="case-studies">
   <div class="cs-inner">
-    <div class="cs-top">
-      <div>
-        <div class="section-kicker">(02) — Case Studies</div>
-        <h2 class="cs-heading">Featured Work</h2>
-      </div>
-      <div class="cs-right">
-        <p class="cs-desc">Selected collaborations across video, motion, and digital, for brands from Deloitte and Vogue to Jones New York. Each project starts with strategy and ends with craft.</p>
-        <a href="/work/" class="cs-index-link cs-all-link">View all work ↗</a>
-      </div>
+    <div class="cs-top is-centered">
+      <div class="section-kicker">(02) — Case Studies</div>
+      <h2 class="cs-heading">Featured Work</h2>
+      <a href="/work/" class="cs-index-link cs-all-link">View all work ↗</a>
     </div>
     <div class="cs-grid">
       {featured.map((entry, i) => <WorkCard entry={entry} index={i} />)}
