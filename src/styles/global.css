@@ -810,6 +810,8 @@ html.theme-dark .theme-knob .ic-moon { display: block; }
   overflow-x: clip;
   padding-block: 3.5vw;
 }
+/* Below Featured Work: extra room so the tilted band clears the section's bottom rule. */
+.case-studies + .marquee-wrap { padding-top: 6vw; }
 .marquee-band {
   position: relative; /* the drifting hero photo passes behind it */
   z-index: 1;
