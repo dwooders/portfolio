@@ -1071,6 +1071,28 @@ html.theme-dark .theme-knob .ic-moon { display: block; }
   color: transparent;
   -webkit-text-stroke: 1px var(--accent);
 }
+/* Headline entrance (Process.astro). Until the section is in view (st-wait)
+   the letters are hidden; then the solid letters fade in one at a time and
+   rise 10-15px into place, and the outline letters draw themselves in. */
+.st-word { white-space: nowrap; }
+.st-ch { display: inline-block; }
+.st-wait .st-ch { opacity: 0; transform: translateY(var(--y, 12px)); }
+.stages.is-in .st-ch { animation: st-rise 380ms cubic-bezier(0.2, 0.7, 0.2, 1) var(--d, 0s) both; }
+@keyframes st-rise { from { opacity: 0; transform: translateY(var(--y, 12px)); } to { opacity: 1; transform: none; } }
+.st-letter { position: relative; display: inline-block; -webkit-text-stroke-color: color-mix(in srgb, var(--accent) 22%, transparent); transition: opacity 300ms var(--ease); }
+.st-wait .st-letter { opacity: 0; }
+.st-draw { position: absolute; left: 0; top: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.st-draw text {
+  font: inherit; letter-spacing: inherit;
+  fill: none; stroke: var(--accent); stroke-width: 1px; stroke-linejoin: round;
+  stroke-dasharray: var(--len, 4.8em) var(--len, 4.8em);
+  stroke-dashoffset: var(--len, 4.8em);
+}
+.stages:not(.is-in) .st-draw text { stroke-dashoffset: 0; } /* no script: drawn */
+.stages.is-in .st-draw text { animation: var(--draw-name, none) var(--draw-dur, 8s) linear var(--draw-delay, 0s) infinite backwards; }
+@media (prefers-reduced-motion: reduce) {
+  .st-draw text { stroke-dasharray: none; }
+}
 .stages-list {
   border-top: 1px solid var(--line);
 }

@@ -24,10 +24,13 @@ import { WebGLRenderer, Scene, OrthographicCamera, PlaneGeometry, ShaderMaterial
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   // What warps: the project cards, and on a project page its blocks (the
   // header lines, title, cover, each paragraph, each picture with its caption,
-  // and the pager). Video players are iframes, which WebGL can't draw, so they
+  // and the pager), and the stage rows on the home page. Video players are iframes, which WebGL can't draw, so they
   // keep the CSS warp (class warp-s), and so does anything else this can't draw.
   var CASE = '.case .hero-meta-row, .case .section-kicker, .case-h1, .case-discipline, .case-cover img, ' +
-             '.case-text > *, .case-body > p, .case-media figure:not(.is-video), .case-pager';
+             '.case-text > *, .case-body > p, .case-media figure:not(.is-video), .case-pager, ' +
+             // Home page process section. Its headline is animated (letters
+             // fading in, outlines drawing), so it keeps the CSS warp instead.
+             '.stages .section-kicker, .stages .stage-row';
   var cards = [].slice.call(document.querySelectorAll('.cs-grid .cs-card'));
   var blocks = [].slice.call(document.querySelectorAll(CASE));
   blocks.forEach(function (el) { el.classList.add('warp-s'); });
@@ -168,6 +171,19 @@ import { WebGLRenderer, Scene, OrthographicCamera, PlaneGeometry, ShaderMaterial
   // to (ox, oy). With `force`, elements are drawn even if they are invisible now
   // (the overlay is drawn at full strength and faded in the shader).
   function paint(ctx, root, ox, oy, skip, force) {
+    // Elements turned by a CSS transform (like an open stage's rotated +):
+    // measure them untransformed, then draw their text through the same matrix.
+    var tfs = [];
+    [].forEach.call(root.querySelectorAll('*'), function (el) {
+      var t = getComputedStyle(el).transform;
+      if (!t || t === 'none') return;
+      tfs.push({ el: el, m: new DOMMatrix(t), o: getComputedStyle(el).transformOrigin });
+    });
+    tfs.forEach(function (f) { f.el.style.transition = 'none'; f.el.style.transform = 'none'; });
+    tfs.forEach(function (f) {
+      var r = f.el.getBoundingClientRect(), o = f.o.split(' ').map(parseFloat);
+      f.x = r.left + (o[0] || 0) - ox; f.y = r.top + (o[1] || 0) - oy;
+    });
     var walker = document.createTreeWalker(root, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT);
     var node = root, texts = [];
     var hidden = [];
@@ -194,6 +210,10 @@ import { WebGLRenderer, Scene, OrthographicCamera, PlaneGeometry, ShaderMaterial
       ctx.fillStyle = cs.color;
       ctx.textBaseline = 'alphabetic';
       var tt = cs.textTransform, s = t.data;
+      var f = null;
+      for (var k = 0; k < tfs.length; k++) if (tfs[k].el.contains(t)) f = tfs[k];
+      ctx.save();
+      if (f) { ctx.translate(f.x, f.y); ctx.transform(f.m.a, f.m.b, f.m.c, f.m.d, f.m.e, f.m.f); ctx.translate(-f.x, -f.y); }
       // One glyph at a time, at the spot the browser put it: that keeps the
       // kerning, letter-spacing and line breaks exactly as laid out.
       for (var i = 0; i < s.length; i++) {
@@ -208,7 +228,11 @@ import { WebGLRenderer, Scene, OrthographicCamera, PlaneGeometry, ShaderMaterial
         // The browser puts baselines on whole device pixels; do the same.
         ctx.fillText(ch, rr.left - ox, snap(rr.top + rr.height * asc) - oy);
       }
+      ctx.restore();
     });
+    tfs.forEach(function (f) { f.el.style.transform = ''; });
+    if (tfs.length) getComputedStyle(tfs[0].el).transform;  // settle before transitions come back
+    tfs.forEach(function (f) { f.el.style.transition = ''; });
   }
   function snap(n) { return Math.round(n * DPR) / DPR; }
   function canvas2d(w, h) {
@@ -385,7 +409,7 @@ import { WebGLRenderer, Scene, OrthographicCamera, PlaneGeometry, ShaderMaterial
   }
   items.forEach(function (it) {
     if (it.img) it.img.addEventListener('load', function () { stale([it], 0); });
-    if (!it.isCard) return;
+    if (!it.isCard && !it.card.classList.contains('stage-row')) return;
     it.card.addEventListener('pointerenter', function () { stale([it], 300); });
     it.card.addEventListener('pointerleave', function () { stale([it], 300); });
   });

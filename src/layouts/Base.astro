@@ -230,7 +230,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
       // when scrolling stops. Plain CSS transforms driven by scroll velocity.
       document.addEventListener('DOMContentLoaded', function () {
         if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-        var grids = document.querySelectorAll('.cs-grid, .case');
+        var grids = document.querySelectorAll('.cs-grid, .case, .stages');
         if (!grids.length) return;
         var last = window.scrollY, v = 0, running = false;
         function set(k, val) { for (var i = 0; i < grids.length; i++) grids[i].style.setProperty(k, val); }
