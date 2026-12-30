@@ -5,7 +5,7 @@
 // towards the middle), and settle back to one straight line as they meet.
 // Their length follows real loading progress
 // (document, fonts, above-the-fold images). When everything has loaded they meet
-// in the middle, burst into a few small rings that turn wavy as they spread, fade, and the
+// in the middle, a small compass pops out there and finds its bearing, and the
 // page opens from that point.
 // On narrow portrait screens the lines run from the top and the bottom instead.
 //
@@ -32,29 +32,9 @@
   var svg = el.querySelector('.cf-svg');
   var river = el.querySelector('.cf-river');
   var woods = el.querySelector('.cf-woods');
-  // Burst: concentric rings that radiate out from where the lines meet, plus a dot.
+  // When the lines meet, a small compass pops out where they join (dwCompass, Base.astro).
   var burst = el.querySelector('.cf-burst');
-  var NS = 'http://www.w3.org/2000/svg', RINGS = 3, RING_GAP = 90, RING_MS = 720;
-  var rings = [];
-  for (var ri = 0; ri < RINGS; ri++) {
-    var c = document.createElementNS(NS, 'path');
-    c.setAttribute('class', 'cf-ring');
-    burst.appendChild(c); rings.push(c);
-  }
-  // A ring of radius r around the centre. Near the centre it is a true circle;
-  // the further out it travels, the more its edge wobbles into a wave.
-  function ringPath(r, wav, phase) {
-    var cx = W / 2, cy = H / 2, N = 72, d = '';
-    for (var i = 0; i <= N; i++) {
-      var a = (i / N) * Math.PI * 2;
-      var rr = r + wav * (Math.sin(a * 6 + phase) * 0.7 + Math.sin(a * 9 - phase * 1.3) * 0.3);
-      d += (i ? 'L' : 'M') + (cx + Math.cos(a) * rr).toFixed(1) + ' ' + (cy + Math.sin(a) * rr).toFixed(1);
-    }
-    return d + 'Z';
-  }
-  var dot = document.createElementNS(NS, 'circle');
-  dot.setAttribute('class', 'cf-dot'); dot.setAttribute('r', '0');
-  burst.appendChild(dot);
+  var compass = null;
   var caption = el.querySelector('.cf-caption');
 
   var MIN_MS = 900;     // never flash, and leave the ripples a moment
@@ -145,7 +125,6 @@
     half = (vert ? H : W) / 2;
     amp = Math.max(5, Math.min(11, (vert ? W : H) * 0.013));
     svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
-    dot.setAttribute('cx', W / 2); dot.setAttribute('cy', H / 2);
   }
   layout();
   window.addEventListener('resize', layout);
@@ -193,7 +172,7 @@
   // Shown progress follows the real one on a soft spring (slow start,
   // gentle settle), and can't run ahead of the minimum display time.
   var shown = 0, vel = 0, last = t0, metAt = 0;
-  var RIPPLE_MS = RING_GAP * (RINGS - 1) + RING_MS, FADE_AT = 120, FADE_MS = 520, OPEN_AT = 260, OPEN_MS = 950;
+  var RIPPLE_MS = 1050, FADE_AT = 120, FADE_MS = 520, OPEN_AT = 960, OPEN_MS = 950;
 
   function frame(now) {
     var dt = Math.min(0.25, (now - last) / 1000); last = now;
@@ -215,23 +194,10 @@
 
     if (metAt) {
       var e = now - metAt;
-      // A quick burst of concentric rings from the meeting point, each a beat
-      // behind the last and reaching a little further; a dot pops at the centre.
+      // The compass pops out where the lines met and finds its bearing.
       var rp = Math.min(1, e / RIPPLE_MS);
-      var reach = Math.min(W, H) * 0.06 + 34;
-      for (var q = 0; q < RINGS; q++) {
-        var u = Math.max(0, Math.min(1, (e - q * RING_GAP) / RING_MS));
-        var ring = rings[q];
-        var r = easeOut(u) * reach * (0.7 + 0.2 * q);
-        // Waviness grows with distance from the centre.
-        var f = r / reach;
-        ring.setAttribute('d', u > 0 && u < 1 ? ringPath(r, f * f * 5.5, e / 140 + q * 1.7) : '');
-        var peak = 0.5 - q * 0.12;
-        ring.style.opacity = (u <= 0 || u >= 1 ? 0 : (u < 0.1 ? u / 0.1 : Math.pow(1 - (u - 0.1) / 0.9, 1.4)) * peak).toFixed(3);
-        ring.style.strokeWidth = (1 - 0.55 * u).toFixed(2);
-      }
-      var du = Math.min(1, e / 360);
-      dot.setAttribute('r', (Math.sin(Math.PI * du) * 2.5).toFixed(2));
+      if (!compass && window.dwCompass) compass = window.dwCompass(burst, getComputedStyle(el).getPropertyValue('--load-ink').trim() || '#262626');
+      if (compass && compass.draw(e, W / 2, H / 2)) compass = { draw: function () { return true; } };
       // The lines fade.
       var lf = Math.max(0, Math.min(1, (e - FADE_AT) / FADE_MS));
       svg.style.setProperty('--cf-lines', (1 - lf).toFixed(3));
@@ -271,8 +237,6 @@
     opacity: var(--cf-lines, 1);
   }
   .cf-river, .cf-woods { stroke-width: 1.25; }
-  .cf-ring { fill: none; stroke: var(--load-ink); stroke-width: 1; stroke-linejoin: round; opacity: 0; }
-  .cf-dot { fill: var(--load-ink); }
   .cf-caption {
     position: absolute;
     left: 50%;

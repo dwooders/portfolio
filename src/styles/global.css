@@ -121,9 +121,9 @@ p { margin: 0; }
    taupe panel down over the page (its bottom edge leads in the middle),
    then the next page opens covered and runs the same lift, much quicker
    and without the loader. */
-.is-revealing.is-quick { --rv: 900ms; }
-.is-revealing.is-quick .page-reveal { animation: page-reveal 800ms cubic-bezier(0.77, 0, 0.18, 1) 560ms both; }
-.is-revealing.is-quick .page-reveal::after { animation: page-reveal-flatten 800ms cubic-bezier(0.77, 0, 0.18, 1) 560ms both; }
+.is-revealing.is-quick { --rv: 1300ms; }
+.is-revealing.is-quick .page-reveal { animation: page-reveal 800ms cubic-bezier(0.77, 0, 0.18, 1) 960ms both; }
+.is-revealing.is-quick .page-reveal::after { animation: page-reveal-flatten 800ms cubic-bezier(0.77, 0, 0.18, 1) 960ms both; }
 .page-cover {
   position: fixed;
   inset: 0;

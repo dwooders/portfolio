@@ -50,6 +50,72 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
       })();
     </script>
     <script is:inline>
+      // The loading compass (first-visit loader and page-to-page panels).
+      // A dot in the middle pops out into a small compass; its needles swing
+      // round, then settle on the bearing of the page being opened:
+      // home = north, All Work = east, a case study = south, anything else = west.
+      (function () {
+        var NS = 'http://www.w3.org/2000/svg';
+        function el(tag, attrs, parent) {
+          var n = document.createElementNS(NS, tag);
+          for (var k in attrs) n.setAttribute(k, attrs[k]);
+          if (parent) parent.appendChild(n);
+          return n;
+        }
+        function bearing() {
+          var p = location.pathname.replace(/index\.html$/, '');
+          if (/\/work\/$/.test(p)) return 90;
+          if (/\/work\/[^/]+\/$/.test(p)) return 180;
+          if (/404/.test(p)) return 270;
+          return 0;
+        }
+        function backOut(x) { var c = 1.9; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); }
+        function clamp(x) { return Math.max(0, Math.min(1, x)); }
+        window.dwCompass = function (parent, ink, target) {
+          if (target == null) target = bearing();
+          var g = el('g', { 'aria-hidden': 'true' }, parent);
+          var face = el('g', {}, g);
+          var ring = el('circle', { r: 20, fill: 'none', stroke: ink, 'stroke-width': 1 }, face);
+          var ticks = el('g', { stroke: ink, 'stroke-linecap': 'round' }, face);
+          for (var i = 0; i < 8; i++) {
+            var a = i * Math.PI / 4, major = i % 2 === 0, r0 = major ? 14.5 : 17;
+            el('line', { x1: (Math.sin(a) * r0).toFixed(2), y1: (-Math.cos(a) * r0).toFixed(2),
+              x2: (Math.sin(a) * 18).toFixed(2), y2: (-Math.cos(a) * 18).toFixed(2), 'stroke-width': major ? 1 : 0.75 }, ticks);
+          }
+          // Main needle: solid north half, open south half. Second, finer hand across it.
+          var needle = el('g', {}, g);
+          el('path', { d: 'M0 -13 L2.6 0 L-2.6 0 Z', fill: ink }, needle);
+          el('path', { d: 'M0 13 L2.6 0 L-2.6 0 Z', fill: 'none', stroke: ink, 'stroke-width': 0.9, 'stroke-linejoin': 'round' }, needle);
+          var hand = el('line', { x1: -9, y1: 0, x2: 9, y2: 0, stroke: ink, 'stroke-width': 0.75, 'stroke-linecap': 'round' }, g);
+          var hub = el('circle', { r: 2.5, fill: ink }, g);
+          var spinA = 200 + Math.random() * 120, spinB = -(160 + Math.random() * 100);
+          return {
+            END: 1050,
+            draw: function (e, cx, cy) {
+              // Pop: the dot swells into the compass ring with a little overshoot.
+              var pop = clamp(e / 300), s = e < 300 ? backOut(pop) : 1;
+              var out = clamp((e - 880) / 170), so = 1 - 0.18 * out * out;
+              g.setAttribute('transform', 'translate(' + cx.toFixed(1) + ' ' + cy.toFixed(1) + ') scale(' + (so).toFixed(3) + ')');
+              g.style.opacity = (1 - out).toFixed(3);
+              face.setAttribute('transform', 'scale(' + Math.max(0.12, s).toFixed(3) + ')');
+              ticks.style.opacity = clamp((e - 140) / 160).toFixed(3);
+              var show = clamp((e - 120) / 150);
+              needle.style.opacity = hand.style.opacity = show.toFixed(3);
+              hub.setAttribute('r', (2.5 - 0.7 * pop).toFixed(2));
+              // Needles swing round, overshoot and settle on the bearing.
+              var t = Math.max(0, e - 120);
+              var aN = target + spinA * Math.exp(-t / 190) * Math.cos(t / 95);
+              var aH = target + 90 + spinB * Math.exp(-t / 230) * Math.cos(t / 120);
+              needle.setAttribute('transform', 'rotate(' + aN.toFixed(2) + ') scale(' + show.toFixed(3) + ')');
+              hand.setAttribute('transform', 'rotate(' + aH.toFixed(2) + ') scale(' + show.toFixed(3) + ')');
+              if (e >= 1050) { g.remove(); return true; }
+              return false;
+            }
+          };
+        };
+      })();
+    </script>
+    <script is:inline>
       // Apply the theme before first paint: dark unless light was chosen.
       (function () {
         var t = null;
@@ -70,49 +136,22 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
   <body>
     <div class="page-reveal" aria-hidden="true"></div>
     <script is:inline>
-      // Moving between pages: the same burst as the first-visit loader
-      // (Loader.astro) plays in the middle of the taupe panel, then the panel lifts.
+      // Moving between pages: the loading compass (see dwCompass above) plays
+      // in the middle of the panel, then the panel lifts.
       (function () {
         var html = document.documentElement;
         var panel = document.querySelector('.page-reveal');
-        if (!panel || !html.classList.contains('is-quick')) return;
-        var NS = 'http://www.w3.org/2000/svg', RINGS = 3, GAP = 90, MS = 720;
+        if (!panel || !html.classList.contains('is-quick') || !window.dwCompass) return;
+        var NS = 'http://www.w3.org/2000/svg';
         var INK = html.classList.contains('theme-dark') ? '#ece8e1' : '#262626';
         var svg = document.createElementNS(NS, 'svg');
         svg.setAttribute('class', 'pr-burst'); svg.setAttribute('aria-hidden', 'true');
         svg.setAttribute('width', '100%'); svg.setAttribute('height', '100%');
-        var rings = [];
-        for (var i = 0; i < RINGS; i++) {
-          var c = document.createElementNS(NS, 'path');
-          c.setAttribute('fill', 'none'); c.setAttribute('stroke', INK); c.setAttribute('stroke-linejoin', 'round');
-          c.style.opacity = '0'; svg.appendChild(c); rings.push(c);
-        }
-        var dot = document.createElementNS(NS, 'circle');
-        dot.setAttribute('fill', INK); dot.setAttribute('r', '0'); svg.appendChild(dot);
         panel.appendChild(svg);
-        function ease(x) { return 1 - Math.pow(1 - x, 3); }
-        function ringPath(cx, cy, r, wav, ph) {
-          for (var i = 0, d = ''; i <= 72; i++) {
-            var a = (i / 72) * Math.PI * 2;
-            var rr = r + wav * (Math.sin(a * 6 + ph) * 0.7 + Math.sin(a * 9 - ph * 1.3) * 0.3);
-            d += (i ? 'L' : 'M') + (cx + Math.cos(a) * rr).toFixed(1) + ' ' + (cy + Math.sin(a) * rr).toFixed(1);
-          }
-          return d + 'Z';
-        }
-        var t0 = 0, END = GAP * (RINGS - 1) + MS;
+        var c = window.dwCompass(svg, INK), t0 = 0;
         function frame(now) {
           if (!t0) t0 = now;
-          var e = now - t0, W = innerWidth, H = innerHeight, cx = W / 2, cy = H / 2;
-          var reach = Math.min(W, H) * 0.06 + 34;
-          for (var q = 0; q < RINGS; q++) {
-            var u = Math.max(0, Math.min(1, (e - q * GAP) / MS));
-            var r = ease(u) * reach * (0.7 + 0.2 * q), f = r / reach;
-            rings[q].setAttribute('d', u > 0 && u < 1 ? ringPath(cx, cy, r, f * f * 5.5, e / 140 + q * 1.7) : '');
-            rings[q].style.opacity = (u <= 0 || u >= 1 ? 0 : (u < 0.1 ? u / 0.1 : Math.pow(1 - (u - 0.1) / 0.9, 1.4)) * (0.5 - q * 0.12)).toFixed(3);
-            rings[q].style.strokeWidth = (1 - 0.55 * u).toFixed(2);
-          }
-          dot.setAttribute('r', (Math.sin(Math.PI * Math.min(1, e / 360)) * 2.5).toFixed(2));
-          if (e < END) requestAnimationFrame(frame); else svg.remove();
+          if (!c.draw(now - t0, innerWidth / 2, innerHeight / 2)) requestAnimationFrame(frame); else svg.remove();
         }
         requestAnimationFrame(frame);
       })();
