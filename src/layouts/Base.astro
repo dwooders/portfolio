@@ -231,7 +231,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
       document.addEventListener('DOMContentLoaded', function () {
         if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
         // Home page text blocks (warp-t) get a gentler version of the same warp
-        // (a quarter of the skew, see global.css), switched on only while scrolling.
+        // (half the skew, see global.css), switched on only while scrolling.
         if (document.querySelector('.hero')) {
           document.querySelectorAll('.hero-meta-row, .hero-title, .hero-intro-p, .hero-stats, .hero-reel, .hero-h2, .marquee-band, .cs-top > *, .sv-heading, .sv-col, .ab-kicker, .ab-h2, .ab-p, .ab-stat, .ct-kicker, .ct-h2, .ct-col-title, .ct-list, .ct-note, .ct-big-cta, .ct-footer')
             .forEach(function (el) { el.classList.add('warp-t'); });
