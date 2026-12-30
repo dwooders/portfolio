@@ -949,7 +949,8 @@ html.theme-dark .theme-knob .ic-moon { display: block; }
 /* Tilt towards the pointer on hover (Base.astro sets --rx / --ry / --gx / --gy). */
 .cs-card[data-tilt] {
   position: relative;
-  transform: perspective(1100px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  /* Tilt, plus the scroll warp (Base.astro sets --warp-* on .cs-grid while scrolling). */
+  transform: perspective(1100px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) skewY(var(--warp-skew, 0deg)) scaleY(var(--warp-sy, 1));
   will-change: transform;
 }
 /* A faint sheen that follows the pointer across the tilted card. */
@@ -1407,18 +1408,30 @@ img { max-width: 100%; }
   position: absolute; inset: 0;
   width: 100%; height: 100%;
   object-fit: cover; display: block;
-  transition: transform 400ms var(--ease);
+  /* Hover zoom uses `scale`; the scroll warp stretches the picture with `transform`. */
+  transition: scale 400ms var(--ease);
+  transform: scaleY(var(--warp-img, 1));
+  transform-origin: 50% var(--warp-o, 50%);
 }
-.cs-card:hover .cs-image img { transform: scale(1.02); }
+.cs-card:hover .cs-image img { scale: 1.02; }
+/* Three.js scroll warp (public/js/card-warp.js): a canvas over the page draws
+   the pictures bending while it scrolls; the real <img> shows again at rest.
+   Cards it draws drop the CSS warp; any it can't draw keep it. */
+.card-warp-gl { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 40; pointer-events: none; }
+.cs-card.gl-ready { --warp-skew: 0deg; --warp-sy: 1; --warp-img: 1; }
+.gl-warping .cs-image.gl-ready img { visibility: hidden; }
+.gl-warping .cs-image.gl-ready .cs-image-overlay { opacity: 0; }
 /* Card without an image yet: the project name set as type on black. */
 .cs-type {
   position: absolute; inset: 0;
   display: flex; flex-direction: column; justify-content: space-between;
   padding: 28px;
   background: #0a0a0a; color: #fff;
-  transition: transform 400ms var(--ease);
+  transition: scale 400ms var(--ease);
+  transform: scaleY(var(--warp-img, 1));
+  transform-origin: 50% var(--warp-o, 50%);
 }
-.cs-card:hover .cs-type { transform: scale(1.02); }
+.cs-card:hover .cs-type { scale: 1.02; }
 .cs-type-kicker, .cs-type-disc {
   font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: #8a8a8a;
 }

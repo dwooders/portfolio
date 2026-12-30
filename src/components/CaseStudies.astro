@@ -19,5 +19,6 @@ const featured = all.filter((e) => e.data.featured).sort((a, b) => a.data.featur
     <div class="cs-grid">
       {featured.map((entry, i) => <WorkCard entry={entry} index={i} />)}
     </div>
+    <script is:inline src="/js/card-warp.js" defer></script>
   </div>
 </section>
