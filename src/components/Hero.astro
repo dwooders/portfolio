@@ -201,6 +201,92 @@ const intervalMs = Math.max(1, Number(h.rotateSeconds) || 4) * 1000;
   });
 </script>
 
+<script is:inline>
+  // Headshot: click (or Enter/Space) and the photo card spins round in 3D
+  // while it flies to the middle of the screen and grows; click it again
+  // (or the dimmed page, or Escape) and it spins back to its place.
+  // A copy flies in a fixed layer drawn at its final size (padding and
+  // type scaled by --s), so the photo stays sharp when enlarged.
+  (function () {
+    var frame = document.querySelector('.headshot-frame');
+    if (!frame) return;
+    var reduce = matchMedia('(prefers-reduced-motion: reduce)');
+    frame.setAttribute('role', 'button');
+    frame.setAttribute('tabindex', '0');
+    frame.setAttribute('aria-label', 'Enlarge photo');
+    frame.setAttribute('aria-expanded', 'false');
+    var layer = null, card = null, busy = false, open = false, geo = null;
+    var DUR = 950, EASE = 'cubic-bezier(.65,0,.25,1)';
+    function measure() {
+      var r = frame.getBoundingClientRect(), vw = innerWidth, vh = innerHeight;
+      var s = Math.min(vw * 0.82 / r.width, vh * 0.82 / r.height);
+      var w = r.width * s, h = r.height * s;
+      return { r: r, s: s, w: w, h: h, x: (vw - w) / 2, y: (vh - h) / 2 };
+    }
+    // Transform that puts the big centred card exactly over the small one.
+    // (Centre to centre, since the card spins round its middle.)
+    function dx(g) { return g.r.left + g.r.width / 2 - (g.x + g.w / 2); }
+    function dy(g) { return g.r.top + g.r.height / 2 - (g.y + g.h / 2); }
+    function home(g) {
+      return 'translate(' + dx(g).toFixed(1) + 'px,' + dy(g).toFixed(1) + 'px) scale(' + (1 / g.s).toFixed(4) + ')';
+    }
+    function frames(g, out) {
+      var a = home(g), spin = reduce.matches ? 0 : 360;
+      var k = [
+        { transform: 'perspective(1600px) ' + a + ' rotateY(0deg)' },
+        { transform: 'perspective(1600px) ' + 'translate(' + (dx(g) / 2).toFixed(1) + 'px,' + (dy(g) / 2 - 40).toFixed(1) + 'px) scale(' + ((1 / g.s + 1) / 2).toFixed(4) + ') rotateY(' + (spin / 2) + 'deg) rotateX(' + (spin ? 8 : 0) + 'deg)', offset: 0.5 },
+        { transform: 'perspective(1600px) translate(0px,0px) scale(1) rotateY(' + spin + 'deg)' }
+      ];
+      return out ? k : k.slice().reverse().map(function (f, i) { var o = { transform: f.transform }; if (i === 1) o.offset = 0.5; return o; });
+    }
+    function show() {
+      if (busy || open) return;
+      busy = true;
+      geo = measure();
+      layer = document.createElement('div');
+      layer.className = 'hs-layer';
+      card = frame.cloneNode(true);
+      card.className = 'headshot-frame hs-card';
+      card.removeAttribute('role'); card.removeAttribute('tabindex'); card.removeAttribute('aria-label'); card.removeAttribute('aria-expanded');
+      card.setAttribute('aria-hidden', 'true');
+      card.style.cssText = 'left:' + geo.x + 'px;top:' + geo.y + 'px;width:' + geo.w + 'px;--s:' + geo.s.toFixed(4);
+      layer.appendChild(card);
+      document.body.appendChild(layer);
+      frame.style.visibility = 'hidden';
+      frame.setAttribute('aria-expanded', 'true');
+      requestAnimationFrame(function () { layer.classList.add('is-on'); });
+      var an = card.animate(frames(geo, true), { duration: reduce.matches ? 300 : DUR, easing: EASE, fill: 'both' });
+      an.onfinish = function () { busy = false; open = true; };
+    }
+    function hide() {
+      if (busy || !open) return;
+      busy = true;
+      geo = measure();
+      // Keep the big card where it is; only the destination is re-measured
+      // (the page may have scrolled while it was open).
+      var s = parseFloat(card.style.getPropertyValue('--s'));
+      var g = { r: geo.r, s: s, x: parseFloat(card.style.left), y: parseFloat(card.style.top), w: card.offsetWidth, h: card.offsetHeight };
+      g.s = g.w / geo.r.width; // in case the photo changed size (resize) while open
+      layer.classList.remove('is-on');
+      var an = card.animate(frames(g, false), { duration: reduce.matches ? 300 : DUR, easing: EASE, fill: 'both' });
+      an.onfinish = function () {
+        frame.style.visibility = '';
+        frame.setAttribute('aria-expanded', 'false');
+        layer.remove(); layer = card = null;
+        busy = false; open = false;
+      };
+    }
+    function toggle() { open ? hide() : show(); }
+    frame.addEventListener('click', toggle);
+    frame.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); }
+    });
+    document.addEventListener('click', function (e) {
+      if (layer && layer.contains(e.target)) hide();
+    });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') hide(); });
+  })();
+</script>
 <script>
   // Cycle the hero's second word. Every word sits in the same grid cell, so the
   // line is always as wide as the longest word and nothing below it moves.
