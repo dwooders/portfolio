@@ -593,7 +593,7 @@ html.theme-dark .theme-knob .ic-moon { display: block; }
 }
 .hero-intro-row {
   display: grid;
-  grid-template-columns: 200px auto minmax(0, 560px) auto; /* photo, scroll badge, text, Reach Out */
+  grid-template-columns: 200px 205px minmax(0, 560px) auto; /* photo, (empty, where the scroll badge was), text, Reach Out */
   column-gap: 48px;
   row-gap: 60px;
   margin-top: clamp(24px, 3.5vw, 48px);
@@ -653,6 +653,14 @@ html.theme-dark .theme-knob .ic-moon { display: block; }
   display: block;
   filter: grayscale(0.15) contrast(1.05);
 }
+/* Dark tint over the photo (80%); it lifts when the photo is clicked
+   and flies to the centre, and comes back as it returns (Hero.astro). */
+.headshot-box::after {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background: #000; opacity: 0.8;
+  transition: opacity 950ms cubic-bezier(.65,0,.25,1);
+}
+.hs-layer.is-on .hs-card .headshot-box::after { opacity: 0; }
 .headshot-mark {
   position: absolute;
   left: -8px; bottom: -8px;
@@ -660,53 +668,7 @@ html.theme-dark .theme-knob .ic-moon { display: block; }
   border-left: 2px solid var(--accent);
   border-bottom: 2px solid var(--accent);
 }
-/* "Scroll down" badge between the photo and the paragraph: a solid disc
-   with a hand-drawn, looping arrow that draws itself in as the row fades
-   in; serif lettering wraps around the outside and turns slowly. */
-.scroll-badge {
-  display: block;
-  width: 120px;
-  margin-top: -18px;
-  color: var(--fg-primary);
-  opacity: calc(0.28 + 0.72 * var(--ink, 1));
-  transform: translateY(calc((1 - var(--fly, 1)) * 75px));
-}
-.scroll-badge svg { display: block; width: 100%; height: auto; overflow: visible; }
-.scroll-badge-disc { fill: #d3cdc5; }
-.scroll-badge text {
-  font-family: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
-  font-size: 12.5px;
-  font-weight: 500;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  fill: currentColor;
-}
-.scroll-badge-text { transform-origin: 60px 60px; animation: badge-spin 24s linear infinite; }
-.scroll-badge-arrow {
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.5;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  stroke-dasharray: 1;
-  stroke-dashoffset: 1;
-  animation: badge-draw 1000ms cubic-bezier(0.45, 0, 0.2, 1) 1600ms both;
-}
-.scroll-badge-head {
-  fill: currentColor;
-  transform-origin: 60px 80px;
-  animation: badge-head 260ms cubic-bezier(0.3, 1.6, 0.6, 1) 2550ms both;
-}
-.is-revealing .scroll-badge-arrow { animation-delay: calc(var(--rv) + 1600ms); }
-.is-revealing .scroll-badge-head { animation-delay: calc(var(--rv) + 2550ms); }
-.scroll-badge:hover .scroll-badge-text { animation-duration: 6s; }
-@keyframes badge-draw { to { stroke-dashoffset: 0; } }
-@keyframes badge-head { from { opacity: 0; transform: scale(0.3); } to { opacity: 1; transform: none; } }
-@keyframes badge-spin { to { transform: rotate(360deg); } }
-@media (prefers-reduced-motion: reduce) {
-  .scroll-badge { opacity: 1; transform: none; }
-  .scroll-badge-text, .scroll-badge-arrow, .scroll-badge-head { animation: none; stroke-dashoffset: 0; }
-}
+.hero-intro-row > .hero-copy { grid-column: 3; }
 .hero-copy {
   display: flex;
   flex-direction: column;
@@ -1557,7 +1519,7 @@ img { max-width: 100%; }
   .case-h1 { font-size: 96px; }
   .case-h1.is-long { font-size: 72px; }
   .case-h1.is-xlong { font-size: 52px; }
-  .hero-intro-row { grid-template-columns: 200px auto minmax(0, 1fr); }
+  .hero-intro-row { grid-template-columns: 200px 120px minmax(0, 1fr); }
   .reach-wrap { grid-column: 3; padding: 0; margin-top: -32px; }
 }
 
@@ -1582,8 +1544,8 @@ img { max-width: 100%; }
   .hero-inner { padding-top: 32px; padding-bottom: 48px; }
   .hide-sm { display: none; }
   .hero-intro-row { grid-template-columns: 1fr; row-gap: 28px; }
-  .scroll-badge { display: none; }
   .reach-wrap { grid-column: auto; padding: 0; margin-top: 0; }
+  .hero-intro-row > .hero-copy { grid-column: auto; }
   .magnet-btn { width: 112px; height: 112px; font-size: 11px; }
   .headshot-frame { max-width: 220px; }
   .hero-stats { grid-template-columns: 1fr 1fr; }
