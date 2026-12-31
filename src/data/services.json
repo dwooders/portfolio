@@ -1,0 +1,14 @@
+{
+  "kicker": "(04) — Capabilities",
+  "headlineStart": "How",
+  "headlineAccent": "can",
+  "headlineEnd": "I help?",
+  "ledeLeft": "I work with brands and startups as a creative director and hands-on designer, from strategy and user experience through to motion and video production.",
+  "ledeRight": "Engagements range from a single explainer video to a full website and brand launch. Every project starts with a clear brief and ends with a documented handoff.",
+  "groups": [
+    { "title": "Design", "items": ["Service Design", "UX Design", "UI Design", "Brand Identity", "Design Systems", "E-commerce"] },
+    { "title": "Motion & Video", "items": ["Motion Graphics", "Explainer Videos", "Video Production", "Scriptwriting", "Campaign Films", "Music Videos"] },
+    { "title": "Direction", "items": ["Creative Direction", "Art Direction", "Digital Marketing", "Brand Launches"] },
+    { "title": "Selected clients", "items": ["Deloitte", "Vogue", "Samsung", "American Express", "Discover", "Jones New York", "Nine West", "NHL"] }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "kicker": "(06) — Contact",
+  "headline": "Contact",
+  "headlineOutline": "me.",
+  "email": "davywoodward@gmail.com",
+  "phone": "917.287.4935",
+  "location": "New York, NY",
+  "socials": [
+    { "label": "LinkedIn", "url": "https://www.linkedin.com/in/davywoodward/" },
+    { "label": "Instagram", "url": "https://www.instagram.com/davywoodward" },
+    { "label": "Vimeo", "url": "https://vimeo.com/davywoodward" },
+    { "label": "Pinterest", "url": "https://www.pinterest.com/davywoodward/" }
+  ],
+  "status": ["Available for projects", "Located in NY", "Available worldwide"],
+  "note": "Get in touch and let's make great things happen.",
+  "cta": "Say hello →"
+}
